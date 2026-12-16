@@ -1,0 +1,49 @@
+{
+	admin localhost:2019
+}
+
+{$SITE_ADDRESS::80} {
+	encode {
+		zstd
+		gzip 6
+		minimum_length 512
+		match {
+			header Content-Type text/*
+			header Content-Type application/json*
+			header Content-Type application/geo+json*
+			header Content-Type application/javascript*
+			header Content-Type application/manifest+json*
+			header Content-Type image/svg+xml*
+		}
+	}
+
+	header {
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://vectortiles.geo.admin.ch https://*.geo.admin.ch; connect-src 'self' https://vectortiles.geo.admin.ch https://*.geo.admin.ch; worker-src 'self' blob:; child-src blob:; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "geolocation=(self), camera=(), microphone=()"
+		-Server
+	}
+
+	# Baumdaten aus dem Volume des sync-Jobs: immer neu validieren (ETag / Last-Modified).
+	@volume path /data/trees.geojson /data/meta.json
+	handle @volume {
+		root * /srv
+		@geojson path *.geojson
+		header @geojson Content-Type "application/geo+json"
+		header Cache-Control "no-cache"
+		file_server
+	}
+
+	# App-Dateien: kurz cachen, Bibliothek und Bilder länger.
+	handle {
+		root * /srv/site
+		@manifest path *.webmanifest
+		header @manifest Content-Type "application/manifest+json"
+		@long path /vendor/* /img/*
+		@short not path /vendor/* /img/*
+		header @short Cache-Control "public, max-age=300"
+		header @long Cache-Control "public, max-age=86400"
+		file_server
+	}
+}

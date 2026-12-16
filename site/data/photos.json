@@ -1,0 +1,731 @@
+{
+ "Abies": {
+  "file": "img/species/abies.webp",
+  "w": 800,
+  "h": 1200,
+  "author": "Crusier",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Abies_alba_Wis%C5%82a_2.jpg"
+ },
+ "Acer": {
+  "file": "img/species/acer.webp",
+  "w": 800,
+  "h": 600,
+  "author": "Willow",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Acer_pseudoplatanus_002.jpg"
+ },
+ "Aesculus": {
+  "file": "img/species/aesculus.webp",
+  "w": 800,
+  "h": 1100,
+  "author": "Sannse at English Wikipedia",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Horse-chestnut_800.jpg"
+ },
+ "Ailanthus": {
+  "file": "img/species/ailanthus.webp",
+  "w": 640,
+  "h": 480,
+  "author": "Kurt Stüber [1]",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Ailanthus_altissima1.jpg"
+ },
+ "Albizia": {
+  "file": "img/species/albizia.webp",
+  "w": 480,
+  "h": 640,
+  "author": "Kurt Stüber [1]",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Albizia_julibrissin4.jpg"
+ },
+ "Alnus": {
+  "file": "img/species/alnus.webp",
+  "w": 300,
+  "h": 400,
+  "author": "unbekannt",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Tagalder8139.jpg"
+ },
+ "Amelanchier": {
+  "file": "img/species/amelanchier.webp",
+  "w": 640,
+  "h": 480,
+  "author": "Kurt Stüber [1]",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Amelanchier_grandiflora2.jpg"
+ },
+ "Betula": {
+  "file": "img/species/betula.webp",
+  "w": 800,
+  "h": 1069,
+  "author": "Willow",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Betula_pendula_001.jpg"
+ },
+ "Buxus": {
+  "file": "img/species/buxus.webp",
+  "w": 800,
+  "h": 600,
+  "author": "Feel free to use my photos, but please mention me as the author and if you want send me a message. or (rufre@lenz-nenning.at)",
+  "license": "CC BY-SA 3.0 at",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Gew%C3%B6hnlicher_Buchsbaum,_Buxus_sempervirens_.JPG"
+ },
+ "Calocedrus": {
+  "file": "img/species/calocedrus.webp",
+  "w": 800,
+  "h": 600,
+  "author": "No machine-readable author provided. Wsiegmund assumed (based on copyright claims).",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Calocedrus_decurrens_7947.jpg"
+ },
+ "Carpinus": {
+  "file": "img/species/carpinus.webp",
+  "w": 800,
+  "h": 648,
+  "author": "Димитър Найденов / Dimìtar Nàydenov",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Carpinus_orientalis_multi-stemmed.jpg"
+ },
+ "Carya": {
+  "file": "img/species/carya.webp",
+  "w": 768,
+  "h": 1024,
+  "author": "Bruce Marlin",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Carya_Morton_29-U-10.jpg"
+ },
+ "Castanea": {
+  "file": "img/species/castanea.webp",
+  "w": 800,
+  "h": 611,
+  "author": "Vassil",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2taignier_120807_1.jpg"
+ },
+ "Catalpa": {
+  "file": "img/species/catalpa.webp",
+  "w": 250,
+  "h": 348,
+  "author": "unbekannt",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Cataspec.jpg"
+ },
+ "Cedrus": {
+  "file": "img/species/cedrus.webp",
+  "w": 800,
+  "h": 600,
+  "author": "Yhabbouche at en.wikipedia",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:View_from_the_Barouk_Forest_1.JPG"
+ },
+ "Celtis": {
+  "file": "img/species/celtis.webp",
+  "w": 800,
+  "h": 1075,
+  "author": "Luis Fernández García",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Celtis_australis_20150404_a.jpg"
+ },
+ "Cercidiphyllum": {
+  "file": "img/species/cercidiphyllum.webp",
+  "w": 299,
+  "h": 450,
+  "author": "Uploaded by MPF",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Cercidiphyllum_japonicum.jpg"
+ },
+ "Cercis": {
+  "file": "img/species/cercis.webp",
+  "w": 800,
+  "h": 600,
+  "author": "אורנה לוטן",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_3421_Geography_of_Israel.jpg"
+ },
+ "Chamaecyparis": {
+  "file": "img/species/chamaecyparis.webp",
+  "w": 800,
+  "h": 600,
+  "author": "John B. from Highland Park, NJ, United States",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Atlantic_White_Cypress_Chatsworth_NJ_1.jpg"
+ },
+ "Cladrastis": {
+  "file": "img/species/cladrastis.webp",
+  "w": 800,
+  "h": 532,
+  "author": "Elektryczne jabłko",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cladrastis-kentukea-00.JPG"
+ },
+ "Cornus": {
+  "file": "img/species/cornus.webp",
+  "w": 640,
+  "h": 480,
+  "author": "Kurt Stüber [1]",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Cornus_mas3.jpg"
+ },
+ "Corylus": {
+  "file": "img/species/corylus.webp",
+  "w": 800,
+  "h": 600,
+  "author": "H. Zell",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Corylus_avellana_0001.JPG"
+ },
+ "Crataegus": {
+  "file": "img/species/crataegus.webp",
+  "w": 800,
+  "h": 570,
+  "author": "Nadiatalent",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Crataegus,_various_species,_fruit.jpg"
+ },
+ "Cryptomeria": {
+  "file": "img/species/cryptomeria.webp",
+  "w": 640,
+  "h": 464,
+  "author": "Sten at Danish Wikipedia",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cryptomeria-japonica.JPG"
+ },
+ "Cydonia": {
+  "file": "img/species/cydonia.webp",
+  "w": 800,
+  "h": 798,
+  "author": "Fir0002 at English Wikipedia",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Quince_flowers.jpg"
+ },
+ "Davidia": {
+  "file": "img/species/davidia.webp",
+  "w": 800,
+  "h": 577,
+  "author": "Sten Porse",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Davidia-involucrata-total.JPG"
+ },
+ "Elaeagnus": {
+  "file": "img/species/elaeagnus.webp",
+  "w": 800,
+  "h": 1198,
+  "author": "unbekannt",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Elaeagnus_commutata_USDA.jpg"
+ },
+ "Eucommia": {
+  "file": "img/species/eucommia.webp",
+  "w": 800,
+  "h": 600,
+  "author": "KENPEI",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Eucommia_ulmoides3.jpg"
+ },
+ "Fagus": {
+  "file": "img/species/fagus.webp",
+  "w": 800,
+  "h": 1067,
+  "author": "Gunnar Creutz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:European_beech_(Fagus_sylvatica)_in_Humlamaden_1516.jpg"
+ },
+ "Fraxinus": {
+  "file": "img/species/fraxinus.webp",
+  "w": 800,
+  "h": 600,
+  "author": "No machine-readable author provided. MPF assumed (based on copyright claims).",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Fraxinus_excelsior.jpg"
+ },
+ "Ginkgo": {
+  "file": "img/species/ginkgo.webp",
+  "w": 480,
+  "h": 640,
+  "author": "Kurt Stueber (Kurt Stüber)",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Gingko_biloba2.jpg"
+ },
+ "Gleditsia": {
+  "file": "img/species/gleditsia.webp",
+  "w": 800,
+  "h": 1067,
+  "author": "No machine-readable author provided. JoJan assumed (based on copyright claims).",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Gleditsia_triacanthos01.JPEG"
+ },
+ "Gymnocladus": {
+  "file": "img/species/gymnocladus.webp",
+  "w": 800,
+  "h": 864,
+  "author": "MONGO",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Gymnocladus_dioicus_Desoto.jpg"
+ },
+ "Ilex": {
+  "file": "img/species/ilex.webp",
+  "w": 410,
+  "h": 593,
+  "author": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Ilex_paraguariensis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-074.jpg"
+ },
+ "Juglans": {
+  "file": "img/species/juglans.webp",
+  "w": 657,
+  "h": 800,
+  "author": "Bruce Marlin",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Juglans_major_Morton.jpg"
+ },
+ "Juniperus": {
+  "file": "img/species/juniperus.webp",
+  "w": 800,
+  "h": 600,
+  "author": "Júlio Reis (Tintazul)",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Juniperus_phoenicea_berries.jpg"
+ },
+ "Koelreuteria": {
+  "file": "img/species/koelreuteria.webp",
+  "w": 600,
+  "h": 432,
+  "author": "Sten Porse",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Koelreutheria-paniculata.JPG"
+ },
+ "Laburnum": {
+  "file": "img/species/laburnum.webp",
+  "w": 800,
+  "h": 1200,
+  "author": "Krzysztof Golik",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Laburnum_anagyroides_03.jpg"
+ },
+ "Larix": {
+  "file": "img/species/larix.webp",
+  "w": 800,
+  "h": 1067,
+  "author": "Antony.sorrento at French Wikipedia",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:M%C3%A9l%C3%A8ze_en_Automne.JPG"
+ },
+ "Liquidambar": {
+  "file": "img/species/liquidambar.webp",
+  "w": 800,
+  "h": 1200,
+  "author": "JackyM59",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Liquidambar_styraciflua_ou_Copalme_d%27Am%C3%A9rique_en_novembre.jpg"
+ },
+ "Liriodendron": {
+  "file": "img/species/liriodendron.webp",
+  "w": 800,
+  "h": 600,
+  "author": "Bruce Marlin",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Liriodendron_tulipifera.jpg"
+ },
+ "Magnolia": {
+  "file": "img/species/magnolia.webp",
+  "w": 718,
+  "h": 1106,
+  "author": "Magnolia_Watsoni.JPG: WibblyWibby derivative work: Wikiklaas (talk)",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Magnolia_wieseneri.jpg"
+ },
+ "Malus": {
+  "file": "img/species/malus.webp",
+  "w": 800,
+  "h": 609,
+  "author": "Chrumps",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Malus_sargentii.jpg"
+ },
+ "Mespilus": {
+  "file": "img/species/mespilus.webp",
+  "w": 800,
+  "h": 602,
+  "author": "Mel Etitis",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Medlar_blossom.JPG"
+ },
+ "Metasequoia": {
+  "file": "img/species/metasequoia.webp",
+  "w": 687,
+  "h": 1280,
+  "author": "unbekannt",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Metasequoia_glyptostroboides.jpg"
+ },
+ "Morus": {
+  "file": "img/species/morus.webp",
+  "w": 800,
+  "h": 533,
+  "author": "Jean-Pol GRANDMONT",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Morus_alba_FrJPG.jpg"
+ },
+ "Nothofagus": {
+  "file": "img/species/nothofagus.webp",
+  "w": 800,
+  "h": 534,
+  "author": "Diucón",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Roble_(Nothofagus_obliqua).JPG"
+ },
+ "Nyssa": {
+  "file": "img/species/nyssa.webp",
+  "w": 800,
+  "h": 533,
+  "author": "Charles T. Bryson, USDA Agricultural Research Service",
+  "license": "CC BY 3.0 us",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Nyssa_sylvatica_flowers.jpg"
+ },
+ "Ostrya": {
+  "file": "img/species/ostrya.webp",
+  "w": 800,
+  "h": 460,
+  "author": "unbekannt",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Ostrya_virginiana.jpg"
+ },
+ "Parrotia": {
+  "file": "img/species/parrotia.webp",
+  "w": 800,
+  "h": 599,
+  "author": "Sten Porse",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Parrotia-persica-flower.JPG"
+ },
+ "Paulownia": {
+  "file": "img/species/paulownia.webp",
+  "w": 288,
+  "h": 403,
+  "author": "unbekannt",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Paulownia_imperialis_leaf_345.jpg"
+ },
+ "Phellodendron": {
+  "file": "img/species/phellodendron.webp",
+  "w": 640,
+  "h": 480,
+  "author": "Kurt Stüber [1]",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Phellodendron_amurense0.jpg"
+ },
+ "Picea": {
+  "file": "img/species/picea.webp",
+  "w": 737,
+  "h": 1020,
+  "author": "The original uploader was MPF at English Wikipedia.",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Picea_abies.jpg"
+ },
+ "Pinus": {
+  "file": "img/species/pinus.webp",
+  "w": 800,
+  "h": 600,
+  "author": "Honymand",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pinus_sylvestris_Grytdalen_02.jpg"
+ },
+ "Platanus": {
+  "file": "img/species/platanus.webp",
+  "w": 800,
+  "h": 1067,
+  "author": "C T Johansson",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Platanus_orientalis-IMG_5938.jpg"
+ },
+ "Populus": {
+  "file": "img/species/populus.webp",
+  "w": 800,
+  "h": 1152,
+  "author": "Christian Fischer",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:PopulusNigra3.jpg"
+ },
+ "Prunus": {
+  "file": "img/species/prunus.webp",
+  "w": 800,
+  "h": 602,
+  "author": "Benjamin Gimmel, BenHur",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Fr%C3%BChling_bl%C3%BChender_Kirschenbaum.jpg"
+ },
+ "Pseudolarix": {
+  "file": "img/species/pseudolarix.webp",
+  "w": 800,
+  "h": 1067,
+  "author": "This photo has been taken by Matthieu Sontag (User:Mirgolth) and released under the licenses stated below. You are free to use it for any pu",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pseudolarix_kaempferi.jpg"
+ },
+ "Pseudotsuga": {
+  "file": "img/species/pseudotsuga.webp",
+  "w": 800,
+  "h": 1067,
+  "author": "Walter Siegmund",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Pseudotsuga_menziesii_28236.JPG"
+ },
+ "Pterocarya": {
+  "file": "img/species/pterocarya.webp",
+  "w": 450,
+  "h": 359,
+  "author": "unbekannt",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Pterocarya-rhoifolia-Detail.jpg"
+ },
+ "Pyrus": {
+  "file": "img/species/pyrus.webp",
+  "w": 800,
+  "h": 704,
+  "author": "Didier Descouens",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:(MHNT)_Poirier_Fleurs_et_feuilles.jpg"
+ },
+ "Quercus": {
+  "file": "img/species/quercus.webp",
+  "w": 701,
+  "h": 948,
+  "author": "unbekannt",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Quercus_robur.jpg"
+ },
+ "Rhus": {
+  "file": "img/species/rhus.webp",
+  "w": 480,
+  "h": 640,
+  "author": "unbekannt",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Rhus-typhina.JPG"
+ },
+ "Robinia": {
+  "file": "img/species/robinia.webp",
+  "w": 300,
+  "h": 401,
+  "author": "Pollinator at English Wikipedia",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Robina9146.JPG"
+ },
+ "Salix": {
+  "file": "img/species/salix.webp",
+  "w": 500,
+  "h": 500,
+  "author": "Bruce Marlin",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Salix_alba_Morton.jpg"
+ },
+ "Sambucus": {
+  "file": "img/species/sambucus.webp",
+  "w": 640,
+  "h": 480,
+  "author": "Kurt Stüber [1]",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Sambucus_nigra0.jpg"
+ },
+ "Sciadopitys": {
+  "file": "img/species/sciadopitys.webp",
+  "w": 800,
+  "h": 1085,
+  "author": "unbekannt",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Sciadopitys_verticillata_SZ102.jpg"
+ },
+ "Sequoia": {
+  "file": "img/species/sequoia.webp",
+  "w": 230,
+  "h": 506,
+  "author": "Mario D. Vaden",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Del_Norte_Titan_230.jpg"
+ },
+ "Sequoiadendron": {
+  "file": "img/species/sequoiadendron.webp",
+  "w": 644,
+  "h": 1500,
+  "author": "Christoph Rückert (user Dstern)/Kirsten Auferkorte",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:General_Grant_tree.jpg"
+ },
+ "Sorbus": {
+  "file": "img/species/sorbus.webp",
+  "w": 800,
+  "h": 1067,
+  "author": "Martin Olsson",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Sorbus_aucuparia_aka_rowan.jpg"
+ },
+ "Styphnolobium": {
+  "file": "img/species/styphnolobium.webp",
+  "w": 800,
+  "h": 600,
+  "author": "Taken by Fanghong",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:PagodaSeeds.jpg"
+ },
+ "Taxodium": {
+  "file": "img/species/taxodium.webp",
+  "w": 800,
+  "h": 1120,
+  "author": "unbekannt",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Taxodium_distichum_NRCSMS01010.jpg"
+ },
+ "Taxus": {
+  "file": "img/species/taxus.webp",
+  "w": 800,
+  "h": 698,
+  "author": "Didier Descouens",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Taxus_baccata_MHNT.jpg"
+ },
+ "Tetradium": {
+  "file": "img/species/tetradium.webp",
+  "w": 800,
+  "h": 600,
+  "author": "Jerzy Opioła",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Evodia_hupehensis_a1.jpg"
+ },
+ "Thuja": {
+  "file": "img/species/thuja.webp",
+  "w": 800,
+  "h": 1148,
+  "author": "James St. John",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Thuja_occidentalis_(eastern_arbor_vitae_tree)_(Natural_Bridge_State_Park,_Virginia,_USA)_2_(27804946205).jpg"
+ },
+ "Thujopsis": {
+  "file": "img/species/thujopsis.webp",
+  "w": 640,
+  "h": 480,
+  "author": "Kurt Stüber [1]",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Thujopsis_dolabrata0.jpg"
+ },
+ "Tilia": {
+  "file": "img/species/tilia.webp",
+  "w": 800,
+  "h": 972,
+  "author": "Bruce Marlin",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tilia_tomentosa.jpg"
+ },
+ "Tsuga": {
+  "file": "img/species/tsuga.webp",
+  "w": 800,
+  "h": 1240,
+  "author": "MPF",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tsuga_heterophylla1.jpg"
+ },
+ "Ulmus": {
+  "file": "img/species/ulmus.webp",
+  "w": 791,
+  "h": 989,
+  "author": "Ptelea",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:East_Coker_elm,_2.jpg"
+ },
+ "Xanthocyparis": {
+  "file": "img/species/xanthocyparis.webp",
+  "w": 632,
+  "h": 408,
+  "author": "The original uploader was MPF at English Wikipedia.",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Nootka_Cypress.jpg"
+ },
+ "Zelkova": {
+  "file": "img/species/zelkova.webp",
+  "w": 800,
+  "h": 1077,
+  "author": "KENPEI",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Zelkova_serrata6.jpg"
+ }
+}

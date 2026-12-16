@@ -1,0 +1,9 @@
+.env
+*.tmp
+__pycache__/
+# vom sync-Job erzeugt (liegt im Docker-Volume, nicht im Repo)
+site/data/trees.geojson
+site/data/meta.json
+.idea/
+.vscode/
+.claude/
