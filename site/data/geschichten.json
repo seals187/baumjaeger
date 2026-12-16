@@ -1,0 +1,48 @@
+{
+  "_hinweis": "Von Hand gepflegt. {n} wird durch die Anzahl Bäume der Gattung in Bern ersetzt.",
+  "baumDesMonats": [
+    { "g": "Corylus", "titel": "Die Hasel: Frühstarterin im Januar", "text": "{n} Haseln stehen in Bern. Ihre Kätzchen stäuben oft schon, wenn noch Schnee liegt – für Allergiker beginnt die Pollensaison hier." },
+    { "g": "Alnus", "titel": "Die Erle: Baum mit eingebautem Dünger", "text": "{n} Erlen wachsen in Bern. Bakterien an ihren Wurzeln holen Stickstoff aus der Luft. Im Februar hängen ihre Kätzchen." },
+    { "g": "Cornus", "titel": "Der Hartriegel: gelbe Wolken im März", "text": "{n} Hartriegel gibt es in Bern. Die Kornelkirsche blüht leuchtend gelb, lange bevor die ersten Blätter kommen." },
+    { "g": "Prunus", "titel": "Die Kirsche: Bern in Rosa und Weiss", "text": "{n} Bäume der Gattung Prunus stehen in Bern – von der Zierkirsche bis zur Zwetschge. Im April ist ihre grosse Zeit." },
+    { "g": "Aesculus", "titel": "Die Rosskastanie: Kerzen im Mai", "text": "{n} Rosskastanien prägen Bern, zum Beispiel auf der Münsterplattform. Im Mai stehen ihre Blüten wie Kerzen auf den Zweigen." },
+    { "g": "Sambucus", "titel": "Der Holunder: Sirup aus Blüten", "text": "Nur {n} Holunder stehen im Kataster – zu finden ist er trotzdem überall. Aus seinen Blütendolden wird im Juni Sirup gemacht." },
+    { "g": "Tilia", "titel": "Die Linde: der Duft des Sommers", "text": "{n} Linden stehen in Bern – die zweithäufigste Gattung. Im Juli duften ihre Blüten, und die Bienen summen." },
+    { "g": "Styphnolobium", "titel": "Der Schnurbaum: Spätzünder für Bienen", "text": "{n} Schnurbäume wachsen in Bern. Sie blühen im August, wenn sonst kaum noch etwas blüht." },
+    { "g": "Malus", "titel": "Der Apfel: Erntezeit in der Stadt", "text": "{n} Apfelbäume stehen im Kataster, viele davon in Bethlehem. Alte Sorten wie «Berner Rosen» sind dabei." },
+    { "g": "Ginkgo", "titel": "Der Ginkgo: Gold für die Stadt", "text": "{n} Ginkgos stehen in Bern. Im Oktober werden sie goldgelb – und verlieren ihre Blätter dann fast über Nacht." },
+    { "g": "Larix", "titel": "Die Lärche: der Nadelbaum, der Gold trägt", "text": "{n} Lärchen wachsen in Bern. Im November leuchten sie goldgelb und werfen dann als einziger einheimischer Nadelbaum ihre Nadeln ab." },
+    { "g": "Taxus", "titel": "Die Eibe: giftig, uralt und mitten in der Stadt", "text": "{n} Eiben stehen in Bern. Fast alle Teile sind giftig, nur der rote Samenmantel nicht. Warum man sie trotzdem überall pflanzt: Sie ist immergrün, verträgt Schatten und jeden Schnitt." }
+  ],
+  "artikel": [
+    {
+      "id": "muensterplattform",
+      "kategorie": "Bern-Geschichte",
+      "titel": "Der Sprung von der Münsterplattform",
+      "teaser": "1654 soll der Student Theobald Weinzäpfli mit seinem Pferd über die Mauer der Plattform gestürzt sein und überlebt haben. Ein Rundgang zu den Bäumen der Plattform.",
+      "text": [
+        "Die Münsterplattform liegt hoch über der Aare. Ihre hohe Stützmauer fällt steil zur Matte ab.",
+        "Der Sage nach scheute 1654 das Pferd des Studenten Theobald Weinzäpfli und sprang mit ihm über die Mauer. Das Pferd starb, Weinzäpfli soll überlebt haben und später Pfarrer geworden sein.",
+        "Heute ist die Plattform ein schattiger Park. Die Daten zeigen, welche Bäume dort stehen:"
+      ],
+      "ort": { "mitte": [7.4513, 46.9468], "radius": 60, "name": "Münsterplattform" }
+    },
+    {
+      "id": "aelteste-eiche",
+      "kategorie": "Aus den Daten",
+      "titel": "Die älteste Eiche im Kataster",
+      "teaser": "Laut Baumkataster wurde sie 1820 gepflanzt. Wir erklären, warum viele Pflanzjahre nur geschätzt sind.",
+      "text": [
+        "Im Baumkataster der Stadt Bern hat jeder Baum ein Pflanzjahr. Bei jungen Bäumen ist es meist genau bekannt. Bei alten Bäumen musste man es oft schätzen.",
+        "Auffällig: Sehr viele alte Bäume haben genau das Jahr 1890. Das ist vermutlich ein Platzhalter für «alt, Pflanzjahr unbekannt». Baumjäger zeigt es deshalb als «vor 1900 (geschätzt)».",
+        "Lässt man diese Platzhalter weg, ist das die älteste Eiche im Kataster:"
+      ],
+      "aeltester": "Quercus"
+    }
+  ],
+  "lesetipps": [
+    { "titel": "Welcher Baum ist das?", "info": "Kosmos-Naturführer zum Bestimmen von Bäumen und Sträuchern", "farbe": "#2E5E43" },
+    { "titel": "Das geheime Leben der Bäume", "info": "Peter Wohlleben · erzählendes Sachbuch über den Wald", "farbe": "#7A5A3A" }
+  ],
+  "mitmachen": "https://www.bern.ch/themen/umwelt-natur-und-energie/stadtnatur/baume"
+}

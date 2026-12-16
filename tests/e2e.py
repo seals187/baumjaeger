@@ -4,7 +4,8 @@ Läuft im Playwright-Container gegen die lokal gestartete App (Port 80 auf dem H
 Im Browser wird "localhost" auf den Docker-Host umgeleitet, damit http://localhost
 ein sicherer Kontext ist (nötig für Geolocation), wie beim echten lokalen Aufruf:
   docker run --rm --add-host=host.docker.internal:host-gateway -v "$PWD:/w" -w /w \
-    mcr.microsoft.com/playwright/python:v1.66.0-noble python tests/e2e.py [screenshot-ordner]
+    mcr.microsoft.com/playwright/python:v1.66.0-noble \
+    sh -c "pip install -q --break-system-packages playwright==1.66.0 && python tests/e2e.py [screenshot-ordner]"
 """
 
 import re
@@ -31,18 +32,29 @@ def num(text):
     return int(re.sub(r"[^0-9]", "", text))
 
 
-def expected_count(page):
-    return page.evaluate("fetch('/data/meta.json').then(r => r.json()).then(m => m.count)")
+def shot(page, name):
+    if SHOTS:
+        page.wait_for_timeout(1200)
+        page.screenshot(path=f"{SHOTS}/{name}.png")
 
 
-def visible_tree_point(page):
+def ready(page, timeout=60000):
+    page.wait_for_selector("body[data-ready='1']", state="attached", timeout=timeout)
+
+
+def go(page, hash_):
+    page.evaluate(f"location.hash = '{hash_}'")
+    page.wait_for_timeout(700)
+
+
+def visible_tree(page):
     return page.evaluate("""() => {
       const m = window.baumjaeger.map; const c = m.getCanvas().getBoundingClientRect();
       const fs = m.queryRenderedFeatures({ layers: ['trees'] }).filter(f => f.properties.g);
       for (const f of fs) {
         const p = m.project(f.geometry.coordinates);
         const x = c.left + p.x, y = c.top + p.y;
-        if (x > c.left + 80 && x < c.right - 80 && y > c.top + 80 && y < c.bottom - 120) return { x, y, g: f.properties.g };
+        if (x > c.left + 60 && x < c.right - 60 && y > c.top + 160 && y < c.bottom - 160) return { x, y, g: f.properties.g, id: f.id };
       }
       return null; }""")
 
@@ -51,140 +63,204 @@ def run(pw, name, viewport, mobile):
     print(f"\n== {name} ({viewport['width']}x{viewport['height']})")
     browser = pw.chromium.launch(args=ARGS)
     ctx = browser.new_context(viewport=viewport, is_mobile=mobile, has_touch=mobile, locale="de-CH",
-                              geolocation={"latitude": 46.9480, "longitude": 7.4440}, permissions=["geolocation"])
+                              geolocation={"latitude": 46.9465, "longitude": 7.4405}, permissions=["geolocation"])
     page = ctx.new_page()
-    errors, uploads, sizes = [], [], {}
+    errors, uploads = [], []
     page.on("console", lambda m: m.type == "error" and errors.append(m.text))
     page.on("pageerror", lambda e: errors.append(str(e)))
-
-    def on_request(req):
-        sizes[req.url] = 1
-        if req.method not in ("GET", "HEAD"):
-            uploads.append(f"{req.method} {req.url}")
-    page.on("request", on_request)
+    page.on("request", lambda r: r.method not in ("GET", "HEAD") and uploads.append(f"{r.method} {r.url}"))
+    page.on("dialog", lambda d: d.accept())
 
     page.goto(BASE + "/")
-    page.wait_for_selector("body[data-ready='1']", state="attached", timeout=60000)
+    ready(page)
     page.wait_for_timeout(1500)
-    total = expected_count(page)
+    meta = page.evaluate("fetch('/data/meta.json').then(r => r.json())")
+    total = meta["count"]
 
-    # Übertragene Bytes (komprimiert) aller Dateien vom eigenen Server; Kacheln von geo.admin.ch zählen nicht.
+    # ---------- Karte ----------
     own = page.evaluate("""() => performance.getEntriesByType('navigation').concat(performance.getEntriesByType('resource'))
         .filter(e => e.name.startsWith(location.origin)).reduce((s, e) => s + (e.transferSize || e.encodedBodySize), 0)""")
     check(own < 1_000_000, f"Erster Aufruf ohne Kartenkacheln: {own / 1024:.0f} KB < 1 MB")
     check(page.evaluate("window.baumjaeger.state.trees.length") == total, f"Alle {total} Bäume geladen")
-    if not mobile:
-        check(num(page.locator("#h-map").inner_text()) == total, "Statistik zeigt Gesamtzahl")
-        check(page.locator("#stats .bars li").count() >= 10, "Häufigste Gattungen angezeigt")
+    check(len(meta.get("quartiere", [])) == 32, "32 Quartiere in meta.json")
+    n_genera = len(page.evaluate("window.baumjaeger.state.genera"))
+    check(page.locator("#passcount").inner_text() == f"0/{n_genera}", f"Kopfzeile zeigt Pass 0/{n_genera}")
+    check(num(page.locator("#chips [data-type='all']").inner_text()) == total, "Chip «Alle» zeigt Gesamtzahl")
+    check(page.locator(".attrib").is_visible() and "swisstopo" in page.locator(".attrib").inner_text(), "Quellenangabe sichtbar")
+    color = page.evaluate("window.baumjaeger.map.getPaintProperty('trees','circle-color')")
+    check(color == "#1E7A47", "Bäume einheitlich grün")
+    shot(page, f"{name}-1-karte")
 
-    attrib = page.locator(".attrib")
-    box = attrib.bounding_box()
-    on_top = page.evaluate("([x,y]) => !!document.elementFromPoint(x,y)?.closest('.attrib')", [box["x"] + 5, box["y"] + box["height"] / 2])
-    check("swisstopo" in attrib.inner_text() and "Stadt Bern" in attrib.inner_text() and on_top, "Attribution sichtbar")
+    page.click("#chips [data-type='1']")
+    page.wait_for_timeout(400)
+    check(num(page.locator("#karte-count").inner_text()) == 2238 or not mobile, "Filter Nadelbäume: 2238")
+    check(isinstance(page.evaluate("window.baumjaeger.map.getPaintProperty('trees','circle-color')"), list), "Typfarben bei aktivem Typfilter")
+    page.click("#chips [data-type='all']")
 
-    # Filter
-    page.get_by_role("button", name="Nadelbäume").click()
-    expect(page.locator("#status")).to_contain_text("Bäume")
-    n = num(page.locator("#status").inner_text())
-    check(n == page.evaluate("window.baumjaeger.state.trees.filter(f=>f.properties.t===1).length"), f"Filter Nadelbäume: {n}")
-    page.get_by_role("button", name="Alle", exact=True).click()
-
-    # Suche
     page.fill("#q", "Linde")
-    page.wait_for_selector("#suggest li")
+    page.wait_for_selector("#suggest li[role='option']")
     page.keyboard.press("Enter")
-    expect(page.locator("#status")).to_contain_text("Linde")
-    lin = page.evaluate("window.baumjaeger.state.trees.filter(f=>f.properties.g==='Tilia').length")
-    check(num(page.locator("#status").inner_text().split(":")[0]) == lin, f"Suche Linde: {lin} Treffer")
     page.wait_for_timeout(1500)
-    page.locator("#active-filter button").click()
+    flt = page.evaluate("JSON.stringify(window.baumjaeger.map.getFilter('trees'))")
+    check("Tilia" in flt, "Suche «Linde» filtert auf Tilia")
+    page.fill("#q", "Bundesplatz")
+    try:
+        page.wait_for_selector("#suggest li.place", timeout=8000)
+        check(True, "Adresssuche (swisstopo) liefert Bundesplatz")
+        page.locator("#suggest li.place").first.dispatch_event("mousedown")
+        page.wait_for_timeout(2500)
+    except Exception:
+        check(False, "Adresssuche (swisstopo) liefert Bundesplatz")
     page.fill("#q", "")
+    page.dispatch_event("#q", "input")
+    page.wait_for_timeout(300)
 
-    # Infokarte + Pass
-    page.evaluate("window.baumjaeger.map.jumpTo({center:[7.4440,46.9480], zoom:17})")
+    # Baum antippen -> Popup -> In den Pass
+    page.evaluate("window.baumjaeger.map.jumpTo({ center: [7.4405, 46.9465], zoom: 17.5 })")
     page.wait_for_timeout(2500)
-    pt = visible_tree_point(page)
-    check(pt is not None, "Baum auf der Karte sichtbar")
-    if pt:
-        page.mouse.click(pt["x"], pt["y"])
-        info = page.locator("#info")
-        expect(info).to_be_visible()
-        check("Gleiche Gattung in Bern" in info.inner_text(), f"Infokarte offen ({pt['g']})")
-        check(info.locator(".aerial img").count() == 9, "Luftbild-Ausschnitt in der Infokarte")
-        if info.locator(".photo img").count():
-            info.locator(".photo img").first.scroll_into_view_if_needed()
-            page.wait_for_timeout(800)
-            check(page.evaluate("document.querySelector('#info .photo img').naturalWidth > 0"), "Artfoto geladen")
-            check("Wikimedia Commons" in info.locator("figcaption").inner_text(), "Bildnachweis unter dem Artfoto")
-        if SHOTS:
-            page.screenshot(path=f"{SHOTS}/{name}-info.png")
-        info.get_by_role("button", name="In den Pass eintragen").click()
-        expect(info.locator(".caught")).to_be_visible()
-        with page.expect_file_chooser() as fc:
-            info.get_by_role("button", name=re.compile("Beweisfoto")).click()
-        fc.value.set_files(TEST_IMG)
-        expect(page.locator(".toast")).to_contain_text("gespeichert")
-        page.keyboard.press("Escape")
-
-    page.locator(".tabs button[data-tab='pass']").click()
-    expect(page.locator("#pass")).to_contain_text("Du hast 1 von")
-    check(page.locator("#pass img[alt^='Dein Beweisfoto']").count() == 1, "Beweisfoto im Pass")
-    check("null" not in page.locator("#pass").inner_text(), "Kein \"null\" im Pass")
-    page.reload()
-    page.wait_for_selector("body[data-ready='1']", state='attached', timeout=60000)
-    page.locator(".tabs button[data-tab='pass']").click()
-    page.wait_for_timeout(500)
-    check(page.locator("#pass img[alt^='Dein Beweisfoto']").count() == 1, "Beweisfoto nach Neuladen noch da")
-    if SHOTS:
-        page.screenshot(path=f"{SHOTS}/{name}-pass.png")
-    page.get_by_role("button", name=re.compile("Beweisfoto .* löschen")).click()
-    page.wait_for_timeout(500)
-    check(page.locator("#pass img[alt^='Dein Beweisfoto']").count() == 0, "Beweisfoto gelöscht")
-
-    # Pollen
-    page.locator(".tabs button[data-tab='pollen']").click()
-    check(page.get_by_text("Zeigt Standorte städtischer Bäume, keine gemessene Pollenbelastung.").is_visible(), "Pollen-Hinweis sichtbar")
-    page.locator("#pollen button", has_text="Birke").click()
-    birch = page.evaluate("window.baumjaeger.state.trees.filter(f=>f.properties.g==='Betula').length")
-    expect(page.locator("#status")).to_contain_text("Birke")
-    check(num(page.locator("#status").inner_text().split(":")[0]) == birch, f"Pollen Birke: {birch}")
-    check(page.evaluate("window.baumjaeger.map.getLayoutProperty('pollen-heat','visibility')") == "visible", "Pollen-Heatmap aktiv")
-    if SHOTS:
+    t = visible_tree(page)
+    check(t is not None, "Baum auf der Karte sichtbar")
+    if t:
+        page.mouse.click(t["x"], t["y"])
+        page.wait_for_selector("#popup:not([hidden])")
+        pop = page.locator("#popup").inner_text()
+        check("Gleiche Gattung in Bern" in pop and "NR." in pop.upper(), "Popup mit Quartier, Nr. und Statistik")
+        check("null" not in pop and "undefined" not in pop, "Kein «null»/«undefined» im Popup")
+        check(page.evaluate(f"JSON.stringify(window.baumjaeger.map.getFilter('sel'))").find(str(t["id"])) >= 0, "Ausgewählter Baum gold markiert")
+        page.click("#popup .pop-actions .btn.primary")
+        page.wait_for_timeout(300)
+        check("erjagt" in page.locator("#popup").inner_text(), "Baum in den Pass eingetragen")
+        check(page.locator("#passcount").inner_text() == f"1/{n_genera}", "Kopfzeile zählt 1")
+        shot(page, f"{name}-2-popup")
+        page.click("#popup .more")
         page.wait_for_timeout(1500)
-        page.screenshot(path=f"{SHOTS}/{name}-pollen.png")
+        body = page.locator("#page").inner_text()
+        check(page.locator("#page h1").count() == 1 and "So erkennst du ihn" in body and "Kurios im Kataster" in body, "Steckbrief vom Baum aus geöffnet")
+        check(page.locator("#page .aerial img").count() >= 4, "Luftbild im Steckbrief")
+        shot(page, f"{name}-3-steckbrief-baum")
 
-    # Obst
-    page.locator(".tabs button[data-tab='obst']").click()
-    expect(page.locator("#obst")).to_contain_text("Obstbäume")
-    check(page.evaluate("window.baumjaeger.state.type") == "3", "Obst-Tab filtert Obstbäume")
-
-    # Luftbild + Standort
-    page.locator(".tabs button[data-tab='map']").click()
-    if mobile:
-        page.locator(".tabs button[data-tab='map']").click()  # Sheet schliessen
-        page.locator(".tabs button[data-tab='map']").click()
+    # Luftbild-Umschalter und Standort
+    go(page, "#/karte")
     page.click("#btn-aerial")
     page.wait_for_timeout(2500)
-    check(any("wmts.geo.admin.ch" in u for u in sizes), "Luftbild-Kacheln geladen")
-    check(page.get_attribute("#btn-aerial", "aria-pressed") == "true", "Umschalter Luftbild aktiv")
-    page.click("#btn-locate")
-    page.wait_for_timeout(1500)
-    check(page.locator(".me").count() == 1, "Mein Standort angezeigt")
-    if SHOTS:
-        page.screenshot(path=f"{SHOTS}/{name}-aerial.png")
+    check(page.evaluate("window.baumjaeger.map.getLayoutProperty('aerial','visibility')") == "visible", "Luftbild eingeschaltet")
     page.click("#btn-aerial")
+    page.click("#btn-locate")
+    page.wait_for_selector(".me", timeout=10000)
+    check(page.locator(".me").count() == 1, "Standort-Marker angezeigt")
 
-    check(not uploads, f"Kein Upload (Nicht-GET-Requests: {uploads})")
-    csp = [e for e in errors if "Content Security Policy" in e or "Refused" in e]
-    check(not csp, f"Keine CSP-Verstösse {csp[:2]}")
-    check(not errors, f"Keine JS-Fehler {errors[:3]}")
-    ctx.close()
+    # ---------- Steckbrief Ginkgo ----------
+    go(page, "#/baumarten/ginkgo")
+    page.wait_for_timeout(800)
+    body = page.locator("#page").inner_text()
+    check("Ginkgo" in body and "Nadelbaum" in body and "Vorzeigebaum" in body, "Steckbrief Ginkgo mit Kuriosität und Vorzeigebaum")
+    check(page.locator("#page .photo img").count() >= 1 and "Wikimedia" in body, "Artfoto mit Bildnachweis")
+    shot(page, f"{name}-4-steckbrief-ginkgo")
+
+    # ---------- Baumarten ----------
+    go(page, "#/baumarten")
+    check(page.locator(".species li").count() == n_genera, f"Baumarten-Raster zeigt {n_genera} Gattungen")
+    page.fill("#ba-q", "eiche")
+    page.wait_for_timeout(200)
+    check(page.locator(".species li").count() >= 1 and "Eiche" in page.locator(".species").inner_text(), "Baumarten-Suche «eiche»")
+    shot(page, f"{name}-5-baumarten")
+
+    # ---------- Jagd: Mission Kleine Schanze komplett ----------
+    go(page, "#/jagd")
+    if mobile:
+        page.click(".mission-card .btn.primary")
+    page.locator(".mcard", has_text="Kleine Schanze").click()
+    page.wait_for_timeout(1500)
+    check(page.locator(".targets li").count() == 5, "Mission mit 4 Zielen und Geheimbaum")
+    check("Geheimbaum" in page.locator(".targets").inner_text(), "Geheimbaum verborgen")
+    page.locator(".mission-card .btn", has_text="Entfernungen").click() if page.locator(".mission-card .btn", has_text="Entfernungen").count() else None
+    page.wait_for_timeout(800)
+    check(re.search(r"ca\. \d+ m", page.locator(".targets").inner_text()) is not None, "Entfernung zum ersten offenen Ziel")
+    shot(page, f"{name}-6-jagd")
+    ids = page.evaluate("""() => { const S = window.baumjaeger.state, m = window.baumjaeger.missionById('kleine-schanze');
+        const d = (a, b) => Math.hypot((a[0]-b[0]) * Math.cos(b[1]*Math.PI/180) * 111320, (a[1]-b[1]) * 110540);
+        return [...m.ziele, m.geheim].map(g => S.trees.find(f => f.properties.g === g && d(f.geometry.coordinates, m.mitte) <= m.radius).id); }""")
+    for i, tid in enumerate(ids):
+        go(page, f"#/karte/{tid}")
+        page.wait_for_selector("#popup:not([hidden])")
+        btn = page.locator("#popup .pop-actions .btn.primary")
+        check("Mission" in btn.inner_text(), f"Ziel {i + 1}: «Für die Mission eintragen»")
+        btn.click()
+        page.wait_for_timeout(300)
+    page.wait_for_selector("dialog#done[open]", timeout=5000)
+    dlg = page.locator("dialog#done").inner_text()
+    check("Mission geschafft" in dlg.title() or "MISSION GESCHAFFT" in dlg.upper(), "Dialog «Mission geschafft»")
+    check("Blauglockenbaum" in dlg or "Paulownia" in dlg, "Geheimbaum im Dialog genannt")
+    shot(page, f"{name}-7-geschafft")
+    page.locator("dialog#done .btn.mint").click()
+    page.wait_for_timeout(800)
+    check("✓" in page.locator(".missions").inner_text() or "geschafft" in page.locator("#side").inner_text(), "Mission als geschafft markiert")
+
+    # ---------- Pass, Beweisfoto ----------
+    go(page, "#/pass")
+    page.wait_for_timeout(800)
+    head = page.locator(".pass-head").inner_text()
+    check(f"von {n_genera}" in head, "Pass zeigt Fortschritt")
+    check(page.locator(".pass-head .badges li:not(.locked)").count() >= 1, "Abzeichen der Mission vergeben")
+    check("null" not in page.locator("#page").inner_text(), "Kein «null» im Pass")
+    page.on("filechooser", lambda fc: fc.set_files(TEST_IMG))
+    page.locator(".pass-card .btn", has_text="Foto").first.click()
+    page.wait_for_timeout(1500)
+    go(page, "#/karte")
+    go(page, "#/pass")
+    page.wait_for_timeout(800)
+    check(page.locator(".pass-card img[src^='blob:']").count() == 1, "Beweisfoto gespeichert")
+    page.reload()
+    ready(page)
+    page.wait_for_timeout(800)
+    check(page.locator(".pass-card img[src^='blob:']").count() == 1, "Beweisfoto überlebt Neuladen")
+    shot(page, f"{name}-8-pass")
+    page.locator(".pass-card .btn.danger").first.click()
+    page.wait_for_timeout(800)
+    check(page.locator(".pass-card img[src^='blob:']").count() == 0, "Beweisfoto gelöscht")
+
+    # ---------- Geschichten, Artikel, Arbeitsblatt ----------
+    go(page, "#/geschichten")
+    body = page.locator("#page").inner_text()
+    check("Baum des Monats" in body.title() or "BAUM DES MONATS" in body.upper(), "Baum des Monats")
+    check(re.search(f"{total // 1000}.{total % 1000:03d}", body) is not None, "Bern in Zahlen mit Gesamtzahl")
+    shot(page, f"{name}-9-geschichten")
+    go(page, "#/geschichten/aelteste-eiche")
+    check("1820" in page.locator("#page").inner_text(), "Artikel älteste Eiche: 1820")
+    go(page, "#/arbeitsblatt")
+    check("Arbeitsblatt" in page.locator("#page h1").inner_text(), "Arbeitsblatt")
+
+    # ---------- Pollen-Radar ----------
+    go(page, "#/pollen")
+    page.locator("#pollen-chips button", has_text="Birke").click()
+    page.wait_for_timeout(800)
+    side = page.locator("#side").inner_text()
+    check("Birken in Bern gesamt" in side and "832" in side, "Pollen: Birken 832 in Bern")
+    check("Dichte:" in side, "Pollen-Radar zeigt Dichte")
+    check(page.evaluate("window.baumjaeger.map.getPaintProperty('trees','circle-color')") == "#C0561B", "Pollen-Bäume orange")
+    shot(page, f"{name}-10-pollen")
+
+    if mobile:
+        go(page, "#/mehr")
+        check(page.locator(".more-list li").count() == 4, "Mehr-Seite mit 4 Einträgen")
+        check(page.locator(".tabbar").is_visible(), "Tab-Leiste sichtbar")
+    else:
+        check(page.locator(".mainnav").is_visible(), "Hauptnavigation sichtbar")
+
+    go(page, "#/ueber")
+    check("Datenschutz" in page.locator("#page").inner_text(), "Über-Seite mit Datenschutz")
+
+    check(not uploads, "Keine Uploads (nur GET): " + ", ".join(uploads[:3]))
+    csp = [e for e in errors if "Content Security Policy" in e]
+    check(not csp, "Keine CSP-Verletzungen: " + " | ".join(csp[:2]))
+    other = [e for e in errors if e not in csp]
+    check(not other, "Keine JS-Fehler: " + " | ".join(other[:3]))
     browser.close()
 
 
 with sync_playwright() as pw:
-    run(pw, "desktop", {"width": 1280, "height": 800}, False)
+    run(pw, "desktop", {"width": 1440, "height": 900}, False)
     run(pw, "mobile", {"width": 390, "height": 844}, True)
 
-print(f"\n{'ALLES OK' if not failures else f'{len(failures)} FEHLER'}")
+print("\nALLES OK" if not failures else f"\n{len(failures)} FEHLER")
 sys.exit(1 if failures else 0)

@@ -49,7 +49,51 @@ _Avoid_: Referenzbild
 Ein eigenes Foto zu einem Eintrag im Baum-Pass. Es bleibt nur auf dem Gerät der Person.
 _Avoid_: Upload, Nutzerfoto
 
+**Abzeichen**:
+Eine Auszeichnung, die sich aus dem Baum-Pass ergibt, etwa für eine geschaffte Mission oder für 10 erjagte Gattungen. Sie wird nicht verdient und gespeichert, sondern immer aus dem Pass abgelesen.
+_Avoid_: Badge, Trophäe, Medaille
+
+## Jagd
+
+**Mission**:
+Eine Aufgabe in einem markierten Gebiet: Finde dort bestimmte Gattungen und einen Geheimbaum. Es ist immer höchstens eine Mission aktiv.
+_Avoid_: Quest, Challenge, Rundgang (als Fachbegriff)
+
+**Ziel**:
+Eine Gattung, die man in einer Mission innerhalb des Gebiets finden muss.
+_Avoid_: Aufgabe, Checkpoint
+
+**Geheimbaum**:
+Das letzte Ziel einer Mission. Es ist eine seltene Gattung, deren Name erst nach dem Finden erscheint.
+
+**Gefunden**:
+Ein Ziel ist gefunden, sobald man während der aktiven Mission einen Baum dieser Gattung im Gebiet einträgt.
+_Avoid_: erledigt, abgehakt
+
+## Baumarten und Geschichten
+
+**Steckbrief**:
+Die Seite zu einer Gattung mit Erkennungsmerkmalen, Wissenswertem und Zahlen aus Bern. Wird sie von einem Baum aus geöffnet, zeigt sie zusätzlich diesen Baum.
+_Avoid_: Artenseite, Profil
+
+**Vorzeigebaum**:
+Der Baum, den ein Steckbrief ohne Baum-Kontext zeigt: der älteste Baum der Gattung mit echtem Pflanzjahr.
+
+**Kurios im Kataster**:
+Eine Auffälligkeit in den Daten der Stadt, etwa ein Ginkgo, der als Nadelbaum eingetragen ist.
+
+**Quartier**:
+Einer der 32 Statistischen Bezirke der Stadt Bern, in dem ein Baum steht (z. B. Kirchenfeld).
+_Avoid_: Stadtteil (das sind die 6 grösseren Einheiten), Kreis
+
+**Baum des Monats**:
+Eine Gattung, die die Seite „Geschichten“ einen Monat lang vorstellt.
+
 ## Pollen
 
 **Pollen-Modus**:
-Eine Ansicht, die die Standorte einer allergierelevanten Gattung samt Blütezeit-Richtwerten zeigt. Sie zeigt keine gemessene Pollenbelastung.
+Eine Ansicht, die die Standorte einer allergierelevanten Gattung samt Blütezeit-Richtwerten zeigt. Sie zeigt keine gemessene Pollenbelastung. In der App heisst sie „Pollen-Radar“.
+_Avoid_: Pollenprognose, Pollenbelastung
+
+**Dichte**:
+Wie viele Bäume einer Pollen-Gattung im Umkreis von 500 m stehen, eingeteilt in niedrig, mittel und hoch.

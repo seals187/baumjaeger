@@ -1,11 +1,12 @@
 {
   "_hinweis": "RICHTWERTE, von Hand gepflegt. Typische Blütezeiten im Schweizer Mittelland. Je nach Witterung und Jahr verschieben sich diese um Wochen. Keine Messdaten.",
   "_monate": "1 = Januar ... 12 = Dezember. 'bluete' = möglicher Pollenflug, 'haupt' = typische Hauptblüte.",
+  "dichte": { "_hinweis": "Bäume der Gattung im Umkreis von 500 m", "mittel": 5, "hoch": 20 },
   "genera": [
-    { "g": "Corylus", "bluete": [1, 2, 3], "haupt": [2] },
-    { "g": "Alnus", "bluete": [1, 2, 3, 4], "haupt": [2, 3] },
-    { "g": "Fraxinus", "bluete": [3, 4, 5], "haupt": [4] },
-    { "g": "Betula", "bluete": [3, 4, 5], "haupt": [4] },
-    { "g": "Platanus", "bluete": [4, 5], "haupt": [4] }
+    { "g": "Betula", "plural": "Birken", "bluete": [3, 4, 5], "haupt": [4] },
+    { "g": "Corylus", "plural": "Haseln", "bluete": [1, 2, 3], "haupt": [2] },
+    { "g": "Alnus", "plural": "Erlen", "bluete": [2, 3], "haupt": [2, 3] },
+    { "g": "Fraxinus", "plural": "Eschen", "bluete": [3, 4], "haupt": [3] },
+    { "g": "Platanus", "plural": "Platanen", "bluete": [4, 5], "haupt": [4] }
   ]
 }

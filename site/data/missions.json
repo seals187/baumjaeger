@@ -1,0 +1,50 @@
+{
+  "_hinweis": "Von Hand gepflegt. Jedes Ziel muss im Gebiet (Kreis um 'mitte' mit 'radius' Metern) vorkommen; geprüft mit tools/check_missions.py.",
+  "missions": [
+    {
+      "id": "kleine-schanze",
+      "titel": "Kleine-Schanze-Safari",
+      "kurz": "Rund um die Kleine Schanze",
+      "mitte": [7.4405, 46.9465],
+      "radius": 220,
+      "weg": "ca. 1 km",
+      "ziele": ["Aesculus", "Carpinus", "Corylus", "Ulmus"],
+      "geheim": "Paulownia",
+      "abzeichen": "Schanzen-Ranger"
+    },
+    {
+      "id": "exoten-aare",
+      "titel": "Exoten an der Aare",
+      "kurz": "Marzili und Sandrain",
+      "mitte": [7.4440, 46.9420],
+      "radius": 700,
+      "weg": "ca. 3 km",
+      "ziele": ["Liriodendron", "Ginkgo", "Davidia", "Magnolia"],
+      "geheim": "Taxodium",
+      "abzeichen": "Aare-Entdecker"
+    },
+    {
+      "id": "apfel-pfad",
+      "titel": "Apfel-Pfad Bethlehem",
+      "kurz": "Obstbäume finden · am schönsten im Herbst",
+      "mitte": [7.3814, 46.9620],
+      "radius": 350,
+      "weg": "ca. 1,5 km",
+      "ziele": ["Malus", "Pyrus", "Prunus", "Cydonia"],
+      "geheim": "Sambucus",
+      "abzeichen": "Obst-Pfadfinder"
+    },
+    {
+      "id": "mammut-jagd",
+      "titel": "Mammut-Jagd",
+      "kurz": "Riesen im Engeried",
+      "mitte": [7.4360, 46.9615],
+      "radius": 300,
+      "weg": "ca. 1,5 km",
+      "ziele": ["Sequoiadendron", "Metasequoia", "Liriodendron", "Zelkova"],
+      "geheim": "Cryptomeria",
+      "abzeichen": "Mammut-Profi",
+      "ab": 30
+    }
+  ]
+}

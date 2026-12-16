@@ -2,13 +2,13 @@
 
 **Baumjäger** zeigt alle rund 24'000 städtischen Bäume von Bern auf einer swisstopo-Karte und macht daraus eine Entdeckungstour für Familien und Schulklassen: Bäume anklicken, Gattungen erjagen und im **Baum-Pass** sammeln („Du hast 23 von 84 Baumgattungen erjagt“).
 
-- Karte mit allen Stadtbäumen (Laub-, Nadel-, Obstbäume), Heatmap bei kleinem Zoom
-- Filter, Suche (deutsch oder lateinisch), Infokarte mit Artfoto und Luftbild-Ausschnitt
-- Statistik mit den häufigsten Gattungen
-- Pollen-Modus (Birke, Hasel, Erle, Esche, Platane) mit Blütezeit-Richtwerten
-- Baum-Pass mit eigenen Beweisfotos – bleibt nur auf deinem Gerät
-- Umschalter Karte / Luftbild, „Mein Standort“
-- Desktop und Handy
+- **Karte:** alle Stadtbäume, Filter (Laub, Nadel, Obst, seltene Gattungen), Suche nach Baum oder Strasse, Infokarte mit Quartier und „+ In den Pass“
+- **Jagd:** vier Missionen in Berner Quartieren mit je vier Zielen und einem Geheimbaum, Abzeichen, Teilen
+- **Baumarten:** alle 84 Gattungen, Steckbrief mit Artfoto, Luftbild, „So erkennst du ihn“, „Wusstest du?“ und „Kurios im Kataster“
+- **Geschichten:** Baum des Monats, Bern in Zahlen, Artikel, Arbeitsblatt für Schulklassen zum Ausdrucken
+- **Pollen-Radar:** Birke, Hasel, Erle, Esche, Platane mit Dichte im Umkreis von 500 m und Blütezeit-Kalender
+- **Baum-Pass:** Fortschritt, Abzeichen, eigene Beweisfotos – bleibt nur auf deinem Gerät
+- Umschalter Karte / Luftbild, „Mein Standort“, Desktop und Handy
 
 Keine Datenbank, kein Backend-Server, kein Build-Schritt: Ein Caddy liefert statische Dateien aus, ein kleiner Python-Job holt täglich die Baumdaten.
 
@@ -47,22 +47,49 @@ sh redeploy.sh               # oder: sh redeploy.sh --reset-data
 docker compose
 ├── web   – caddy:2-alpine: liefert ./site und das Volume "data" (zstd/gzip, CSP, Caching)
 └── sync  – python:3-alpine, nur Standardbibliothek: holt die Baumdaten beim Start
-            und täglich um 04:00, schreibt /data/trees.geojson und meta.json (atomar)
+            und täglich um 04:00, ordnet jedem Baum ein Quartier zu und
+            schreibt /data/trees.geojson und meta.json (atomar)
 ```
 
 ```
 site/
-├── index.html, style.css, app.js, photos.js   eigener Code, ES-Module
-├── vendor/                                     MapLibre GL JS 5.24.2 (lokal, kein CDN)
-├── img/species/                                Artfotos (WebP, max. 800 px)
-└── data/names.json, pollen.json, photos.json   Gattungsnamen, Pollen-Richtwerte, Bildnachweise
-sync/sync.py                                    Abruf des Baumkatasters
-tools/fetch_photos.py                           einmaliges Holen der Artfotos
+├── index.html, style.css     Gerüst und Design (Schrift Inter, lokal in fonts/)
+├── app.js                    Start und Router (#/karte, #/jagd, #/baumarten/<gattung>, #/baum/<id>, …)
+├── core.js                   Daten, Baum-Pass, Missionen, Abzeichen, DOM-Helfer
+├── map.js, views.js          Karte und die Ansichten Karte, Jagd, Pollen-Radar
+├── pages.js, leaves.js       Steckbrief, Baumarten, Pass, Geschichten, Blattformen
+├── photos.js                 Beweisfotos (IndexedDB)
+├── vendor/                   MapLibre GL JS 5.24.2 (lokal, kein CDN)
+├── img/species/              Artfotos (WebP, max. 800 px)
+└── data/                     names, photos, pollen, missions, steckbriefe, geschichten (JSON, von Hand gepflegt)
+sync/sync.py                  Abruf des Baumkatasters und der Statistischen Bezirke
+tools/fetch_photos.py         einmaliges Holen der Artfotos
+tools/check_missions.py       prüft, ob alle Missionsziele im Gebiet vorkommen
+tests/e2e.py                  End-to-End-Test (Playwright), Desktop und Handy
 ```
 
 Der sync-Job prüft, dass die Anzahl der Bäume mit `returnCountOnly` übereinstimmt und alle Koordinaten in Bern liegen. Schlägt der Abruf fehl, bleibt die alte `trees.geojson` bestehen. Die Gattungsbezeichnungen der Stadt werden vereinheitlicht (z. B. „Prunus Kultursorte“ → *Prunus*, „Malus-Hybriden“ → *Malus*). Begriffe stehen in [GLOSSARY.md](GLOSSARY.md).
 
 MapLibre 5 statt 6: Version 6 ist rund 180 KB (gzip) grösser. Damit wäre das Ziel „erster Seitenaufruf unter 1 MB“ nicht erreichbar.
+
+### Missionen und Texte pflegen
+
+Missionen stehen in `site/data/missions.json` (Mittelpunkt, Radius in Metern, Ziele, Geheimbaum, Abzeichen). Nach einer Änderung prüfen, ob alle Ziele im Gebiet vorkommen:
+
+```sh
+docker run --rm --add-host=host.docker.internal:host-gateway -v "$PWD:/w" -w /w python:3-alpine \
+  python tools/check_missions.py http://host.docker.internal/data/trees.geojson
+```
+
+Steckbrief-Texte (`steckbriefe.json`) gibt es für die 30 häufigsten Gattungen und alle Missionsziele; andere Gattungen bekommen automatische Texte aus den Daten. Baum des Monats und Artikel stehen in `geschichten.json`.
+
+### Test
+
+```sh
+docker run --rm --add-host=host.docker.internal:host-gateway -v "$PWD:/w" -w /w \
+  mcr.microsoft.com/playwright/python:v1.66.0-noble \
+  sh -c "pip install -q --break-system-packages playwright==1.66.0 && python tests/e2e.py"
+```
 
 ### Artfotos neu holen
 
@@ -80,12 +107,16 @@ docker run --rm -v "$PWD:/w" -w /w python:3-alpine sh -c "pip install -q pillow 
 - Eigene Fotos werden im Browser verkleinert und über ein Canvas neu gezeichnet. Dabei gehen EXIF- und GPS-Daten verloren.
 - Der Standort wird nur auf Klick abgefragt und nicht übertragen.
 - Der Browser lädt Kartenkacheln und Luftbilder direkt von swisstopo (`vectortiles.geo.admin.ch`, `wmts.geo.admin.ch`).
+- Bei der Strassensuche geht der Suchtext (ab 3 Zeichen) an den swisstopo-Suchdienst (`api3.geo.admin.ch`). Die Baumsuche läuft nur im Browser.
 
 ## Quellen und Lizenzen
 
+- **Quartiere:** Statistische Bezirke der Stadt Bern (32 Bezirke), Geodaten Stadt Bern über [map.bern.ch](https://map.bern.ch/arcgis/rest/services/Geoportal/Statistische_Bezirke/MapServer/0).
 - **Baumkataster:** Stadt Bern, über [map.bern.ch](https://map.bern.ch/arcgis/rest/services/Geoportal/Baumkataster/MapServer/0) bzw. [opendata.swiss](https://opendata.swiss/de/dataset?q=Baumkataster%20Bern). Lizenz: „Freie Nutzung. Quellenangabe ist Pflicht.“ In der App steht dauerhaft „Bäume: Stadt Bern (Baumkataster)“.
 - **Hintergrundkarte und Luftbild:** © [swisstopo](https://www.swisstopo.admin.ch), Light Base Map (Vektor) und SWISSIMAGE. Kostenlos nach Fair Use (Webapps bis ca. 20'000 Nutzer/Tag), Quellenangabe Pflicht. **Für eine kommerzielle Nutzung vorher bei swisstopo nachfragen ([geodata@swisstopo.ch](mailto:geodata@swisstopo.ch)), da die Lizenzangaben zum Light-Base-Map-Style uneinheitlich sind.**
 - **Artfotos:** Wikimedia Commons, nur CC0, CC BY, CC BY-SA und Public Domain. Urheber, Lizenz und Link stehen pro Bild in `site/data/photos.json` und in der App unter jedem Foto. Die Bilder sind verkleinert und ins WebP-Format umgewandelt.
 - **Pollen-Blütezeiten:** von Hand gepflegte Richtwerte, keine Messdaten. Die App zeigt Standorte städtischer Bäume, keine gemessene Pollenbelastung.
+- **Steckbriefe, Missionen, Geschichten:** eigene Texte, Teil von Baumjäger.
 - **MapLibre GL JS:** BSD-3-Clause, siehe `site/vendor/MAPLIBRE-LICENSE.txt`.
+- **Schrift Inter:** SIL Open Font License 1.1, siehe `site/fonts/OFL.txt`.
 - **Baumjäger selbst:** GNU AGPL-3.0, siehe [LICENSE](LICENSE).

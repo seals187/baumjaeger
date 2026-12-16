@@ -4,84 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Baumjäger – Berns Stadtbäume entdecken</title>
-<meta name="description" content="Baumjäger: Entdecke alle städtischen Bäume von Bern auf der Karte und sammle Baumgattungen in deinem Baum-Pass.">
-<meta name="theme-color" content="#1B4A33">
+<meta name="description" content="Baumjäger: Entdecke alle städtischen Bäume von Bern, löse Missionen und sammle Baumgattungen in deinem Baum-Pass.">
+<meta name="theme-color" content="#1F5C3D">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
 <link rel="stylesheet" href="style.css">
 <script src="vendor/maplibre-gl.js" defer></script>
 <script type="module" src="app.js"></script>
 </head>
-<body data-tab="map">
+<body data-view="karte">
+<a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="top">
-  <a class="logo" href="./" aria-label="Baumjäger – Startseite">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#tree"/></svg>
-    <span>Baumjäger</span>
-  </a>
-  <form class="search" role="search" autocomplete="off">
-    <label class="sr" for="q">Baum suchen</label>
-    <input id="q" type="search" placeholder="Baum suchen, z. B. Linde" role="combobox"
-           aria-autocomplete="list" aria-expanded="false" aria-controls="suggest">
-    <ul id="suggest" role="listbox" aria-label="Vorschläge" hidden></ul>
-  </form>
+  <a class="logo" href="#/karte">Baumjäger</a>
+  <nav class="mainnav" aria-label="Hauptnavigation">
+    <a href="#/karte" data-s="karte">Karte</a>
+    <a href="#/jagd" data-s="jagd">Jagd</a>
+    <a href="#/baumarten" data-s="baumarten">Baumarten</a>
+    <a href="#/geschichten" data-s="geschichten">Geschichten</a>
+    <a href="#/pollen" data-s="pollen">Pollen</a>
+  </nav>
+  <a class="passlink" id="passlink" href="#/pass"><span class="desk-only">Mein Pass · </span><span class="mobile-only" aria-hidden="true">Pass </span><span id="passcount">0/0</span><span class="sr"> Gattungen erjagt</span></a>
 </header>
 
-<nav class="tabs" aria-label="Ansichten">
-  <button type="button" data-tab="map" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 2.2 6 2v11.6l-6-2V6.2Z"/></svg>Karte</button>
-  <button type="button" data-tab="pass" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm6 4a4 4 0 0 0-1 7.9V17h2v-3.1A4 4 0 0 0 12 6Z"/></svg>Pass</button>
-  <button type="button" data-tab="pollen" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 1 3 3 3 3 0 0 1 4 4 3 3 0 0 1-1 5 3 3 0 0 1-4 4 3 3 0 0 1-4 0 3 3 0 0 1-4-4 3 3 0 0 1-1-5 3 3 0 0 1 4-4 3 3 0 0 1 3-3Zm0 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>Pollen</button>
-  <button type="button" data-tab="obst" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 3c2 0 3 1 3 1s-1 2-3 2c0 0 0 1 0 1 3-1 7 0 7 6s-4 9-6 9c-1 0-1.5-.5-2-.5s-1 .5-2 .5c-2 0-6-3-6-9s4-7 7-6c0-2 1-4 2-4Z"/></svg>Obst</button>
+<div id="main">
+  <div class="shell" id="shell">
+    <div class="bar" id="bar"></div>
+    <aside class="side" id="side" aria-label="Seitenleiste"></aside>
+    <div class="mapwrap">
+      <div id="map" role="region" aria-label="Karte der Stadtbäume von Bern"></div>
+      <div class="legend desk-only" aria-hidden="true"><span><i class="dot green"></i>Stadtbaum</span><span><i class="dot gold"></i>Ausgewählt</span></div>
+      <div class="overlay" id="overlay"></div>
+      <div class="mapbtns">
+        <button type="button" id="btn-aerial" aria-pressed="false" aria-label="Luftbild anzeigen" title="Karte / Luftbild">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 2-1.1 7 3.9 7-3.9 2 1.1-9 5-9-5Zm0 4 2-1.1 7 3.9 7-3.9 2 1.1-9 5-9-5Z"/></svg>
+          <span>Luftbild</span>
+        </button>
+        <button type="button" id="btn-locate" aria-label="Mein Standort" title="Mein Standort">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 2h2v3.1A7 7 0 0 1 18.9 11H22v2h-3.1A7 7 0 0 1 13 18.9V22h-2v-3.1A7 7 0 0 1 5.1 13H2v-2h3.1A7 7 0 0 1 11 5.1V2Zm1 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 2.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/></svg>
+        </button>
+      </div>
+      <article class="popup" id="popup" aria-labelledby="pop-title" hidden></article>
+      <p class="attrib">© <a href="https://www.swisstopo.admin.ch" target="_blank" rel="noopener">swisstopo</a> · Bäume: <a href="https://opendata.swiss/de/dataset?q=Baumkataster%20Bern" target="_blank" rel="noopener">Stadt Bern (Baumkataster)</a></p>
+    </div>
+  </div>
+  <main class="page" id="page" hidden></main>
+</div>
+
+<nav class="tabbar" aria-label="Ansichten">
+  <a href="#/karte" data-s="karte">Karte</a>
+  <a href="#/jagd" data-s="jagd">Jagd</a>
+  <a href="#/pass" data-s="pass">Pass</a>
+  <a href="#/mehr" data-s="mehr">Mehr</a>
 </nav>
 
-<aside class="panel" id="panel" aria-label="Seitenleiste">
-  <section data-panel="map" id="p-map" aria-labelledby="h-map">
-    <h2 id="h-map">Bäume werden geladen …</h2>
-    <div id="stats"></div>
-  </section>
-  <section data-panel="pass" id="p-pass" aria-labelledby="h-pass" hidden>
-    <h2 id="h-pass">Dein Baum-Pass</h2>
-    <div id="pass"></div>
-  </section>
-  <section data-panel="pollen" id="p-pollen" aria-labelledby="h-pollen" hidden>
-    <h2 id="h-pollen">Pollen-Modus</h2>
-    <p class="warn">Zeigt Standorte städtischer Bäume, keine gemessene Pollenbelastung.</p>
-    <div id="pollen"></div>
-  </section>
-  <section data-panel="obst" id="p-obst" aria-labelledby="h-obst" hidden>
-    <h2 id="h-obst">Obstbäume</h2>
-    <div id="obst"></div>
-  </section>
-</aside>
-
-<main class="mapwrap">
-  <div id="map" role="region" aria-label="Karte der Stadtbäume von Bern"></div>
-  <div class="chips" role="group" aria-label="Filter">
-    <button type="button" data-type="all" aria-pressed="true">Alle</button>
-    <button type="button" data-type="2" aria-pressed="false"><i class="dot t2"></i>Laubbäume</button>
-    <button type="button" data-type="1" aria-pressed="false"><i class="dot t1"></i>Nadelbäume</button>
-    <button type="button" data-type="3" aria-pressed="false"><i class="dot t3"></i>Obstbäume</button>
-    <button type="button" data-type="rare" aria-pressed="false">Seltene Gattungen</button>
-    <span id="active-filter"></span>
-  </div>
-  <div class="mapbtns">
-    <button type="button" id="btn-aerial" aria-pressed="false" aria-label="Luftbild anzeigen" title="Karte / Luftbild">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 2-1.1 7 3.9 7-3.9 2 1.1-9 5-9-5Zm0 4 2-1.1 7 3.9 7-3.9 2 1.1-9 5-9-5Z"/></svg>
-      <span>Luftbild</span>
-    </button>
-    <button type="button" id="btn-locate" aria-label="Mein Standort" title="Mein Standort">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 2h2v3.1A7 7 0 0 1 18.9 11H22v2h-3.1A7 7 0 0 1 13 18.9V22h-2v-3.1A7 7 0 0 1 5.1 13H2v-2h3.1A7 7 0 0 1 11 5.1V2Zm1 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 2.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/></svg>
-    </button>
-  </div>
-  <article id="info" class="info" aria-labelledby="info-title" hidden></article>
-  <p class="attrib">© <a href="https://www.swisstopo.admin.ch" target="_blank" rel="noopener">swisstopo</a> · Bäume: <a href="https://opendata.swiss/de/dataset?q=Baumkataster%20Bern" target="_blank" rel="noopener">Stadt Bern (Baumkataster)</a></p>
-  <p id="status" class="status" role="status" aria-live="polite"></p>
-</main>
-
+<dialog id="done" aria-label="Mission geschafft"></dialog>
 <input type="file" id="photo-input" accept="image/*" capture="environment" hidden>
 
 <svg class="sprite" width="0" height="0" aria-hidden="true">
-  <symbol id="tree" viewBox="0 0 32 32"><circle cx="16" cy="12" r="10" fill="#2E7D4F"/><circle cx="11" cy="15" r="6" fill="#3F9A63"/><circle cx="21" cy="9" r="5" fill="#3F9A63"/><rect x="14.5" y="18" width="3" height="12" rx="1.5" fill="#7A4E2D"/></symbol>
+  <symbol id="tree" viewBox="0 0 32 32"><circle cx="16" cy="13" r="11" fill="#2E8B57"/><circle cx="11" cy="15" r="7" fill="#3FA06A"/><circle cx="20" cy="10" r="7" fill="#25744A"/><rect x="14.5" y="20" width="3" height="11" rx="1" fill="#5B4636"/></symbol>
 </svg>
 </body>
 </html>

@@ -16,6 +16,8 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 QUERY_URL = "https://map.bern.ch/arcgis/rest/services/Geoportal/Baumkataster/MapServer/0/query"
+# 32 Statistische Bezirke der Stadt Bern ("Quartiere" in der App)
+DISTRICT_URL = "https://map.bern.ch/arcgis/rest/services/Geoportal/Statistische_Bezirke/MapServer/0/query"
 DATA_DIR = os.environ.get("DATA_DIR", "/data")
 SYNC_HOUR = int(os.environ.get("SYNC_HOUR", "4"))
 CONTACT = os.environ.get("CONTACT_EMAIL", "").strip()
@@ -54,8 +56,8 @@ def normalize_genus(raw):
     return GENUS_FIX.get(s, s)
 
 
-def get_json(params):
-    url = QUERY_URL + "?" + urllib.parse.urlencode(params)
+def get_json(params, base=QUERY_URL):
+    url = base + "?" + urllib.parse.urlencode(params)
     delay = 2.0
     for attempt in range(1, RETRIES + 1):
         try:
@@ -100,6 +102,51 @@ def fetch():
     return total, features
 
 
+def fetch_districts():
+    """[(name, [ring, ...]), ...] sortiert nach Bezirksnummer. Ringe als Listen von (lon, lat)."""
+    data = get_json({"where": "1=1", "outFields": "Nummer,Name", "outSR": "4326", "f": "geojson"}, DISTRICT_URL)
+    out = []
+    for f in sorted(data["features"], key=lambda f: f["properties"]["Nummer"]):
+        g = f["geometry"]
+        polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+        out.append((f["properties"]["Name"], [ring for poly in polys for ring in poly]))
+    if len(out) < 20:
+        raise ValueError(f"Nur {len(out)} Bezirke erhalten")
+    return out
+
+
+def _in_rings(x, y, rings):
+    """Gerade-Ungerade-Regel über alle Ringe (Löcher werden dadurch korrekt ausgeschlossen)."""
+    inside = False
+    for ring in rings:
+        j = len(ring) - 1
+        for i in range(len(ring)):
+            xi, yi = ring[i][0], ring[i][1]
+            xj, yj = ring[j][0], ring[j][1]
+            if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi:
+                inside = not inside
+            j = i
+    return inside
+
+
+def assign_districts(feats, districts):
+    boxes = []
+    for _, rings in districts:
+        xs = [p[0] for r in rings for p in r]
+        ys = [p[1] for r in rings for p in r]
+        boxes.append((min(xs), min(ys), max(xs), max(ys)))
+    missing = 0
+    for f in feats:
+        x, y = f["geometry"]["coordinates"]
+        for i, ((_, rings), b) in enumerate(zip(districts, boxes)):
+            if b[0] <= x <= b[2] and b[1] <= y <= b[3] and _in_rings(x, y, rings):
+                f["properties"]["q"] = i
+                break
+        else:
+            missing += 1
+    return missing
+
+
 def compact(features):
     out = []
     seen = set()
@@ -140,12 +187,21 @@ def run_once():
     if len(raw) != total:
         raise ValueError(f"Anzahl stimmt nicht: {len(raw)} statt {total}")
     feats = compact(raw)
+    quartiere = []
+    try:
+        districts = fetch_districts()
+        missing = assign_districts(feats, districts)
+        quartiere = [name for name, _ in districts]
+        log.info("Quartiere zugeordnet, %d Baeume ausserhalb aller Bezirke", missing)
+    except Exception:  # Quartiere sind nett, aber nicht noetig
+        log.exception("Quartiere konnten nicht zugeordnet werden")
     os.makedirs(DATA_DIR, exist_ok=True)
     write_atomic(os.path.join(DATA_DIR, "trees.geojson"), {"type": "FeatureCollection", "features": feats})
     meta = {
         "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "count": len(feats),
         "source": "Stadt Bern, Baumkataster (map.bern.ch)",
+        "quartiere": quartiere,  # Index = Property "q" in trees.geojson
     }
     write_atomic(os.path.join(DATA_DIR, "meta.json"), meta)
     genera = sorted({f["properties"]["g"] for f in feats if "g" in f["properties"]})
