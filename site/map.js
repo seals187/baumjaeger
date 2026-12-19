@@ -1,5 +1,8 @@
 // Die eine MapLibre-Karte, die Karte, Jagd und Pollen-Radar gemeinsam nutzen.
-import { $, h, fill, fmt, S, deName, yearText, quartier, plainArt, slug, catchable, catchTree, toast, pass, isMobile, SWISSIMAGE_URL } from './core.js';
+import { $, h, fill, fmt, S, deName, yearText, quartier, plainArt, slug, catchable, catchTree, toast, pass, isMobile, SWISSIMAGE_URL, aerial } from './core.js';
+
+/** Bäume, die in den letzten so vielen Jahren gepflanzt wurden, fehlen evtl. noch auf dem Luftbild. */
+const YOUNG_YEARS = 3;
 
 const STYLE = 'https://vectortiles.geo.admin.ch/styles/ch.swisstopo.lightbasemap.vt/style.json';
 export const CENTER = [7.444, 46.948];
@@ -111,8 +114,15 @@ export function openPopup(id, { fly = false } = {}) {
   const p = f.properties;
   const box = $('#popup');
   const actions = h('div', { class: 'pop-actions' });
+  const young = p.y && p.y >= new Date().getFullYear() - YOUNG_YEARS;
   fill(box,
     h('button', { type: 'button', class: 'close', 'aria-label': 'Infokarte schliessen', onclick: closePopup }, '×'),
+    h('figure', { class: 'pop-aerial' },
+      h('button', {
+        type: 'button', title: 'Grösser auf der Karte', 'aria-label': 'Luftbild grösser auf der Karte zeigen',
+        onclick: () => { setAerial(true); map.easeTo({ center: f.geometry.coordinates, zoom: 19, duration: 700 }); },
+      }, aerial(f.geometry.coordinates, { label: `Luftbild um Baum Nr. ${p.n ?? ''}` })),
+      h('figcaption', {}, h('span', {}, young ? 'Junger Baum, auf dem Luftbild evtl. noch nicht sichtbar' : 'Luftbild · antippen für grösser'), h('span', {}, '© swisstopo'))),
     h('p', { class: 'eyebrow' }, `${quartier(f)} · Nr. ${p.n ?? '–'}`),
     h('h2', { id: 'pop-title', tabindex: '-1' }, deName(p.g)),
     h('p', { class: 'latin' }, [p.g, plainArt(p.a)].filter(Boolean).join(' · ') || 'Gattung unbekannt'),

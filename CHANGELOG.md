@@ -2,6 +2,16 @@
 
 Alle wichtigen Änderungen an Baumjäger. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.0.3] - 2026-12-19
+
+### Neu
+
+- Infokarte auf der Karte zeigt oben ein Luftbild des Baums (swisstopo). Antippen schaltet die Karte auf Luftbild und zoomt zum Baum. Bei jungen Bäumen ein Hinweis, dass sie auf dem Luftbild evtl. noch fehlen.
+
+### Behoben
+
+- Handy: Die Liste aller Baumarten war breiter als der Bildschirm, rechts wurden Bilder abgeschnitten. Ebenso einige Steckbriefe mit langen Namen (z. B. Mehlbeere/Eberesche, Urweltmammutbaum) und das Arbeitsblatt.
+
 ## [0.0.2] - 2026-12-19
 
 ### Neu
@@ -28,5 +38,6 @@ Erste Version.
 - Täglicher Abgleich der Baumdaten mit der Stadt Bern (`sync`-Container).
 - Docker-Images `ghcr.io/seals187/baumjaeger` (Web) und `ghcr.io/seals187/baumjaeger-sync` für linux/amd64 und linux/arm64.
 
+[0.0.3]: https://github.com/seals187/baumjaeger/releases/tag/v0.0.3
 [0.0.2]: https://github.com/seals187/baumjaeger/releases/tag/v0.0.2
 [0.0.1]: https://github.com/seals187/baumjaeger/releases/tag/v0.0.1

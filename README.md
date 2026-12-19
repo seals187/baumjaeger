@@ -2,7 +2,7 @@
 
 **Baumjäger** zeigt alle rund 24'000 städtischen Bäume von Bern auf einer swisstopo-Karte und macht daraus eine Entdeckungstour für Familien und Schulklassen: Bäume anklicken, Gattungen erjagen und im **Baum-Pass** sammeln („Du hast 23 von 84 Baumgattungen erjagt“).
 
-- **Karte:** alle Stadtbäume, Filter (Laub, Nadel, Obst, seltene Gattungen), Suche nach Baum oder Strasse, Baumart aus einer Liste wählen, Infokarte mit Quartier und „+ In den Pass“
+- **Karte:** alle Stadtbäume, Filter (Laub, Nadel, Obst, seltene Gattungen), Suche nach Baum oder Strasse, Baumart aus einer Liste wählen, Infokarte mit Luftbild des Baums, Quartier und „+ In den Pass“
 - **Jagd:** vier Missionen in Berner Quartieren mit je vier Zielen und einem Geheimbaum, Abzeichen, Teilen
 - **Baumarten:** alle 84 Gattungen, Steckbrief mit Artfoto, Luftbild, „Blatt & Merkmale“ (Blattfoto, Erkennungsmerkmale, „Durchs Jahr“, Blüte/Frucht/Rinde/Wuchs, „Nicht verwechseln“, Bestimmungs-Quiz), „Wusstest du?“ und „Kurios im Kataster“
 - **Geschichten:** Baum des Monats, Bern in Zahlen, Artikel, Arbeitsblatt für Schulklassen zum Ausdrucken

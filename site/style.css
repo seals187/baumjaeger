@@ -228,7 +228,7 @@ h2.section { font-size: 1.8rem; margin: 8px 0 16px; }
 .article { max-width: 760px; }
 .article .lead { font-size: 1.15rem; }
 .article h2 { margin-top: 28px; }
-.species { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
+.species { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 18px; }
 .species-card { display: flex; flex-direction: column; background: #fff; border-radius: 18px; padding: 10px; text-decoration: none; color: inherit; height: 100%; }
 .species-card:hover { box-shadow: 0 0 0 2px var(--green) inset; }
 .species-card .meta { display: flex; flex-direction: column; padding: 8px 6px 4px; gap: 2px; }
@@ -346,7 +346,7 @@ dialog#done::backdrop { background: rgba(10, 25, 18, .7); }
   .banner { flex-direction: column; align-items: flex-start; }
   .aerial-card .cap { padding: 10px 18px; flex-wrap: wrap; }
   .bars { gap: 14px; }
-  .species { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .species { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .pass-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   dialog#done { max-width: none; width: 100%; height: 100%; max-height: none; margin: 0; border-radius: 0; }
   .done-stats { gap: 22px; }
@@ -454,3 +454,28 @@ body:not([data-view="karte"]) #btn-aerial span { display: none; }
   body[data-view="karte"] .side-search { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 9.5rem); gap: 8px; }
   body[data-view="karte"] #genus-sel { height: 48px; box-shadow: 0 2px 8px rgba(0,0,0,.12); border-color: transparent; font-size: .95rem; text-overflow: ellipsis; }
 }
+
+/* ---------- Infokarte: Luftbild oben ---------- */
+.popup .close { z-index: 2; background: rgba(255,255,255,.92); box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+.pop-aerial { margin: -22px -24px 14px; }
+.pop-aerial button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.pop-aerial .aerial { height: 150px; margin: 0; border-radius: var(--r) var(--r) 0 0; }
+.pop-aerial .ring { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+.pop-aerial figcaption { display: flex; justify-content: space-between; gap: 10px; padding: 6px 24px 0; font-size: .78rem; color: var(--muted); }
+@media (max-width: 899.98px) {
+  .pop-aerial { margin: -22px -24px 10px; }
+  .pop-aerial .aerial { height: 110px; border-radius: 22px 22px 0 0; }
+}
+.species-card .meta { min-width: 0; overflow-wrap: anywhere; }
+
+/* ---------- Schmale Bildschirme: nichts darf breiter werden als der Bildschirm ---------- */
+.grid > *, .mtiles > *, .leaf-grid > * { min-width: 0; }
+.card { overflow-wrap: break-word; }
+@media (max-width: 599.98px) {
+  .worksheet { table-layout: fixed; font-size: .85rem; }
+  .worksheet th, .worksheet td { padding: 6px 4px; overflow-wrap: anywhere; hyphens: auto; }
+  .worksheet th:first-child { width: 2.4em; }
+}
+.card.hero > * { min-width: 0; }
+h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
+.hero-text h1 { overflow-wrap: anywhere; }

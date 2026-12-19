@@ -31,6 +31,14 @@ _Avoid_: seltene Art
 **Pflanzjahr vor 1900 (geschätzt)**:
 So wird das Pflanzjahr 1890 angezeigt, weil die Stadt diesen Wert als Platzhalter für alte Bäume mit unbekanntem Pflanzjahr verwendet.
 
+**Infokarte**:
+Die kleine Karte, die sich öffnet, wenn man auf der Karte einen Baum antippt: Luftbild, Quartier, Baumnummer, Gattung, Art und Pflanzjahr, dazu „In den Pass“.
+_Avoid_: Popup, Viereck
+
+**Luftbild**:
+Die Ansicht von oben aus Aufnahmen von swisstopo, die aus dem Flugzeug gemacht werden. Es kann einige Jahre älter sein als der Kataster, sehr junge Bäume fehlen darauf deshalb manchmal.
+_Avoid_: Satellitenbild, Satellitenansicht
+
 ## Baum-Pass
 
 **Baum-Pass**:
