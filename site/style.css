@@ -371,7 +371,6 @@ dialog#done::backdrop { background: rgba(10, 25, 18, .7); }
 .leaf-nadel, .leaf-fieder { fill: none; }
 .leaf-fieder path:first-child { fill: #CFE6D6; }
 .hero h1 { display: flex; align-items: center; gap: 14px; }
-h2.with-leaf { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .species-card b { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 @media (max-width: 899.98px) {
   .card.feature h1, .card.feature p, .card.feature .eyebrow { max-width: 100%; }
@@ -383,3 +382,31 @@ h2.with-leaf { display: flex; justify-content: space-between; align-items: cente
   .done .badges li { width: 76px; }
 }
 body:not([data-view="karte"]) #btn-aerial span { display: none; }
+/* Steckbrief: Blatt & Merkmale */
+.leafsec { margin: 8px 0 22px; }
+.leafsec > h2 { font-size: 1.7rem; margin: 0 0 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.leafsec > h2 .muted { font-size: 1.05rem; font-weight: 400; }
+.leaf-note { background: var(--gold-bg); color: var(--gold-ink); border-radius: 14px; padding: 10px 16px; margin: 0 0 14px; font-weight: 600; }
+.leaf-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 22px; margin-bottom: 22px; align-items: start; }
+.leaf-grid.solo { grid-template-columns: minmax(0, 520px); }
+.leaf-grid.tiles { grid-template-columns: 1fr; }
+.card.leaf-photo { padding: 14px; }
+.leaf-photo figure { margin: 0; }
+.leaf-photo img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; border-radius: 14px; background: var(--bg); }
+.leaf-photo figcaption { font-size: .78rem; color: var(--muted); margin-top: 8px; }
+.mtiles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.card.mtile { padding: 18px 22px; }
+.mtile h3 { font-size: 1.12rem; margin: 0 0 4px; }
+.mtile p:last-child { margin: 0; color: var(--muted); }
+.card.confuse { background: var(--orange-bg); display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: center; }
+.confuse h3 { font-size: 1.3rem; margin: 0 0 4px; }
+.confuse p:last-child { margin: 0; }
+.confuse .neq { font-size: 1.8rem; color: var(--orange); font-weight: 700; }
+@media (max-width: 899.98px) {
+  .leaf-grid { grid-template-columns: 1fr; }
+  .leaf-grid .leaf-photo { max-width: 520px; }
+}
+@media (max-width: 599.98px) {
+  .mtiles { grid-template-columns: 1fr; }
+  .card.confuse { grid-template-columns: 1fr; gap: 6px; }
+}

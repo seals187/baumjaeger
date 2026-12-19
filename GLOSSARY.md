@@ -73,8 +73,24 @@ _Avoid_: erledigt, abgehakt
 ## Baumarten und Geschichten
 
 **Steckbrief**:
-Die Seite zu einer Gattung mit Erkennungsmerkmalen, Wissenswertem und Zahlen aus Bern. Wird sie von einem Baum aus geöffnet, zeigt sie zusätzlich diesen Baum.
+Die Seite zu einer Gattung mit Blattfoto und Merkmalen der Leitart, Wissenswertem und Zahlen aus Bern. Wird sie von einem Baum aus geöffnet, zeigt sie zusätzlich diesen Baum.
 _Avoid_: Artenseite, Profil
+
+**Leitart**:
+Die Art, die der Steckbrief einer Gattung im Abschnitt „Blatt & Merkmale“ beschreibt: die in Bern häufigste Art der Gattung (z. B. Spitzahorn für *Acer*). Gehört ein Baum zu einer anderen Art, weist der Steckbrief darauf hin, dass die Merkmale abweichen können.
+_Avoid_: typische Art, Hauptart
+
+**Blattfoto**:
+Ein frei lizenziertes Bild von Wikimedia Commons, das ein Blatt (bei Nadelbäumen die Nadeln) der Leitart zeigt.
+_Avoid_: Blattbild, Detailfoto
+
+**Merkmal**:
+Ein beobachtbares Erkennungszeichen der Leitart, etwa Blattform, Blattrand, Anordnung am Zweig oder ein Wintermerkmal wie die Knospen.
+_Avoid_: Eigenschaft, Attribut
+
+**Verwechslung**:
+Eine andere Gattung oder Art, die der Gattung ähnlich sieht und im Steckbrief unter „Nicht verwechseln“ gegenübergestellt wird.
+_Avoid_: Doppelgänger
 
 **Vorzeigebaum**:
 Der Baum, den ein Steckbrief ohne Baum-Kontext zeigt: der älteste Baum der Gattung mit echtem Pflanzjahr.

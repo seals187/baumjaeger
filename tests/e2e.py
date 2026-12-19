@@ -93,7 +93,8 @@ def run(pw, name, viewport, mobile):
 
     page.click("#chips [data-type='1']")
     page.wait_for_timeout(400)
-    check(num(page.locator("#karte-count").inner_text()) == 2238 or not mobile, "Filter Nadelbäume: 2238")
+    nadel = page.evaluate("window.baumjaeger.state.trees.filter(f => f.properties.t === 1).length")
+    check(num(page.locator("#karte-count").inner_text()) == nadel or not mobile, f"Filter Nadelbäume: {nadel}")
     check(isinstance(page.evaluate("window.baumjaeger.map.getPaintProperty('trees','circle-color')"), list), "Typfarben bei aktivem Typfilter")
     page.click("#chips [data-type='all']")
 
@@ -135,7 +136,7 @@ def run(pw, name, viewport, mobile):
         page.click("#popup .more")
         page.wait_for_timeout(1500)
         body = page.locator("#page").inner_text()
-        check(page.locator("#page h1").count() == 1 and "So erkennst du ihn" in body and "Kurios im Kataster" in body, "Steckbrief vom Baum aus geöffnet")
+        check(page.locator("#page h1").count() == 1 and "Wusstest du?" in body and "Kurios im Kataster" in body and "So erkennst du ihn" not in body, "Steckbrief vom Baum aus geöffnet")
         check(page.locator("#page .aerial img").count() >= 4, "Luftbild im Steckbrief")
         shot(page, f"{name}-3-steckbrief-baum")
 
@@ -155,7 +156,23 @@ def run(pw, name, viewport, mobile):
     body = page.locator("#page").inner_text()
     check("Ginkgo" in body and "Nadelbaum" in body and "Vorzeigebaum" in body, "Steckbrief Ginkgo mit Kuriosität und Vorzeigebaum")
     check(page.locator("#page .photo img").count() >= 1 and "Wikimedia" in body, "Artfoto mit Bildnachweis")
+    check("Blatt & Merkmale" in body and "Fächerförmig" in body, "Abschnitt «Blatt & Merkmale» mit Merkmal-Kacheln")
+    check(page.locator("#page .leaf-photo img").count() == 1, "Blattfoto der Leitart")
+    check(page.locator("#page .leaf-note").count() == 0, "Kein Leitart-Hinweis ohne Baum-Kontext")
     shot(page, f"{name}-4-steckbrief-ginkgo")
+
+    # ---------- Leitart-Hinweis: Bergahorn öffnet den Ahorn-Steckbrief ----------
+    berg = page.evaluate("window.baumjaeger.state.trees.find(f => f.properties.a === 'Bergahorn')?.id")
+    spitz = page.evaluate("window.baumjaeger.state.trees.find(f => f.properties.a === 'Spitzahorn')?.id")
+    go(page, f"#/baum/{berg}")
+    page.wait_for_timeout(800)
+    note = page.locator("#page .leaf-note")
+    check(note.count() == 1 and "Bergahorn" in note.inner_text() and "Spitzahorn" in note.inner_text(), "Leitart-Hinweis, wenn der Baum eine andere Art ist")
+    check(page.locator("#page .confuse a").count() == 1 and "Platane" in page.locator("#page .confuse").inner_text(), "«Nicht verwechseln» verlinkt die Platane")
+    shot(page, f"{name}-4b-steckbrief-bergahorn")
+    go(page, f"#/baum/{spitz}")
+    page.wait_for_timeout(800)
+    check(page.locator("#page .leaf-note").count() == 0, "Kein Hinweis beim Spitzahorn")
 
     # ---------- Baumarten ----------
     go(page, "#/baumarten")
@@ -235,7 +252,8 @@ def run(pw, name, viewport, mobile):
     page.locator("#pollen-chips button", has_text="Birke").click()
     page.wait_for_timeout(800)
     side = page.locator("#side").inner_text()
-    check("Birken in Bern gesamt" in side and "832" in side, "Pollen: Birken 832 in Bern")
+    birken = page.evaluate("String(window.baumjaeger.state.count.get('Betula'))")
+    check("Birken in Bern gesamt" in side and birken in side, f"Pollen: Birken {birken} in Bern")
     check("Dichte:" in side, "Pollen-Radar zeigt Dichte")
     check(page.evaluate("window.baumjaeger.map.getPaintProperty('trees','circle-color')") == "#C0561B", "Pollen-Bäume orange")
     shot(page, f"{name}-10-pollen")

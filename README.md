@@ -4,7 +4,7 @@
 
 - **Karte:** alle Stadtbäume, Filter (Laub, Nadel, Obst, seltene Gattungen), Suche nach Baum oder Strasse, Infokarte mit Quartier und „+ In den Pass“
 - **Jagd:** vier Missionen in Berner Quartieren mit je vier Zielen und einem Geheimbaum, Abzeichen, Teilen
-- **Baumarten:** alle 84 Gattungen, Steckbrief mit Artfoto, Luftbild, „So erkennst du ihn“, „Wusstest du?“ und „Kurios im Kataster“
+- **Baumarten:** alle 84 Gattungen, Steckbrief mit Artfoto, Luftbild, „Blatt & Merkmale“ (Blattfoto, Erkennungsmerkmale, „Nicht verwechseln“), „Wusstest du?“ und „Kurios im Kataster“
 - **Geschichten:** Baum des Monats, Bern in Zahlen, Artikel, Arbeitsblatt für Schulklassen zum Ausdrucken
 - **Pollen-Radar:** Birke, Hasel, Erle, Esche, Platane mit Dichte im Umkreis von 500 m und Blütezeit-Kalender
 - **Baum-Pass:** Fortschritt, Abzeichen, eigene Beweisfotos – bleibt nur auf deinem Gerät
@@ -61,9 +61,11 @@ site/
 ├── photos.js                 Beweisfotos (IndexedDB)
 ├── vendor/                   MapLibre GL JS 5.24.2 (lokal, kein CDN)
 ├── img/species/              Artfotos (WebP, max. 800 px)
-└── data/                     names, photos, pollen, missions, steckbriefe, geschichten (JSON, von Hand gepflegt)
+├── img/leaf/                 Blattfotos der Leitart (WebP, max. 600 px)
+└── data/                     names, photos, blattfotos, pollen, missions, steckbriefe, merkmale, geschichten (JSON, von Hand gepflegt)
 sync/sync.py                  Abruf des Baumkatasters und der Statistischen Bezirke
 tools/fetch_photos.py         einmaliges Holen der Artfotos
+tools/fetch_leaves.py         einmaliges Holen der Blattfotos
 tools/check_missions.py       prüft, ob alle Missionsziele im Gebiet vorkommen
 tests/e2e.py                  End-to-End-Test (Playwright), Desktop und Handy
 ```
@@ -83,6 +85,8 @@ docker run --rm --add-host=host.docker.internal:host-gateway -v "$PWD:/w" -w /w 
 
 Steckbrief-Texte (`steckbriefe.json`) gibt es für die 30 häufigsten Gattungen und alle Missionsziele; andere Gattungen bekommen automatische Texte aus den Daten. Baum des Monats und Artikel stehen in `geschichten.json`.
 
+`merkmale.json` legt für jede Gattung die Leitart fest (die in Bern häufigste Art) und enthält die Merkmale und „Nicht verwechseln“ für den Abschnitt „Blatt & Merkmale“. Gattungen ohne Merkmale zeigen dort nur das Blattfoto.
+
 ### Test
 
 ```sh
@@ -100,6 +104,8 @@ docker run --rm -v "$PWD:/w" -w /w python:3-alpine sh -c "pip install -q pillow 
 ```
 
 `--force` holt alles neu, `--only Acer,Tilia` nur einzelne Gattungen. Ungeeignete Bilder lassen sich in `OVERRIDES` im Skript durch einen festen Commons-Dateinamen ersetzen.
+
+Blattfotos holt `tools/fetch_leaves.py`, gleich aufgerufen. Mit `--kandidaten <ordner>` legt es pro Gattung bis zu sechs Kandidaten als Kontaktbogen ab; die gewählten Dateinamen gehören in `OVERRIDES`.
 
 ## Datenschutz
 

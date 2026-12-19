@@ -49,9 +49,8 @@ export function renderSteckbrief(g, treeId) {
       st.hoehe ? stat('Wuchshöhe', st.hoehe) : stat('Typ', TYPES[shown?.properties.t ?? 0]),
       stat(tree ? 'Gepflanzt' : 'Vorzeigebaum gepflanzt', shown ? yearText(shown.properties.y) : '–'),
       st.herbst ? stat('Herbstfarbe', st.herbst[0], st.herbst[1]) : stat('Meiste im Quartier', q ? q[0] : '–')),
-    h('div', { class: 'grid three' },
-      st.erkennen ? card('', h('h2', { class: 'with-leaf' }, 'So erkennst du ihn', leafIcon(g, { size: 32 })), h('ul', { class: 'dots' }, st.erkennen.map((t) => h('li', {}, t))))
-        : card('', h('h2', {}, 'So erkennst du ihn'), h('p', {}, `Für ${de} haben wir noch keine Beschreibung. Schau dir das Foto an und vergleiche mit dem Baum vor dir.`)),
+    blattUndMerkmale(g, tree),
+    h('div', { class: 'grid two' },
       card('cream', h('h2', {}, 'Wusstest du?'), (st.wusstest || [`In Bern stehen ${fmt(n)} Bäume dieser Gattung${q ? `, die meisten im Quartier ${q[0]}` : ''}.`]).map((t) => h('p', {}, t))),
       card('blue', h('h2', {}, 'Kurios im Kataster'), kurios.map((t) => h('p', {}, t)))),
     h('div', { class: 'grid two' },
@@ -64,6 +63,37 @@ export function renderSteckbrief(g, treeId) {
     h('p', { class: 'foot' }, 'Bilder: Wikimedia Commons (siehe Bildnachweis) · Luftbild © swisstopo · Daten: Baumkataster Stadt Bern'),
   );
   if (shown) renderCatch(catchEl, shown, { big: true });
+}
+/** Ist die Kataster-Art eines Baums die Leitart der Gattung? Ohne Art oder bei "*" gilt ja. */
+function isLeitart(art, kataster = ['*']) {
+  const a = plainArt(art);
+  return !a || kataster.includes('*') || kataster.some((k) => a.startsWith(k));
+}
+/** Abschnitt «Blatt & Merkmale»: Blattfoto der Leitart, Merkmal-Kacheln, Verwechslungsgefahr. */
+function blattUndMerkmale(g, tree) {
+  const m = S.merk[g], foto = S.leafPhotos[g];
+  if (!m?.leitart || (!foto && !m.merkmale)) return null;
+  const [la, deArt, kataster] = m.leitart;
+  const art = plainArt(tree?.properties.a);
+  const abweichend = tree && !isLeitart(art, kataster);
+  const v = m.verwechseln;
+  const andere = v && (v.mit ? deName(v.mit) : v.name);
+  const anzahl = v?.mit ? S.count.get(v.mit) || 0 : 0;
+  return h('section', { class: 'leafsec', 'aria-labelledby': 'leafsec-h' },
+    h('h2', { id: 'leafsec-h' }, 'Blatt & Merkmale', h('span', { class: 'muted' }, `${deArt} · ${la}`)),
+    abweichend ? h('p', { class: 'leaf-note' }, `Dieser Baum ist laut Kataster: ${art}. Die Merkmale beschreiben die Leitart ${deArt} und können abweichen.`) : null,
+    h('div', { class: `leaf-grid ${!m.merkmale ? 'solo' : !foto ? 'tiles' : ''}` },
+      foto ? card('leaf-photo',
+        h('figure', {},
+          h('img', { src: foto.file, alt: `Blatt: ${deArt}`, loading: 'lazy', decoding: 'async', width: foto.w, height: foto.h }),
+          h('figcaption', {}, `${deArt} · Foto: `, ext(foto.source, foto.author), ', ', foto.licenseUrl ? ext(foto.licenseUrl, foto.license) : foto.license, ', Wikimedia Commons'))) : null,
+      m.merkmale ? h('div', { class: 'mtiles' }, m.merkmale.map(([label, titel, text]) => card('mtile',
+        h('p', { class: 'eyebrow' }, label), h('h3', {}, titel), h('p', {}, text)))) : null),
+    v ? card('confuse',
+      h('div', {}, h('p', { class: 'eyebrow orange' }, 'Nicht verwechseln'), h('h3', {}, deName(g)), h('p', {}, v.hier)),
+      h('span', { class: 'neq', 'aria-label': 'ist nicht' }, '≠'),
+      h('div', {}, h('h3', {}, v.mit ? link(`#/baumarten/${slug(v.mit)}`, andere) : andere),
+        h('p', {}, v.dort, anzahl ? ` · In Bern ${fmt(anzahl)} ${anzahl === 1 ? 'Baum' : 'Bäume'}.` : ''))) : null);
 }
 function books() {
   return h('ul', { class: 'books' }, (S.stories?.lesetipps || []).map((b) => h('li', {},

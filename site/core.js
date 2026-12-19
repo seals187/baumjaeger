@@ -59,7 +59,7 @@ export const direction = (from, to) => DIRS[octant(from, to)];
 // ---------- Daten ----------
 export const S = {
   trees: [], byId: new Map(), count: new Map(), genera: [], rare: [], names: {}, photos: {}, pollen: null, meta: null,
-  steck: {}, missions: [], stories: null,
+  steck: {}, merk: {}, leafPhotos: {}, missions: [], stories: null,
 };
 export const deName = (g) => (g ? S.names[g] || g : 'Unbekannte Gattung');
 export const genusLabel = (g) => (g ? (S.names[g] && S.names[g] !== g ? `${S.names[g]} (${g})` : g) : 'unbekannt');

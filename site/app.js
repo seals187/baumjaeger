@@ -120,13 +120,14 @@ async function getJSON(url) {
 
 async function main() {
   const mapLoaded = initMap();
-  const [trees, names, photos, pollen, meta, steck, missions, stories] = await Promise.all([
+  const [trees, names, photos, pollen, meta, steck, missions, stories, merk, leafPhotos] = await Promise.all([
     getJSON('data/trees.geojson').catch(() => null),
     getJSON('data/names.json'), getJSON('data/photos.json').catch(() => ({})), getJSON('data/pollen.json'),
     getJSON('data/meta.json').catch(() => null), getJSON('data/steckbriefe.json'), getJSON('data/missions.json'), getJSON('data/geschichten.json'),
+    getJSON('data/merkmale.json').catch(() => ({})), getJSON('data/blattfotos.json').catch(() => ({})),
   ]);
   if (!trees) { fill($('#page'), h('div', { class: 'card' }, h('h1', {}, 'Die Baumdaten werden gerade geholt'), h('p', {}, 'Bitte in einer Minute neu laden.'))); $('#page').hidden = false; $('#shell').hidden = true; return; }
-  Object.assign(S, { names, photos, pollen, meta, steck, missions: missions.missions, stories });
+  Object.assign(S, { names, photos, pollen, meta, steck, merk, leafPhotos, missions: missions.missions, stories });
   indexTrees(trees);
   updateHeader();
 

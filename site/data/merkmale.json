@@ -1,0 +1,486 @@
+{
+  "_hinweis": "Von Hand geschrieben, allgemeines Baumwissen. Felder: leitart [lateinisch, deutsch, Kataster-Arten, die als Leitart gelten (Anfang des Namens genügt, \"*\" = jede)], merkmale (Liste aus [Merkmal, Titel, Text], optional), verwechseln {mit (Gattung in Bern) oder name, hier, dort} (optional). Leitart = in Bern häufigste Art der Gattung.",
+  "Abies": { "leitart": ["Abies nordmanniana", "Nordmannstanne", ["Nordmannstanne"]] },
+  "Acer": {
+    "leitart": ["Acer platanoides", "Spitzahorn", ["Spitzahorn"]],
+    "merkmale": [
+      ["Blattform", "Handförmig gelappt", "5 Lappen mit langen, feinen Spitzen, die Buchten dazwischen sind rund"],
+      ["Blattrand", "Wenige lange Zähne", "jeder Lappen läuft in einige spitze Zähne aus, sonst glatt"],
+      ["Anordnung am Zweig", "Gegenständig", "je zwei Blätter genau gegenüber"],
+      ["Blattstiel", "Mit Milchsaft", "reisst man den Stiel ab, tritt weisser Saft aus"],
+      ["Im Winter", "Rotbraune Knospen", "eiförmig und paarweise gegenüber, die Endknospe ist dicker"]
+    ],
+    "verwechseln": { "mit": "Platanus", "hier": "Blätter paarweise gegenüber · Milchsaft im Stiel · Flügelfrüchte", "dort": "Blätter einzeln am Zweig · Rinde blättert in Platten ab · kugelige Fruchtbälle" }
+  },
+  "Aesculus": {
+    "leitart": ["Aesculus hippocastanum", "Gewöhnliche Rosskastanie", ["Rosskastanie"]],
+    "merkmale": [
+      ["Blattform", "Handförmig gefingert", "5–7 Teilblätter an einem langen Stiel, wie eine offene Hand"],
+      ["Teilblätter", "Verkehrt eiförmig", "vorne am breitesten, zum Stiel hin schmal zulaufend"],
+      ["Blattrand", "Doppelt gesägt", "grosse Zähne mit kleinen Zähnchen darauf"],
+      ["Anordnung am Zweig", "Gegenständig", "je zwei Blätter genau gegenüber"],
+      ["Im Winter", "Gross, braun, klebrig", "dicke Knospen, darunter hufeisenförmige Blattnarben mit «Nagellöchern»"]
+    ],
+    "verwechseln": { "mit": "Castanea", "hier": "handförmig gefingertes Blatt · Fruchthülle mit wenigen dicken Stacheln · nicht essbar", "dort": "einfaches, langes Blatt mit Stachelzähnen · Hülle dicht wie ein Igel · essbar" }
+  },
+  "Ailanthus": { "leitart": ["Ailanthus altissima", "Götterbaum", ["Götterbaum"]] },
+  "Albizia": { "leitart": ["Albizia julibrissin", "Seidenbaum", ["Seidenbaum"]] },
+  "Alnus": {
+    "leitart": ["Alnus glutinosa", "Schwarzerle", ["Rot-Erle, Schwarz-Erle"]],
+    "merkmale": [
+      ["Blattform", "Rundlich", "vorne gestutzt oder leicht eingebuchtet, ohne Spitze"],
+      ["Blattrand", "Doppelt gesägt", "grosse Zähne mit kleinen Zähnchen darauf"],
+      ["Oberfläche", "Jung klebrig", "junge Blätter glänzen und kleben – daher «glutinosa»"],
+      ["Anordnung am Zweig", "Wechselständig", "die Blätter sitzen einzeln und abwechselnd"],
+      ["Im Winter", "Gestielte Knospen", "violett, auf einem kurzen Stiel; dazu holzige Zäpfchen und Kätzchen"]
+    ],
+    "verwechseln": { "mit": "Corylus", "hier": "Blatt vorne gestutzt · holzige Zäpfchen", "dort": "Blatt mit kurzer Spitze und weich behaart · Nüsse statt Zäpfchen" }
+  },
+  "Amelanchier": { "leitart": ["Amelanchier lamarckii", "Kupfer-Felsenbirne", ["Felsenbirne"]] },
+  "Betula": {
+    "leitart": ["Betula pendula", "Hängebirke", ["Sand-, Weissbirke"]],
+    "merkmale": [
+      ["Blattform", "Dreieckig bis rautenförmig", "3–7 cm, mit lang ausgezogener Spitze"],
+      ["Blattrand", "Doppelt gesägt", "grosse Zähne mit kleinen Zähnchen darauf"],
+      ["Anordnung am Zweig", "Wechselständig", "an dünnen, hängenden Zweigen"],
+      ["Rinde", "Weiss mit schwarzen Rissen", "unten am Stamm dunkle, rissige Borke"],
+      ["Im Winter", "Warzige Zweige", "junge Zweige rau von kleinen Harzwarzen, dazu die Kätzchen"]
+    ],
+    "verwechseln": { "mit": "Populus", "hier": "kleine, doppelt gesägte Blätter · weisse Rinde", "dort": "Blätter an langen, flachen Stielen, die im Wind flattern · graue Rinde" }
+  },
+  "Buxus": { "leitart": ["Buxus sempervirens", "Buchsbaum", ["Buchsbaum"]] },
+  "Calocedrus": { "leitart": ["Calocedrus decurrens", "Weihrauchzeder", ["Flusszeder"]] },
+  "Carpinus": {
+    "leitart": ["Carpinus betulus", "Hainbuche", ["Hainbuche, Weissbuche"]],
+    "merkmale": [
+      ["Blattform", "Eiförmig, gefaltet", "zugespitzt, mit 10–15 parallelen Nervenpaaren, wie ein Fächer gefaltet"],
+      ["Blattrand", "Doppelt gesägt", "grosse Zähne mit kleinen Zähnchen darauf"],
+      ["Anordnung am Zweig", "Wechselständig, zweizeilig", "abwechselnd links und rechts am Zweig"],
+      ["Stamm", "Glatt mit Wülsten", "grau und oft wie verdreht, mit Wülsten wie Muskeln"],
+      ["Im Winter", "Spitze Knospen", "schlank und eng an den Zweig gedrückt; Hecken behalten das braune Laub oft bis zum Frühling"]
+    ],
+    "verwechseln": { "mit": "Fagus", "hier": "doppelt gesägter Rand · gefaltetes Blatt · Stamm mit Wülsten", "dort": "glatter, welliger Rand · Stamm silbergrau und glatt" }
+  },
+  "Carya": { "leitart": ["Carya ovata", "Schuppenrinden-Hickory", ["Schuppenrinden-Hickory"]] },
+  "Castanea": { "leitart": ["Castanea sativa", "Edelkastanie", ["Esskastanie"]] },
+  "Catalpa": { "leitart": ["Catalpa bignonioides", "Gewöhnlicher Trompetenbaum", ["Trompetenbaum (bignonioides)"]] },
+  "Cedrus": { "leitart": ["Cedrus libani", "Libanonzeder", ["Libanonzeder"]] },
+  "Celtis": {
+    "leitart": ["Celtis australis", "Südlicher Zürgelbaum", ["Zürgelbaum (australis)"]],
+    "merkmale": [
+      ["Blattform", "Lang zugespitzt", "lanzettlich, die Spitze ist oft leicht gebogen"],
+      ["Blattgrund", "Schief", "eine Seite setzt tiefer am Stiel an als die andere"],
+      ["Blattrand", "Scharf gesägt", "spitze Zähne, nur am Grund glatt"],
+      ["Oberfläche", "Oben rau, unten weich", "oben wie feines Schleifpapier, unten weich behaart"],
+      ["Anordnung am Zweig", "Wechselständig", "abwechselnd links und rechts am Zweig"]
+    ],
+    "verwechseln": { "mit": "Ulmus", "hier": "schmale, lang zugespitzte Blätter · glatte, graue Rinde", "dort": "breitere, doppelt gesägte Blätter · gefurchte Rinde" }
+  },
+  "Cercidiphyllum": { "leitart": ["Cercidiphyllum japonicum", "Katsurabaum", ["Katsurabaum"]] },
+  "Cercis": { "leitart": ["Cercis canadensis", "Kanadischer Judasbaum", ["Kanadischer Judasbaum"]] },
+  "Chamaecyparis": { "leitart": ["Chamaecyparis lawsoniana", "Lawsons Scheinzypresse", ["Scheinzypresse (lawsoniana)", "Scheinzypresse 'Alumii'"]] },
+  "Chitalpa": { "leitart": ["× Chitalpa tashkentensis", "Chitalpa", ["*"]] },
+  "Cladrastis": { "leitart": ["Cladrastis kentukea", "Gelbholz", ["Gelbholz"]] },
+  "Cornus": {
+    "leitart": ["Cornus controversa", "Etagen-Hartriegel", ["Etagen Hartriegel"]],
+    "merkmale": [
+      ["Blattform", "Breit eiförmig", "zugespitzt, die Nerven laufen im Bogen zur Spitze"],
+      ["Blattrand", "Ganzrandig", "glatt, ohne Zähne"],
+      ["Fadentest", "Feine Fäden", "reisst man das Blatt vorsichtig quer, bleiben weisse Fäden hängen"],
+      ["Anordnung am Zweig", "Wechselständig", "anders als bei den meisten Hartriegeln"],
+      ["Im Winter", "Astetagen", "waagrechte Äste wie Stockwerke, mit rötlichen Zweigen"]
+    ],
+    "verwechseln": { "name": "Kornelkirsche", "hier": "Blätter einzeln · Äste in Etagen · weisse Blütenteller im Mai", "dort": "Blätter paarweise gegenüber · gelbe Blüten schon im Februar · rote, essbare Früchte" }
+  },
+  "Corylus": {
+    "leitart": ["Corylus colurna", "Baumhasel", ["Baumhasel"]],
+    "merkmale": [
+      ["Blattform", "Breit eiförmig", "mit herzförmigem Grund und kurzer Spitze"],
+      ["Blattrand", "Doppelt gesägt", "oft auch leicht gelappt"],
+      ["Anordnung am Zweig", "Wechselständig, zweizeilig", "abwechselnd links und rechts am Zweig"],
+      ["Stamm", "Korkige Rinde", "hellgrau und schuppig – die Baumhasel wird ein echter Baum mit geradem Stamm"],
+      ["Im Winter", "Kätzchen", "gelbliche Kätzchen hängen schon im Winter am Zweig"]
+    ],
+    "verwechseln": { "mit": "Tilia", "hier": "doppelt gesägter Rand · Kätzchen · Nüsse in zipfliger Hülle", "dort": "fein gesägter Rand, schiefer Blattgrund · keine Kätzchen" }
+  },
+  "Crataegus": {
+    "leitart": ["Crataegus laevigata", "Zweigriffeliger Weissdorn", ["Weissdorn (laevigata)"]],
+    "merkmale": [
+      ["Blattform", "Leicht gelappt", "3–5 flache Lappen, vorne breiter"],
+      ["Blattrand", "Fein gesägt", "kleine, spitze Zähnchen"],
+      ["Anordnung am Zweig", "Wechselständig", "oft gehäuft an kurzen Seitentrieben"],
+      ["Dornen", "Spitz", "1–2 cm lange Dornen an den Zweigen"],
+      ["Im Winter", "Rote Früchte", "kleine Beeren mit zwei bis drei Kernen bleiben oft hängen"]
+    ],
+    "verwechseln": { "name": "Schlehe (Schwarzdorn)", "hier": "gelappte Blätter · rote Früchte · blüht nach dem Laubaustrieb", "dort": "ungelappte Blätter · schwarzblaue Früchte · blüht vor dem Laubaustrieb" }
+  },
+  "Cryptomeria": {
+    "leitart": ["Cryptomeria japonica", "Sicheltanne", ["Sicheltanne"]],
+    "merkmale": [
+      ["Nadeln", "Sichelförmig", "1–2 cm, steif und nach vorn gebogen"],
+      ["Anordnung am Zweig", "Spiralig", "rundherum um den Zweig"],
+      ["Zapfen", "Kugelig, mit Zacken", "1–2 cm gross"],
+      ["Rinde", "Faserig", "rotbraun, löst sich in langen Streifen"]
+    ],
+    "verwechseln": { "mit": "Sequoiadendron", "hier": "längere, gebogene Nadeln · kleine, zackige Zapfen", "dort": "kurze, eng anliegende Nadeln · grössere, eiförmige Zapfen · dicke, weiche Rinde" }
+  },
+  "Cydonia": {
+    "leitart": ["Cydonia oblonga", "Quitte", ["*"]],
+    "merkmale": [
+      ["Blattform", "Eiförmig bis rundlich", "5–10 cm, oben dunkelgrün"],
+      ["Blattrand", "Ganzrandig", "glatt, ohne Zähne"],
+      ["Unterseite", "Graufilzig", "dicht und weich behaart"],
+      ["Anordnung am Zweig", "Wechselständig", "die Blätter sitzen einzeln und abwechselnd"],
+      ["Im Winter", "Filzige Zweige", "junge Triebe grau behaart, mit kleinen Knospen"]
+    ],
+    "verwechseln": { "mit": "Pyrus", "hier": "ganzrandig, unten filzig · Frucht mit Flaum", "dort": "glänzend und kahl, fein gekerbt · Frucht ohne Flaum" }
+  },
+  "Davidia": {
+    "leitart": ["Davidia involucrata", "Taubenbaum", ["Taubenbaum"]],
+    "merkmale": [
+      ["Blattform", "Herzförmig", "breit, mit langer Spitze, 8–15 cm"],
+      ["Blattrand", "Scharf gesägt", "grobe, spitze Zähne"],
+      ["Anordnung am Zweig", "Wechselständig", "an langen Blattstielen"],
+      ["Blüte", "Weisse Tücher", "im Mai zwei grosse, weisse Hochblätter pro Blüte"],
+      ["Im Winter", "Rote Knospen", "glänzend rot; harte Früchte hängen an langen Stielen"]
+    ],
+    "verwechseln": { "mit": "Tilia", "hier": "grob gesägt · weisse Tücher im Mai", "dort": "fein gesägt, schiefer Blattgrund · gelbliche, duftende Blüten" }
+  },
+  "Elaeagnus": { "leitart": ["Elaeagnus angustifolia", "Schmalblättrige Ölweide", ["schmalblättrige Ölweide"]] },
+  "Eucommia": { "leitart": ["Eucommia ulmoides", "Guttaperchabaum", ["Gummiulme"]] },
+  "Fagus": {
+    "leitart": ["Fagus sylvatica", "Rotbuche", ["Rotbuche"]],
+    "merkmale": [
+      ["Blattform", "Eiförmig", "5–10 cm, mit 5–9 geraden Nervenpaaren"],
+      ["Blattrand", "Leicht gewellt", "ohne Zähne, junge Blätter am Rand seidig bewimpert"],
+      ["Anordnung am Zweig", "Wechselständig, zweizeilig", "abwechselnd links und rechts am Zweig"],
+      ["Stamm", "Silbergrau und glatt", "wie Elefantenhaut"],
+      ["Im Winter", "Lange, spitze Knospen", "zigarrenförmig, bis 2 cm lang und abstehend"]
+    ],
+    "verwechseln": { "mit": "Carpinus", "hier": "welliger Rand ohne Zähne · glatter, runder Stamm", "dort": "doppelt gesägter Rand · Stamm mit Wülsten" }
+  },
+  "Fraxinus": {
+    "leitart": ["Fraxinus excelsior", "Gemeine Esche", ["Esche"]],
+    "merkmale": [
+      ["Blattform", "Unpaarig gefiedert", "9–15 schmale, spitze Blättchen, das Blatt wird bis 40 cm lang"],
+      ["Blattrand", "Fein gesägt", "kleine, regelmässige Zähnchen"],
+      ["Anordnung am Zweig", "Gegenständig", "je zwei Blätter genau gegenüber"],
+      ["Früchte", "Zungenförmige Flügel", "in hängenden Büscheln, oft den ganzen Winter am Baum"],
+      ["Im Winter", "Schwarze Knospen", "matt schwarz und samtig, wie kleine Kohlestücke"]
+    ],
+    "verwechseln": { "mit": "Sorbus", "hier": "Blätter paarweise gegenüber · schwarze Knospen · Flügelfrüchte", "dort": "Blätter einzeln am Zweig · filzige, violette Knospen · rote Beeren" }
+  },
+  "Ginkgo": {
+    "leitart": ["Ginkgo biloba", "Ginkgo", ["Gingko", "Ginkgo"]],
+    "merkmale": [
+      ["Blattform", "Fächerförmig", "oft in der Mitte eingeschnitten"],
+      ["Blattnerven", "Gegabelt", "die Nerven teilen sich immer wieder in zwei, eine Mittelrippe fehlt"],
+      ["Anordnung am Zweig", "In Büscheln", "an kurzen Höckern 3–5 Blätter zusammen, an langen Trieben einzeln"],
+      ["Im Winter", "Höckerzweige", "kahle Zweige mit vielen kurzen Stummeln"]
+    ]
+  },
+  "Gleditsia": {
+    "leitart": ["Gleditsia triacanthos", "Lederhülsenbaum", ["Gleditschie"]],
+    "merkmale": [
+      ["Blattform", "Fein gefiedert", "viele kleine, ovale Blättchen, oft doppelt gefiedert – wirkt zart und luftig"],
+      ["Blattrand", "Fein gekerbt", "kaum zu sehen"],
+      ["Anordnung am Zweig", "Wechselständig", "oft mehrere Blätter in Büscheln"],
+      ["Dornen", "Gross und verzweigt", "an Stamm und Ästen; Sorten wie «Skyline» sind dornenlos"],
+      ["Im Winter", "Lange Hülsen", "20–40 cm, braun und verdreht"]
+    ],
+    "verwechseln": { "mit": "Robinia", "hier": "sehr kleine Blättchen · grosse, verzweigte Dornen · lange, gedrehte Hülsen", "dort": "grössere, ovale Blättchen · kleine Dornen paarweise · weisse Blütentrauben" }
+  },
+  "Gymnocladus": { "leitart": ["Gymnocladus dioicus", "Geweihbaum", ["Geweihbaum"]] },
+  "Ilex": { "leitart": ["Ilex aquifolium", "Stechpalme", ["Stechpalme"]] },
+  "Juglans": {
+    "leitart": ["Juglans regia", "Walnuss", ["Walnussbaum"]],
+    "merkmale": [
+      ["Blattform", "Unpaarig gefiedert", "5–9 grosse, ovale Blättchen, das Endblättchen ist das grösste"],
+      ["Blattrand", "Ganzrandig", "glatt, ohne Zähne"],
+      ["Duft", "Würzig", "zerriebene Blätter riechen stark und färben die Finger braun"],
+      ["Anordnung am Zweig", "Wechselständig", "die Blätter sitzen einzeln und abwechselnd"],
+      ["Im Winter", "Gekammertes Mark", "schneidet man einen Zweig längs, sieht das Mark aus wie eine Leiter"]
+    ],
+    "verwechseln": { "mit": "Pterocarya", "hier": "5–9 grosse Blättchen · Nüsse in grüner Schale", "dort": "11–25 schmalere Blättchen · Früchte in langen, hängenden Ketten" }
+  },
+  "Juniperus": { "leitart": ["Juniperus virginiana", "Virginischer Wacholder", ["*"]] },
+  "Koelreuteria": { "leitart": ["Koelreuteria paniculata", "Blasenbaum", ["Blasenbaum"]] },
+  "Laburnum": { "leitart": ["Laburnum × watereri", "Edelgoldregen", ["*"]] },
+  "Larix": {
+    "leitart": ["Larix decidua", "Europäische Lärche", ["Europäische Lärche"]],
+    "merkmale": [
+      ["Nadeln", "Weich, in Büscheln", "20–40 hellgrüne Nadeln auf kurzen Höckern"],
+      ["Junge Triebe", "Einzelne Nadeln", "an neuen Trieben sitzen die Nadeln einzeln und spiralig"],
+      ["Zapfen", "Klein und aufrecht", "2–4 cm, bleiben jahrelang am Zweig"],
+      ["Im Winter", "Kahl", "die Nadeln werden im Herbst goldgelb und fallen ab"]
+    ],
+    "verwechseln": { "mit": "Metasequoia", "hier": "Nadeln in Büscheln · kleine, aufrechte Zapfen", "dort": "flache Nadeln paarweise gegenüber · die Zweiglein fallen mit ab" }
+  },
+  "Liquidambar": { "leitart": ["Liquidambar styraciflua", "Amberbaum", ["Amberbaum"]] },
+  "Liriodendron": {
+    "leitart": ["Liriodendron tulipifera", "Tulpenbaum", ["Tulpenbaum"]],
+    "merkmale": [
+      ["Blattform", "Wie abgeschnitten", "4 Lappen, die Spitze ist gerade gestutzt – erinnert an ein T-Shirt"],
+      ["Blattrand", "Ganzrandig", "glatt, ohne Zähne"],
+      ["Anordnung am Zweig", "Wechselständig", "an einem langen Blattstiel"],
+      ["Im Winter", "Entenschnabel-Knospen", "flach gedrückt wie ein kleiner Schnabel; die Fruchtstände bleiben am Baum"]
+    ],
+    "verwechseln": { "mit": "Acer", "hier": "Blattspitze gerade abgeschnitten · Blätter einzeln", "dort": "spitze Blattlappen · Blätter paarweise gegenüber" }
+  },
+  "Maclura": { "leitart": ["Maclura pomifera", "Osagedorn", ["Osagedorn"]] },
+  "Magnolia": {
+    "leitart": ["Magnolia kobus", "Kobushi-Magnolie", ["Kobushi Magnolie"]],
+    "merkmale": [
+      ["Blattform", "Verkehrt eiförmig", "vorne breiter und kurz zugespitzt, 8–15 cm"],
+      ["Blattrand", "Ganzrandig", "glatt, ohne Zähne"],
+      ["Anordnung am Zweig", "Wechselständig", "die Blätter sitzen einzeln und abwechselnd"],
+      ["Blüte", "Weiss, vor dem Laub", "im März und April, sternförmig mit sechs Blütenblättern"],
+      ["Im Winter", "Pelzige Knospen", "die Blütenknospen sind dick und silbrig behaart wie Weidenkätzchen"]
+    ],
+    "verwechseln": { "name": "Tulpenmagnolie", "hier": "kleinere, sternförmige weisse Blüten · oft ein Baum mit Stamm", "dort": "grosse, rosa-weisse, tulpenförmige Blüten · meist mehrstämmig" }
+  },
+  "Malus": {
+    "leitart": ["Malus domestica", "Kulturapfel", ["*"]],
+    "merkmale": [
+      ["Blattform", "Eiförmig bis rundlich", "kurz zugespitzt, 5–10 cm"],
+      ["Blattrand", "Gekerbt-gesägt", "stumpfe, unregelmässige Zähne"],
+      ["Unterseite", "Filzig", "weich behaart"],
+      ["Anordnung am Zweig", "Wechselständig", "an kurzen Seitentrieben gehäuft"],
+      ["Im Winter", "Fruchtspiesse", "kurze, knorrige Seitentriebe mit dicken, behaarten Knospen"]
+    ],
+    "verwechseln": { "mit": "Pyrus", "hier": "Blätter matt, unten filzig · kurzer Stiel", "dort": "glänzende, kahle Blätter an langem Stiel · schlanke Krone" }
+  },
+  "Mespilus": { "leitart": ["Mespilus germanica", "Mispel", ["Mispel"]] },
+  "Metasequoia": {
+    "leitart": ["Metasequoia glyptostroboides", "Urweltmammutbaum", ["Urwelt-Mammutbaum"]],
+    "merkmale": [
+      ["Nadeln", "Weich und flach", "1–3 cm, hellgrün"],
+      ["Anordnung am Zweig", "Gegenständig", "paarweise gegenüber an Zweiglein, die ebenfalls gegenüber sitzen"],
+      ["Herbst", "Rostrot", "die Zweiglein fallen samt Nadeln ab"],
+      ["Im Winter", "Kahl", "Knospen paarweise; Stamm mit tiefen Gruben unter den Ästen"]
+    ],
+    "verwechseln": { "mit": "Taxodium", "hier": "Nadeln paarweise gegenüber", "dort": "Nadeln abwechselnd, nicht gegenüber" }
+  },
+  "Morus": { "leitart": ["Morus alba", "Weisser Maulbeerbaum", ["Weisser Maulbeerbaum"]] },
+  "Nothofagus": { "leitart": ["Nothofagus antarctica", "Antarktische Scheinbuche", ["*"]] },
+  "Nyssa": { "leitart": ["Nyssa sylvatica", "Wald-Tupelobaum", ["Wald-Tupelobaum"]] },
+  "Ostrya": { "leitart": ["Ostrya carpinifolia", "Hopfenbuche", ["Hopfenbuche"]] },
+  "Parrotia": { "leitart": ["Parrotia persica", "Eisenholzbaum", ["Eisenholzbaum"]] },
+  "Paulownia": {
+    "leitart": ["Paulownia tomentosa", "Blauglockenbaum", ["Blauglockenbaum"]],
+    "merkmale": [
+      ["Blattform", "Riesig, herzförmig", "bis 40 cm, an jungen Bäumen noch grösser"],
+      ["Blattrand", "Ganzrandig", "manchmal leicht dreilappig"],
+      ["Oberfläche", "Samtig", "beidseits weich behaart"],
+      ["Anordnung am Zweig", "Gegenständig", "je zwei Blätter genau gegenüber"],
+      ["Im Winter", "Knospen und Kapseln", "braune, filzige Blütenknospen in Rispen und eiförmige Fruchtkapseln"]
+    ],
+    "verwechseln": { "mit": "Catalpa", "hier": "Blätter paarweise · violette Blüten im Frühling · eiförmige Kapseln", "dort": "Blätter oft zu dritt · weisse Blüten im Juli · lange, bohnenartige Früchte" }
+  },
+  "Phellodendron": { "leitart": ["Phellodendron amurense", "Amur-Korkbaum", ["Amur-Korkbaum"]] },
+  "Picea": {
+    "leitart": ["Picea abies", "Fichte", ["Fichte"]],
+    "merkmale": [
+      ["Nadeln", "Spitz und stechend", "1–2,5 cm, vierkantig – lassen sich zwischen den Fingern rollen"],
+      ["Anordnung am Zweig", "Rund um den Zweig", "jede Nadel sitzt auf einem kleinen Holzstielchen"],
+      ["Zapfen", "Hängend", "10–15 cm, fallen als Ganzes ab"],
+      ["Zweige", "Rau wie eine Raspel", "an kahlen Stellen bleiben die Nadelstielchen stehen"]
+    ],
+    "verwechseln": { "mit": "Abies", "hier": "stechende Nadeln rundum · hängende Zapfen", "dort": "weiche, flache Nadeln mit weissen Streifen · Zapfen stehen aufrecht und zerfallen am Baum" }
+  },
+  "Pinus": {
+    "leitart": ["Pinus sylvestris", "Waldföhre", ["Gemeine Kiefer"]],
+    "merkmale": [
+      ["Nadeln", "Zu zweit im Büschel", "4–7 cm lang, blaugrün, oft leicht gedreht"],
+      ["Nadelscheide", "Häutige Hülle", "die zwei Nadeln stecken unten in einer kleinen braunen Scheide"],
+      ["Zapfen", "Klein und kegelförmig", "3–7 cm, kurz gestielt, nach unten gerichtet"],
+      ["Rinde", "Oben orange", "unten dick und graubraun, in der Krone fuchsrot und dünn"]
+    ],
+    "verwechseln": { "name": "Schwarzföhre", "hier": "Nadeln 4–7 cm, blaugrün · Rinde oben orange", "dort": "Nadeln 8–15 cm, dunkelgrün und steif · Rinde bis oben dunkelgrau" }
+  },
+  "Platanus": {
+    "leitart": ["Platanus × hispanica", "Ahornblättrige Platane", ["Platane (x acerifolia)"]],
+    "merkmale": [
+      ["Blattform", "Ahornähnlich gelappt", "3–5 spitze Lappen, bis 25 cm breit und ledrig"],
+      ["Blattrand", "Grob gezähnt", "wenige, grosse Zähne"],
+      ["Anordnung am Zweig", "Wechselständig", "einzeln am Zweig, nicht paarweise wie beim Ahorn"],
+      ["Blattstiel", "Hohler Stielgrund", "der Stielgrund umhüllt die Knospe wie eine Kappe"],
+      ["Im Winter", "Kugeln und Tarnrinde", "Fruchtbälle hängen am Baum, die Rinde blättert in Platten ab"]
+    ],
+    "verwechseln": { "mit": "Acer", "hier": "Blätter einzeln · Tarnfleck-Rinde · Fruchtkugeln", "dort": "Blätter paarweise gegenüber · Milchsaft · Flügelfrüchte" }
+  },
+  "Populus": {
+    "leitart": ["Populus nigra 'Italica'", "Säulenpappel", ["Italienische Säulenpappel"]],
+    "merkmale": [
+      ["Blattform", "Rautenförmig bis dreieckig", "breit, mit lang ausgezogener Spitze, 5–10 cm"],
+      ["Blattrand", "Fein gekerbt", "kleine, stumpfe Zähnchen"],
+      ["Blattstiel", "Seitlich flach", "darum flattern Pappelblätter so leicht im Wind"],
+      ["Wuchs", "Schmale Säule", "die Äste wachsen steil nach oben"],
+      ["Im Winter", "Klebrige Knospen", "spitz und harzig, riechen nach Balsam"]
+    ],
+    "verwechseln": { "mit": "Betula", "hier": "Blätter an langen, flachen Stielen · graue Rinde", "dort": "kleinere, doppelt gesägte Blätter · weisse Rinde mit schwarzen Rissen" }
+  },
+  "Prunus": {
+    "leitart": ["Prunus avium", "Vogelkirsche", ["Vogelkirsche"]],
+    "merkmale": [
+      ["Blattform", "Länglich eiförmig", "zugespitzt, 6–15 cm, leicht hängend"],
+      ["Blattrand", "Unregelmässig gesägt", "grobe, stumpfe Zähne"],
+      ["Blattstiel", "Zwei rote Drüsen", "kleine Knöpfchen oben am Stiel, typisch für Kirschen"],
+      ["Anordnung am Zweig", "Wechselständig", "oft gehäuft an kurzen Seitentrieben"],
+      ["Im Winter", "Ringelrinde", "glänzende, rotbraune Rinde mit waagrechten Streifen; dicke Knospenbüschel"]
+    ],
+    "verwechseln": { "mit": "Malus", "hier": "Drüsen am Blattstiel · Rinde mit Querstreifen", "dort": "Blätter rundlicher, unten filzig · keine Drüsen · Rinde schuppig" }
+  },
+  "Pseudolarix": { "leitart": ["Pseudolarix amabilis", "Goldlärche", ["Goldlärche"]] },
+  "Pseudotsuga": { "leitart": ["Pseudotsuga menziesii", "Douglasie", ["Douglasie"]] },
+  "Pterocarya": { "leitart": ["Pterocarya fraxinifolia", "Kaukasische Flügelnuss", ["Flügelnuss"]] },
+  "Pyrus": {
+    "leitart": ["Pyrus communis", "Kulturbirne", ["*"]],
+    "merkmale": [
+      ["Blattform", "Rundlich bis eiförmig", "kurz zugespitzt, 2–8 cm"],
+      ["Blattrand", "Fein gekerbt", "kleine, stumpfe Zähnchen"],
+      ["Oberfläche", "Glänzend und kahl", "oben dunkelgrün glänzend"],
+      ["Anordnung am Zweig", "Wechselständig", "an einem langen Blattstiel"],
+      ["Im Winter", "Würfelborke", "die Rinde zerfällt in kleine, fast quadratische Schuppen"]
+    ],
+    "verwechseln": { "mit": "Malus", "hier": "glänzende, kahle Blätter an langem Stiel · Würfelborke", "dort": "Blätter matt, unten filzig · kürzerer Stiel" }
+  },
+  "Quercus": {
+    "leitart": ["Quercus robur", "Stieleiche", ["Stieleiche"]],
+    "merkmale": [
+      ["Blattform", "Gebuchtet", "4–6 runde Lappen je Seite, vorne am breitesten"],
+      ["Blattgrund", "Kleine Öhrchen", "der Grund ist eingezogen, der Blattstiel sehr kurz"],
+      ["Anordnung am Zweig", "Wechselständig, gehäuft", "an der Triebspitze sitzen mehrere Blätter dicht beisammen"],
+      ["Früchte", "Eicheln an langem Stiel", "darum «Stiel»-Eiche; bei der Traubeneiche sitzen sie fast ohne Stiel"],
+      ["Im Winter", "Knospen in Büscheln", "mehrere Knospen an der Zweigspitze; junge Eichen behalten oft trockenes Laub"]
+    ],
+    "verwechseln": { "name": "Amerikanische Roteiche", "hier": "runde Lappen · sehr kurzer Blattstiel", "dort": "grosse Blätter mit spitzen Lappen und Grannen · leuchtend rot im Herbst" }
+  },
+  "Rhus": { "leitart": ["Rhus typhina", "Essigbaum", ["Essigbaum"]] },
+  "Robinia": {
+    "leitart": ["Robinia pseudoacacia", "Robinie", ["Robinie, Scheinakazie"]],
+    "merkmale": [
+      ["Blattform", "Unpaarig gefiedert", "9–19 ovale, runde Blättchen"],
+      ["Blattrand", "Ganzrandig", "glatt, ohne Zähne"],
+      ["Anordnung am Zweig", "Wechselständig", "die Blätter sitzen einzeln und abwechselnd"],
+      ["Dornen", "Paarweise", "zwei spitze Dornen am Ansatz jedes Blattes"],
+      ["Im Winter", "Versteckte Knospen", "die Knospen sitzen verborgen unter der Blattnarbe; tief gefurchte Rinde"]
+    ],
+    "verwechseln": { "mit": "Gleditsia", "hier": "ovale Blättchen · kleine Dornen paarweise · weisse Blütentrauben", "dort": "viel feinere Blättchen · grosse, verzweigte Dornen · lange, gedrehte Hülsen" }
+  },
+  "Salix": {
+    "leitart": ["Salix alba", "Silberweide", ["Silberweide"]],
+    "merkmale": [
+      ["Blattform", "Lang und schmal", "lanzettlich, 5–10 cm, fein zugespitzt"],
+      ["Blattrand", "Fein gesägt", "kleine, regelmässige Zähnchen"],
+      ["Farbe", "Silbrig", "seidig behaart, die Unterseite glänzt silbern"],
+      ["Anordnung am Zweig", "Wechselständig", "die Blätter sitzen einzeln und abwechselnd"],
+      ["Im Winter", "Knospe mit einer Schuppe", "wie eine kleine Mütze, eng an den Zweig gedrückt"]
+    ],
+    "verwechseln": { "mit": "Elaeagnus", "hier": "fein gesägter Rand · keine Dornen", "dort": "ganzrandig, unten silbrige Schuppen · oft dornig · stark duftende gelbe Blüten" }
+  },
+  "Sambucus": {
+    "leitart": ["Sambucus nigra", "Schwarzer Holunder", ["Schwarzer Holunder"]],
+    "merkmale": [
+      ["Blattform", "Unpaarig gefiedert", "meist 5–7 eiförmige Blättchen"],
+      ["Blattrand", "Gesägt", "regelmässige, spitze Zähne"],
+      ["Anordnung am Zweig", "Gegenständig", "je zwei Blätter genau gegenüber"],
+      ["Duft", "Streng", "zerriebene Blätter riechen unangenehm"],
+      ["Im Winter", "Warzige Zweige", "graue Zweige mit Korkwarzen, innen weiches, weisses Mark"]
+    ],
+    "verwechseln": { "mit": "Fraxinus", "hier": "5–7 breite Blättchen · Zweige mit Warzen", "dort": "9–15 schmale Blättchen · schwarze Knospen · glatte Zweige" }
+  },
+  "Sciadopitys": { "leitart": ["Sciadopitys verticillata", "Schirmtanne", ["Schirmtanne"]] },
+  "Sequoia": { "leitart": ["Sequoia sempervirens", "Küstenmammutbaum", ["*"]] },
+  "Sequoiadendron": {
+    "leitart": ["Sequoiadendron giganteum", "Riesenmammutbaum", ["Mammutbaum"]],
+    "merkmale": [
+      ["Nadeln", "Schuppenförmig", "kurz, spitz, eng am Zweig anliegend und blaugrün"],
+      ["Anordnung am Zweig", "Spiralig", "rundherum um den Zweig"],
+      ["Zapfen", "Eiförmig", "5–8 cm, holzig, bleiben jahrelang grün am Baum"],
+      ["Rinde", "Weich und faserig", "rotbraun, dick und schwammig – man kann hineinboxen"]
+    ],
+    "verwechseln": { "mit": "Cryptomeria", "hier": "kurze, anliegende Nadeln · eiförmige Zapfen", "dort": "längere, sichelförmige Nadeln · kleine, kugelige Zapfen mit Zacken" }
+  },
+  "Sorbopyrus": { "leitart": ["× Sorbopyrus auricularis", "Hagebuttenbirne", ["*"]] },
+  "Sorbus": {
+    "leitart": ["Sorbus aucuparia", "Vogelbeere", ["Eberesche, Vogelbeere"]],
+    "merkmale": [
+      ["Blattform", "Unpaarig gefiedert", "9–19 schmale Blättchen"],
+      ["Blattrand", "Scharf gesägt", "nur am Grund der Blättchen glatt"],
+      ["Anordnung am Zweig", "Wechselständig", "die Blätter sitzen einzeln und abwechselnd"],
+      ["Früchte", "Orangerote Beeren", "in dichten Dolden, ab August"],
+      ["Im Winter", "Filzige, violette Knospen", "dunkel, spitz und weisslich behaart"]
+    ],
+    "verwechseln": { "mit": "Fraxinus", "hier": "Blätter einzeln · filzige Knospen · rote Beeren", "dort": "Blätter paarweise gegenüber · schwarze Knospen · Flügelfrüchte" }
+  },
+  "Styphnolobium": {
+    "leitart": ["Styphnolobium japonicum", "Japanischer Schnurbaum", ["Schnurbaum"]],
+    "merkmale": [
+      ["Blattform", "Unpaarig gefiedert", "7–17 eiförmige, spitze Blättchen"],
+      ["Blattrand", "Ganzrandig", "glatt, ohne Zähne"],
+      ["Anordnung am Zweig", "Wechselständig", "die Blätter sitzen einzeln und abwechselnd"],
+      ["Zweige", "Grün", "junge Zweige bleiben jahrelang grün und glatt"],
+      ["Im Winter", "Perlschnur-Hülsen", "eingeschnürte Hülsen hängen oft bis in den Winter"]
+    ],
+    "verwechseln": { "mit": "Robinia", "hier": "spitze Blättchen · grüne Zweige · blüht im August", "dort": "runde Blättchen · Dornen · blüht im Mai" }
+  },
+  "Taxodium": {
+    "leitart": ["Taxodium distichum", "Sumpfzypresse", ["Sumpfzypresse"]],
+    "merkmale": [
+      ["Nadeln", "Weich und flach", "1–2 cm, hellgrün, in zwei Reihen"],
+      ["Anordnung am Zweig", "Wechselständig", "die Nadeln sitzen abwechselnd, nicht gegenüber"],
+      ["Herbst", "Rostbraun", "die Zweiglein fallen samt Nadeln ab"],
+      ["Im Winter", "Kahl, mit Atemknien", "am Wasser ragen holzige Höcker aus dem Boden"]
+    ],
+    "verwechseln": { "mit": "Metasequoia", "hier": "Nadeln abwechselnd", "dort": "Nadeln paarweise gegenüber · Stamm mit Gruben unter den Ästen" }
+  },
+  "Taxus": {
+    "leitart": ["Taxus baccata", "Eibe", ["Eibe", "Säulen-Eibe"]],
+    "merkmale": [
+      ["Nadeln", "Weich und flach", "1–4 cm, oben dunkelgrün glänzend, unten mattgrün ohne weisse Streifen"],
+      ["Anordnung am Zweig", "Gescheitelt", "seitlich in zwei Reihen ausgebreitet"],
+      ["Nadelspitze", "Spitz, nicht stechend", "die Nadeln sind biegsam"],
+      ["Samen", "Roter Becher", "nur an weiblichen Bäumen; Samen und Nadeln sind sehr giftig"]
+    ],
+    "verwechseln": { "mit": "Abies", "hier": "Nadeln unten ohne weisse Streifen · rote Samenbecher", "dort": "Nadeln unten mit zwei weissen Streifen · Zapfen stehen aufrecht" }
+  },
+  "Tetradium": { "leitart": ["Tetradium daniellii", "Samthaarige Stinkesche", ["Samthaarige Stinkesche"]] },
+  "Thuja": { "leitart": ["Thuja occidentalis", "Abendländischer Lebensbaum", ["Lebensbaum"]] },
+  "Thujopsis": { "leitart": ["Thujopsis dolabrata", "Hibalebensbaum", ["Hibalebensbaum"]] },
+  "Tilia": {
+    "leitart": ["Tilia platyphyllos", "Sommerlinde", ["Sommerlinde"]],
+    "merkmale": [
+      ["Blattform", "Herzförmig", "mit schiefem Blattgrund und kurzer Spitze, 6–12 cm"],
+      ["Blattrand", "Fein gesägt", "regelmässige, spitze Zähnchen"],
+      ["Anordnung am Zweig", "Wechselständig, zweizeilig", "abwechselnd links und rechts am Zweig"],
+      ["Unterseite", "Weisse Haarbüschel", "weich behaart, in den Nervenwinkeln weisse Büschel; bei der Winterlinde rostrot"],
+      ["Im Winter", "Rote Knospen", "dick, mit nur zwei bis drei Schuppen, an rötlichen Zickzack-Zweigen"]
+    ],
+    "verwechseln": { "mit": "Cercidiphyllum", "hier": "schiefer Blattgrund · fein gesägt · Blätter einzeln", "dort": "kleinere, rundliche Blätter mit gekerbtem Rand · duftet im Herbst nach Lebkuchen" }
+  },
+  "Tsuga": { "leitart": ["Tsuga canadensis", "Kanadische Hemlocktanne", ["Hemlockstanne"]] },
+  "Ulmus": {
+    "leitart": ["Ulmus glabra", "Bergulme", ["Berg-Ulme"]],
+    "merkmale": [
+      ["Blattform", "Breit, vorne oft dreispitzig", "8–16 cm, am breitesten oberhalb der Mitte"],
+      ["Blattgrund", "Schief", "eine Seite reicht weiter hinunter und verdeckt den kurzen Stiel"],
+      ["Blattrand", "Doppelt gesägt", "grosse Zähne mit kleinen Zähnchen darauf"],
+      ["Oberfläche", "Rau", "oben wie Schmirgelpapier"],
+      ["Früchte", "Runde Flügel", "flache Scheiben mit dem Samen in der Mitte, reif schon im Mai"]
+    ],
+    "verwechseln": { "mit": "Zelkova", "hier": "schiefer Blattgrund · doppelt gesägt · raue Blätter", "dort": "gerader Blattgrund · einfach gesägt · glatte, abschuppende Rinde" }
+  },
+  "Xanthocyparis": { "leitart": ["Xanthocyparis nootkatensis", "Nootka-Scheinzypresse", ["Scheinzypresse (nootkatensis)", "Scheinzypresse 'Glauca'", "Scheinzypresse 'Pendula'"]] },
+  "Zelkova": {
+    "leitart": ["Zelkova serrata", "Japanische Zelkove", ["Japanische Zelkove"]],
+    "merkmale": [
+      ["Blattform", "Länglich eiförmig", "zugespitzt, 4–10 cm"],
+      ["Blattrand", "Einfach gesägt", "gleichmässige, nach vorn gebogene Zähne"],
+      ["Blattgrund", "Gerade", "nicht schief wie bei der Ulme"],
+      ["Anordnung am Zweig", "Wechselständig, zweizeilig", "abwechselnd links und rechts am Zweig"],
+      ["Rinde", "Glatt und schuppig", "im Alter blättern orange Flecken ab"]
+    ],
+    "verwechseln": { "mit": "Ulmus", "hier": "gerader Blattgrund · einfach gesägt · glatte Rinde", "dort": "schiefer Blattgrund · doppelt gesägt · raue Blätter" }
+  }
+}

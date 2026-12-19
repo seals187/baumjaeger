@@ -1,252 +1,211 @@
 {
-  "_hinweis": "Von Hand geschrieben, allgemeines Baumwissen. Felder: art (typische Art, lateinisch), beiname, tags, herkunft, hoehe, herbst [Text, Farbe], erkennen (Liste), wusstest (Liste), kurios (optional, ersetzt den berechneten Text nicht, sondern ergänzt ihn), minJahr (optional: früheste plausible Pflanzung in Europa).",
+  "_hinweis": "Von Hand geschrieben, allgemeines Baumwissen. Felder: art (typische Art, lateinisch), beiname, tags, herkunft, hoehe, herbst [Text, Farbe], wusstest (Liste), kurios (optional, ersetzt den berechneten Text nicht, sondern ergänzt ihn), minJahr (optional: früheste plausible Pflanzung in Europa).",
   "Acer": {
     "art": "Acer platanoides, A. pseudoplatanus", "beiname": "Spitzahorn, Bergahorn und Co.",
     "herkunft": "Europa", "hoehe": "bis 20–35 m", "herbst": ["Gelb bis Rot", "#C8621B"],
-    "erkennen": ["Handförmig gelappte Blätter, die sich paarweise gegenüberstehen", "Früchte mit zwei Flügeln, die wie Propeller zu Boden segeln", "Beim Spitzahorn tritt aus dem abgerissenen Blattstiel weisser Milchsaft aus"],
     "wusstest": ["Ahornfrüchte kann man sich auf die Nase kleben – darum heissen sie bei Kindern «Nasenzwicker».", "Aus dem Saft des nordamerikanischen Zuckerahorns wird Ahornsirup gekocht."]
   },
   "Tilia": {
     "art": "Tilia cordata, T. platyphyllos", "beiname": "Winterlinde, Sommerlinde",
     "herkunft": "Europa", "hoehe": "bis 30–40 m", "herbst": ["Gelb", "#B8901A"],
-    "erkennen": ["Herzförmige Blätter mit schiefem Blattgrund", "Im Juni und Juli duftende, gelbliche Blüten – es summt vor Bienen", "Die Früchte hängen an einem länglichen, hellen Flügelblatt"],
     "wusstest": ["Unter der Dorflinde traf man sich früher zum Feiern, Tanzen und sogar zu Gerichtsverhandlungen.", "Getrocknete Lindenblüten ergeben einen beliebten Tee."]
   },
   "Aesculus": {
     "art": "Aesculus hippocastanum", "beiname": "Gewöhnliche Rosskastanie",
     "herkunft": "Balkan (Griechenland, Albanien)", "hoehe": "bis 25–30 m", "herbst": ["Gelb bis Braun", "#A0611E"],
-    "erkennen": ["Grosse, handförmige Blätter aus fünf bis sieben «Fingern»", "Glänzend braune Kastanien in einer stacheligen grünen Hülle", "Im Winter dicke, klebrige Knospen"],
     "wusstest": ["Rosskastanien sind für Menschen nicht essbar – aber perfekt zum Basteln von Kastanienmännchen.", "Braune Blätter schon im Sommer stammen oft von der Miniermotte, einer kleinen Raupe, die im Blatt frisst."]
   },
   "Platanus": {
     "art": "Platanus × hispanica", "beiname": "Ahornblättrige Platane",
     "herkunft": "Kreuzung aus einer amerikanischen und einer orientalischen Art", "hoehe": "bis 30–40 m", "herbst": ["Gelbbraun", "#9C7A2E"],
-    "erkennen": ["Die Rinde blättert in Platten ab und sieht aus wie ein Tarnmuster", "Kugelige Früchte hängen den ganzen Winter an langen Stielen", "Ahornähnliche Blätter – aber einzeln statt paarweise am Zweig"],
     "wusstest": ["Platanen vertragen Hitze, Abgase und harten Boden. Darum stehen sie in vielen Städten an Strassen und Plätzen.", "Die feinen Härchen an jungen Blättern und Früchten können in Hals und Augen kratzen."]
   },
   "Quercus": {
     "art": "Quercus robur, Q. petraea", "beiname": "Stieleiche, Traubeneiche",
     "herkunft": "Europa", "hoehe": "bis 30–40 m", "herbst": ["Braun", "#8A5A2B"],
-    "erkennen": ["Gebuchtete Blätter mit runden Lappen", "Eicheln sitzen in einem kleinen Becher", "Dicke, tief gefurchte Rinde bei alten Bäumen"],
     "wusstest": ["Eichen können mehrere hundert Jahre alt werden.", "Eichelhäher verstecken Eicheln als Wintervorrat und vergessen viele davon – so «pflanzen» sie neue Eichen."]
   },
   "Carpinus": {
     "art": "Carpinus betulus", "beiname": "Hagebuche",
     "herkunft": "Europa", "hoehe": "bis 20–25 m", "herbst": ["Gelb", "#B8901A"],
-    "erkennen": ["Doppelt gesägte Blätter, wie ein Fächer gefaltet", "Glatter, grauer Stamm mit Wülsten, die wie Muskeln aussehen", "Früchte mit einem dreizipfligen Flügel"],
     "wusstest": ["Trotz ihres Namens ist die Hainbuche keine Buche, sondern mit der Birke verwandt.", "Ihr Holz ist so hart, dass man daraus früher Zahnräder für Mühlen machte."]
   },
   "Pinus": {
     "art": "Pinus sylvestris, P. nigra", "beiname": "Waldföhre, Schwarzföhre",
     "herkunft": "Europa", "hoehe": "bis 30–40 m", "herbst": ["Immergrün", "#2E5E3E"],
-    "erkennen": ["Lange Nadeln, immer zu zweit in einem Büschel", "Bei der Waldföhre leuchtet die Rinde oben am Stamm orange", "Holzige Zapfen, die sich bei trockenem Wetter öffnen"],
     "wusstest": ["«Föhre» ist das Schweizer Wort für Kiefer.", "Föhrenzapfen sind kleine Wetterstationen: Bei Regen schliessen sie sich."]
   },
   "Fraxinus": {
     "art": "Fraxinus excelsior", "beiname": "Gemeine Esche",
     "herkunft": "Europa", "hoehe": "bis 30–40 m", "herbst": ["Gelbgrün, oft grün abfallend", "#8A9A2E"],
-    "erkennen": ["Gefiederte Blätter aus vielen schmalen Blättchen, paarweise am Zweig", "Auffällig schwarze Knospen im Winter", "Geflügelte Früchte in hängenden Büscheln"],
     "wusstest": ["Seit einigen Jahren setzt ein Pilz aus Asien vielen Eschen zu – das Eschentriebsterben.", "Eschenpollen fliegen im Frühling und können Allergien auslösen."]
   },
   "Betula": {
     "art": "Betula pendula", "beiname": "Hängebirke",
     "herkunft": "Europa", "hoehe": "bis 25–30 m", "herbst": ["Goldgelb", "#C9A227"],
-    "erkennen": ["Weisse Rinde mit schwarzen Rissen", "Dünne, hängende Zweige", "Kleine, dreieckige Blätter mit gesägtem Rand"],
     "wusstest": ["Die weisse Farbe der Rinde kommt von einem Stoff namens Betulin.", "Birken wachsen schnell und besiedeln als «Pionierbäume» gern freie Flächen."]
   },
   "Prunus": {
     "art": "Prunus avium, P. domestica u. a.", "beiname": "Kirsche, Zwetschge, Mirabelle",
     "herkunft": "Europa und Asien", "hoehe": "bis 15–20 m", "herbst": ["Orange bis Rot", "#C24A2A"],
-    "erkennen": ["Kirschbäume haben eine glänzende Rinde mit waagrechten Streifen", "Blüten mit fünf weissen oder rosa Blütenblättern", "Steinfrüchte: aussen saftig, innen ein harter Kern"],
     "wusstest": ["Zur Gattung Prunus gehören Kirsche, Zwetschge, Mirabelle, Aprikose, Pfirsich und sogar die Mandel.", "Zierkirschen blühen im Frühling so üppig, dass man in Japan dafür ein eigenes Fest feiert."]
   },
   "Taxus": {
     "art": "Taxus baccata", "beiname": "Europäische Eibe", "tags": ["giftig"],
     "herkunft": "Europa", "hoehe": "bis 15–20 m, sehr langsam", "herbst": ["Immergrün", "#2E5E3E"],
-    "erkennen": ["Weiche, flache Nadeln, oben dunkelgrün, unten heller", "Rote, becherförmige Samenmäntel im Herbst", "Rotbraune, schuppig abblätternde Rinde"],
     "wusstest": ["Fast alle Teile der Eibe sind giftig – nur der rote Samenmantel nicht. Der Samen darin ist es aber!", "Eiben können über tausend Jahre alt werden. Aus ihrem zähen Holz baute man früher Bogen."]
   },
   "Ulmus": {
     "art": "Ulmus glabra, U. minor", "beiname": "Bergulme, Feldulme",
     "herkunft": "Europa", "hoehe": "bis 30–40 m", "herbst": ["Gelb", "#B8901A"],
-    "erkennen": ["Der Blattgrund ist schief: eine Seite reicht weiter hinunter", "Raue Blätter mit doppelt gesägtem Rand", "Runde, flache Früchte mit dem Samen in der Mitte, schon im Frühling"],
     "wusstest": ["Im 20. Jahrhundert starben in Europa sehr viele Ulmen an einem Pilz, den Käfer übertragen – dem Ulmensterben."]
   },
   "Robinia": {
     "art": "Robinia pseudoacacia", "beiname": "Scheinakazie",
     "herkunft": "Nordamerika", "hoehe": "bis 20–25 m", "herbst": ["Gelb", "#B8901A"],
-    "erkennen": ["Gefiederte Blätter mit runden Blättchen", "Dornen paarweise an den Zweigen", "Im Mai und Juni weisse, duftende Blütentrauben"],
     "wusstest": ["Der «Akazienhonig» aus dem Laden stammt meistens von der Robinie.", "Rinde, Blätter und Samen der Robinie sind giftig."]
   },
   "Populus": {
     "art": "Populus nigra, P. tremula u. a.", "beiname": "Schwarzpappel, Zitterpappel",
     "herkunft": "Europa", "hoehe": "bis 30–40 m", "herbst": ["Goldgelb", "#C9A227"],
-    "erkennen": ["Dreieckige oder rundliche Blätter an langen Stielen", "Die Blätter der Zitterpappel zittern schon beim kleinsten Wind", "Im Frühsommer fliegt weisse Samenwolle – der «Pappelschnee»"],
     "wusstest": ["Pappeln gehören zu den am schnellsten wachsenden Bäumen in Europa."]
   },
   "Picea": {
     "art": "Picea abies", "beiname": "Rottanne",
     "herkunft": "Europa", "hoehe": "bis 30–50 m", "herbst": ["Immergrün", "#2E5E3E"],
-    "erkennen": ["Spitze, stechende Nadeln rund um den Zweig", "Die Zapfen hängen nach unten und fallen als Ganzes ab", "Rotbraune, schuppige Rinde"],
     "wusstest": ["In der Schweiz heisst die Fichte oft «Rottanne».", "Merkspruch: Fichtenzapfen hängen, Tannenzapfen stehen."]
   },
   "Sorbus": {
     "art": "Sorbus aria, S. aucuparia", "beiname": "Mehlbeere, Vogelbeere",
     "herkunft": "Europa", "hoehe": "bis 10–20 m", "herbst": ["Orange bis Rot", "#C24A2A"],
-    "erkennen": ["Vogelbeere: gefiederte Blätter; Mehlbeere: ganze Blätter mit weissfilziger Unterseite", "Orangerote Beeren in Büscheln", "Weisse Blütendolden im Mai"],
     "wusstest": ["Vögel lieben die Beeren – daher der Name Vogelbeere.", "Roh schmecken die Beeren bitter, gekocht werden sie zu Konfitüre."]
   },
   "Salix": {
     "art": "Salix alba u. a.", "beiname": "Silberweide, Trauerweide",
     "herkunft": "Europa und Asien", "hoehe": "bis 20–30 m", "herbst": ["Gelb", "#B8901A"],
-    "erkennen": ["Lange, schmale Blätter", "Pelzige Kätzchen schon im Vorfrühling", "Wächst gern am Wasser, oft mit hängenden Zweigen"],
     "wusstest": ["Weidenrinde enthält Salicin. Daraus entwickelte man den Wirkstoff von Aspirin."]
   },
   "Fagus": {
     "art": "Fagus sylvatica", "beiname": "Rotbuche",
     "herkunft": "Europa", "hoehe": "bis 30–40 m", "herbst": ["Kupfer bis Orange", "#B5651D"],
-    "erkennen": ["Glatter, silbergrauer Stamm", "Eiförmige Blätter mit leicht gewelltem Rand", "Dreikantige Bucheckern in einer stacheligen Hülle"],
     "wusstest": ["Die Buche ist der häufigste Laubbaum im Schweizer Wald.", "Blutbuchen sind Buchen mit dunkelroten Blättern."]
   },
   "Gleditsia": {
     "art": "Gleditsia triacanthos", "beiname": "Lederhülsenbaum",
     "herkunft": "Nordamerika", "hoehe": "bis 20–30 m", "herbst": ["Goldgelb", "#C9A227"],
-    "erkennen": ["Fein gefiederte, zarte Blätter", "Lange, verdrehte, braune Hülsen", "Die Wildform hat grosse, verzweigte Dornen am Stamm"],
     "wusstest": ["In Städten pflanzt man meist eine Form ohne Dornen. Im Kataster heisst sie «f. inermis» – lateinisch für «unbewaffnet»."]
   },
   "Alnus": {
     "art": "Alnus glutinosa, A. incana", "beiname": "Schwarzerle, Grauerle",
     "herkunft": "Europa", "hoehe": "bis 20–25 m", "herbst": ["Fällt grün ab", "#5E8A3A"],
-    "erkennen": ["Rundliche Blätter, vorne oft leicht eingebuchtet", "Kleine, holzige «Zäpfchen», die lange am Baum bleiben", "Lange Kätzchen schon im Februar"],
     "wusstest": ["Erlen haben an den Wurzeln Knöllchen mit Bakterien, die Stickstoff aus der Luft holen – ein eingebauter Dünger.", "Erlenpollen fliegen sehr früh im Jahr."]
   },
   "Celtis": {
     "art": "Celtis australis, C. occidentalis", "beiname": "Südlicher Zürgelbaum",
     "herkunft": "Südeuropa und Nordamerika", "hoehe": "bis 20–25 m", "herbst": ["Gelb", "#B8901A"],
-    "erkennen": ["Lang zugespitzte, raue Blätter mit schiefem Grund", "Glatte, graue Rinde ähnlich wie bei der Buche", "Kleine, dunkle Steinfrüchte an langen Stielen"],
     "wusstest": ["Der Zürgelbaum verträgt Hitze und Trockenheit gut. Darum pflanzen Städte ihn als «Klimabaum»."]
   },
   "Larix": {
     "art": "Larix decidua", "beiname": "Europäische Lärche",
     "herkunft": "Alpen", "hoehe": "bis 30–40 m", "herbst": ["Goldgelb", "#C9A227"],
-    "erkennen": ["Weiche Nadeln in Büscheln", "Kleine, aufrechte Zapfen", "Im Winter kahl – als Nadelbaum!"],
     "wusstest": ["Die Lärche ist der einzige einheimische Nadelbaum, der im Herbst seine Nadeln abwirft.", "Lärchenholz ist harzig und wetterfest – gut für Schindeln und Balkone."]
   },
   "Corylus": {
     "art": "Corylus colurna, C. avellana", "beiname": "Baumhasel, Haselstrauch",
     "herkunft": "Europa; die Baumhasel aus Südosteuropa und Kleinasien", "hoehe": "Strauch bis 6 m, Baumhasel bis 20 m", "herbst": ["Gelb", "#B8901A"],
-    "erkennen": ["Rundliche, weiche Blätter mit doppelt gesägtem Rand", "Lange gelbe Kätzchen schon im Januar und Februar", "Nüsse in einer zipfligen Hülle"],
     "wusstest": ["Die Hasel blüht als einer der ersten Bäume im Jahr. Ihre Pollen fliegen manchmal schon im Januar.", "In Städten steht meist die Baumhasel: Sie wächst zu einem richtigen Baum heran."]
   },
   "Liriodendron": {
     "art": "Liriodendron tulipifera", "beiname": "Amerikanischer Tulpenbaum", "tags": ["Exot"],
     "herkunft": "Nordamerika", "hoehe": "bis 30–40 m", "herbst": ["Goldgelb", "#C9A227"],
-    "erkennen": ["Blätter wie mit der Schere abgeschnitten – sie sehen aus wie ein T-Shirt", "Im Juni grün-orange Blüten, die Tulpen ähneln", "Gerader, hoher Stamm"],
     "wusstest": ["Der Tulpenbaum ist mit der Magnolie verwandt und gehört zu einer sehr alten Pflanzenfamilie."]
   },
   "Juglans": {
     "art": "Juglans regia", "beiname": "Echte Walnuss",
     "herkunft": "Vorder- und Zentralasien", "hoehe": "bis 20–30 m", "herbst": ["Gelbbraun", "#9C7A2E"],
-    "erkennen": ["Grosse, gefiederte Blätter, die beim Zerreiben würzig duften", "Nüsse in einer grünen Schale", "Silbergraue Rinde"],
     "wusstest": ["Wer grüne Walnussschalen anfasst, hat danach tagelang braune Finger."]
   },
   "Cornus": {
     "art": "Cornus mas u. a.", "beiname": "Kornelkirsche, Blumenhartriegel",
     "herkunft": "Europa, Asien und Nordamerika", "hoehe": "bis 5–10 m", "herbst": ["Rot", "#B23A2E"],
-    "erkennen": ["Die Blattnerven laufen bogenförmig zur Blattspitze", "Zerreisst man ein Blatt vorsichtig, bleiben feine Fäden hängen", "Die Kornelkirsche blüht schon im Februar gelb"],
     "wusstest": ["Der «Fadentest»: Blatt quer durchreissen und langsam auseinanderziehen – beim Hartriegel hängen die Hälften an dünnen Fäden zusammen."]
   },
   "Malus": {
     "art": "Malus domestica", "beiname": "Kulturapfel", "tags": ["Obst"],
     "herkunft": "Zentralasien", "hoehe": "bis 5–10 m", "herbst": ["Gelb", "#B8901A"],
-    "erkennen": ["Weiss-rosa Blüten im April und Mai", "Eiförmige Blätter, unten oft leicht filzig", "Äpfel – je nach Sorte grün, gelb oder rot"],
     "wusstest": ["Die wilden Vorfahren unseres Apfels wachsen in den Bergen Kasachstans.", "In Bern stehen auch alte Schweizer Sorten wie «Berner Rosen» und «Sauergrauech»."]
   },
   "Styphnolobium": {
     "art": "Styphnolobium japonicum", "beiname": "Japanischer Schnurbaum",
     "herkunft": "China", "hoehe": "bis 20–25 m", "herbst": ["Gelb", "#B8901A"],
-    "erkennen": ["Gefiederte Blätter mit spitzen Blättchen", "Junge Zweige sind grün", "Hülsen, die wie eine Perlenschnur eingeschnürt sind"],
     "wusstest": ["Der Schnurbaum blüht erst im August – wenn fast alle anderen Bäume fertig sind. Ein Festmahl für Bienen."]
   },
   "Ginkgo": {
     "art": "Ginkgo biloba", "beiname": "Fächerblattbaum", "tags": ["lebendes Fossil"],
     "intro": "Die Art gilt als «lebendes Fossil»: Ihre Verwandtschaft reicht rund 200 Millionen Jahre zurück, bis in die Zeit der Dinosaurier.",
     "herkunft": "China", "hoehe": "bis 30–40 m", "herbst": ["Goldgelb", "#B8901A"],
-    "erkennen": ["Fächerförmige Blätter, oft in der Mitte eingekerbt («biloba» = zweilappig)", "Im Herbst leuchtend goldgelb, die Blätter fallen fast gleichzeitig", "Weibliche Bäume tragen Samen, die beim Verrotten nach Buttersäure riechen. In Städten pflanzt man darum meist männliche Bäume."],
     "wusstest": ["In Hiroshima überlebten 1945 mehrere Ginkgos nahe dem Explosionsort und trieben wieder aus. Sie gelten in Japan als Symbol der Hoffnung.", "Goethe widmete dem Ginkgo 1815 ein Liebesgedicht und legte zwei Blätter bei."],
     "kurios": "Alle Ginkgos sind im Berner Baumkataster als Nadelbaum eingetragen. Botanisch ist er weder Laub- noch Nadelbaum, sondern der letzte Überlebende einer eigenen Pflanzengruppe. Ausserdem steht als Art «Gingko» – ein Buchstabendreher, den schon Goethe machte."
   },
   "Crataegus": {
     "art": "Crataegus monogyna u. a.", "beiname": "Eingriffeliger Weissdorn",
     "herkunft": "Europa", "hoehe": "bis 5–10 m", "herbst": ["Orange bis Rot", "#C24A2A"],
-    "erkennen": ["Kleine, tief gelappte Blätter", "Spitze Dornen an den Zweigen", "Weisse Blüten im Mai, rote Früchte im Herbst"],
     "wusstest": ["Die roten Früchte heissen bei manchen «Mehlfässchen», weil ihr Fruchtfleisch mehlig ist."]
   },
   "Paulownia": {
     "art": "Paulownia tomentosa", "beiname": "Kaiserbaum", "tags": ["Exot"],
     "herkunft": "China", "hoehe": "bis 10–20 m", "herbst": ["Fällt grün bis braun ab", "#7A6A3A"],
-    "erkennen": ["Riesige, herzförmige, weich behaarte Blätter", "Im Frühling violette, glockenförmige Blüten – noch vor den Blättern", "Eiförmige Fruchtkapseln, die den Winter über hängen bleiben"],
     "wusstest": ["In Japan pflanzte man früher bei der Geburt einer Tochter einen Blauglockenbaum. Aus seinem leichten Holz entstand später ihre Aussteuertruhe."]
   },
   "Davidia": {
     "art": "Davidia involucrata", "beiname": "Taubenbaum", "tags": ["Exot"],
     "herkunft": "China", "hoehe": "bis 15–20 m", "herbst": ["Gelb", "#B8901A"],
-    "erkennen": ["Im Mai hängen grosse weisse Blätter um die Blüten – wie Taschentücher an der Leine", "Herzförmige, gesägte Blätter", "Runde, grüne Früchte an langen Stielen"],
     "wusstest": ["Der Baum ist nach Armand David benannt, einem französischen Missionar und Naturforscher, der ihn in China beschrieb."]
   },
   "Magnolia": {
     "art": "Magnolia × soulangeana u. a.", "beiname": "Tulpenmagnolie",
     "herkunft": "Ostasien und Nordamerika", "hoehe": "meist 5–10 m", "herbst": ["Gelb", "#B8901A"],
-    "erkennen": ["Grosse, tulpenförmige Blüten im März und April, oft vor den Blättern", "Pelzige Blütenknospen im Winter", "Grosse, ganzrandige Blätter"],
     "wusstest": ["Magnolien gab es schon zur Zeit der Dinosaurier – noch bevor es Bienen gab. Bestäubt wurden sie von Käfern."]
   },
   "Taxodium": {
     "art": "Taxodium distichum", "beiname": "Echte Sumpfzypresse", "tags": ["Exot"],
     "herkunft": "Südosten der USA", "hoehe": "bis 30–40 m", "herbst": ["Fuchsrot", "#B5501D"],
-    "erkennen": ["Weiche, hellgrüne Nadeln an feinen Zweiglein", "Im Herbst fallen die Zweiglein samt Nadeln ab", "Am Wasser bildet sie «Atemknie», die aus dem Boden ragen"],
     "wusstest": ["Die Sumpfzypresse wächst in ihrer Heimat mitten im Wasser. Die Atemknie helfen den Wurzeln, Luft zu bekommen."]
   },
   "Cydonia": {
     "art": "Cydonia oblonga", "beiname": "Echte Quitte", "tags": ["Obst"],
     "herkunft": "Kaukasus und Vorderasien", "hoehe": "bis 4–8 m", "herbst": ["Gelb", "#B8901A"],
-    "erkennen": ["Ganzrandige Blätter mit filziger Unterseite", "Grosse, einzelne, weiss-rosa Blüten", "Gelbe, flaumige, duftende Früchte"],
     "wusstest": ["Das Wort «Marmelade» kommt vom portugiesischen «marmelo» – Quitte.", "Roh sind Quitten steinhart. Gekocht werden sie zu Gelee und Quittenpästli."]
   },
   "Sambucus": {
     "art": "Sambucus nigra", "beiname": "Schwarzer Holunder",
     "herkunft": "Europa", "hoehe": "bis 5–10 m", "herbst": ["Gelb", "#B8901A"],
-    "erkennen": ["Gefiederte Blätter, paarweise am Zweig", "Im Juni flache, weisse Blütendolden", "Schwarze Beeren in hängenden Dolden; weisses Mark in den Zweigen"],
     "wusstest": ["Aus den Blüten macht man Holundersirup.", "Die Beeren sind roh und unreif giftig, gekocht aber essbar."]
   },
   "Sequoiadendron": {
     "art": "Sequoiadendron giganteum", "beiname": "Riesenmammutbaum", "tags": ["Rekord"],
     "herkunft": "Sierra Nevada, Kalifornien", "hoehe": "in Bern bis 40–50 m, in der Heimat über 80 m", "herbst": ["Immergrün", "#2E5E3E"],
-    "erkennen": ["Schuppenförmige Nadeln, die eng am Zweig anliegen", "Dicke, weiche, rotbraune Rinde – man kann hineinboxen", "Kegelförmige Krone, die alle anderen Bäume überragt"],
     "wusstest": ["Mammutbäume sind die grössten Lebewesen der Erde – gemessen am Holzvolumen.", "Nach Europa kamen sie erst Mitte des 19. Jahrhunderts."]
   },
   "Metasequoia": {
     "art": "Metasequoia glyptostroboides", "beiname": "Chinesisches Rotholz", "tags": ["lebendes Fossil"],
     "herkunft": "China", "hoehe": "bis 30–40 m", "herbst": ["Rostrot", "#B5501D"],
-    "erkennen": ["Weiche Nadeln, paarweise gegenüber am Zweiglein", "Im Herbst rostrot, im Winter kahl", "Stamm mit tiefen Gruben unter den Ästen"],
     "wusstest": ["Man kannte den Urweltmammutbaum nur als Fossil – bis in den 1940er-Jahren in China lebende Bäume entdeckt wurden."],
     "minJahr": 1947
   },
   "Zelkova": {
     "art": "Zelkova serrata", "beiname": "Japanische Zelkove",
     "herkunft": "Ostasien", "hoehe": "bis 20–30 m", "herbst": ["Gelb bis Orangerot", "#C8621B"],
-    "erkennen": ["Ulmenähnliche Blätter, aber mit geradem Blattgrund", "Gleichmässig gesägter Blattrand", "Glatte Rinde, die im Alter in Schuppen abblättert"],
     "wusstest": ["Die Zelkove ist mit der Ulme verwandt."]
   },
   "Cryptomeria": {
     "art": "Cryptomeria japonica", "beiname": "Japanische Zeder", "tags": ["Exot"],
     "herkunft": "Japan", "hoehe": "bis 30–40 m", "herbst": ["Immergrün, im Winter bronzefarben", "#8A5A2B"],
-    "erkennen": ["Sichelförmig gebogene Nadeln, spiralig um den Zweig", "Rotbraune, faserige Rinde in langen Streifen", "Kleine, kugelige Zapfen"],
     "wusstest": ["In Japan heisst sie «Sugi» und steht oft bei Tempeln und Schreinen."]
   },
   "Pyrus": {
     "art": "Pyrus communis", "beiname": "Kulturbirne", "tags": ["Obst"],
     "herkunft": "Europa und Westasien", "hoehe": "bis 10–20 m", "herbst": ["Gelb bis Rot", "#C8621B"],
-    "erkennen": ["Glänzende, eiförmige Blätter an langen Stielen", "Weisse Blüten im April", "Birnenförmige Früchte"],
     "wusstest": ["Die alte Sorte «Schweizerhose» hat grün-gelb gestreifte Früchte – wie die Hosen der Schweizergarde."]
   }
 }

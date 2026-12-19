@@ -1,0 +1,722 @@
+{
+ "Abies": {
+  "file": "img/leaf/abies.webp",
+  "w": 600,
+  "h": 338,
+  "author": "TrainChaser",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Christmas_Tree_Needles.png"
+ },
+ "Acer": {
+  "file": "img/leaf/acer.webp",
+  "w": 600,
+  "h": 526,
+  "author": "Ayotte, Gilles, 1948-",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Acer_platanoides_15-p.bot-a.platanoides-021.jpg"
+ },
+ "Aesculus": {
+  "file": "img/leaf/aesculus.webp",
+  "w": 600,
+  "h": 721,
+  "author": "Muffi",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Aesculus_hippocastanum_young_leave.jpg"
+ },
+ "Ailanthus": {
+  "file": "img/leaf/ailanthus.webp",
+  "w": 600,
+  "h": 450,
+  "author": "AnRo0002",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:20150414Ailanthus_altissima2.jpg"
+ },
+ "Albizia": {
+  "file": "img/leaf/albizia.webp",
+  "w": 600,
+  "h": 450,
+  "author": "Gareth Wyn Jones",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2010-08-21_Mount_Auburn_Cemetery_09.JPG"
+ },
+ "Alnus": {
+  "file": "img/leaf/alnus.webp",
+  "w": 600,
+  "h": 480,
+  "author": "Hladac",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:(ms)_Alnus_glutinosa_2.jpg"
+ },
+ "Amelanchier": {
+  "file": "img/leaf/amelanchier.webp",
+  "w": 600,
+  "h": 596,
+  "author": "Andreas Eichler",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2014.03.29.-05-Mannheim_Feudenheim_Buergerpark-Kupfer-Felsenbirne-Blattoberseite.jpg"
+ },
+ "Betula": {
+  "file": "img/leaf/betula.webp",
+  "w": 600,
+  "h": 400,
+  "author": "Joanna Boisse",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Atlas_roslin_pl_Brzoza_brodawkowata_1394_6470.jpg"
+ },
+ "Buxus": {
+  "file": "img/leaf/buxus.webp",
+  "w": 600,
+  "h": 450,
+  "author": "Famartin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2023-06-01_12_23_02_Boxwood_new_leaves_and_flower_along_Aquetong_Lane_in_the_Mountainview_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg"
+ },
+ "Calocedrus": {
+  "file": "img/leaf/calocedrus.webp",
+  "w": 600,
+  "h": 406,
+  "author": "Original uploader was Mav at en.wikipedia",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Incense_Cedar_needles-750px.JPG"
+ },
+ "Carpinus": {
+  "file": "img/leaf/carpinus.webp",
+  "w": 600,
+  "h": 600,
+  "author": "AnRo0002",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:20170408Carpinus_betulus_(cropped).jpg"
+ },
+ "Carya": {
+  "file": "img/leaf/carya.webp",
+  "w": 600,
+  "h": 450,
+  "author": "Famartin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2022-05-21_13_50_29_A_Shagbark_Hickory_sapling_along_Tranquility_Court_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg"
+ },
+ "Castanea": {
+  "file": "img/leaf/castanea.webp",
+  "w": 600,
+  "h": 399,
+  "author": "Karduelis",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Kestane.jpg"
+ },
+ "Catalpa": {
+  "file": "img/leaf/catalpa.webp",
+  "w": 600,
+  "h": 800,
+  "author": "Hladac",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:(ms)_Catalpa_bignonioides_5.jpg"
+ },
+ "Cedrus": {
+  "file": "img/leaf/cedrus.webp",
+  "w": 530,
+  "h": 500,
+  "author": "unbekannt",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Cedar_needle_branchlet,_one.jpg"
+ },
+ "Celtis": {
+  "file": "img/leaf/celtis.webp",
+  "w": 600,
+  "h": 450,
+  "author": "Marija Gajić",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Celtis_australis_(1).JPG"
+ },
+ "Cercidiphyllum": {
+  "file": "img/leaf/cercidiphyllum.webp",
+  "w": 600,
+  "h": 450,
+  "author": "No machine-readable author provided. Valérie75 assumed (based on copyright claims).",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Cercidiphyllum_japonicum_001.jpg"
+ },
+ "Cercis": {
+  "file": "img/leaf/cercis.webp",
+  "w": 600,
+  "h": 450,
+  "author": "Famartin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2020-07-25_10_47_18_Eastern_Redbud_leaf_in_mid-summer_along_a_walking_path_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg"
+ },
+ "Chamaecyparis": {
+  "file": "img/leaf/chamaecyparis.webp",
+  "w": 600,
+  "h": 450,
+  "author": "Forest and Kim Starr",
+  "license": "CC BY 3.0 us",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Starr-131202-2574-Chamaecyparis_lawsoniana-leaves_showing_white_xs-Waikamoi_Flume_Rd-Maui_(25134910361).jpg"
+ },
+ "Cladrastis": {
+  "file": "img/leaf/cladrastis.webp",
+  "w": 600,
+  "h": 450,
+  "author": "wlcutler",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:20120609_UBCBG_CladrastisKentukea_Cutler_P1240974.jpg"
+ },
+ "Cornus": {
+  "file": "img/leaf/cornus.webp",
+  "w": 600,
+  "h": 800,
+  "author": "Magnus Manske",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:P1000344_Cornus_controversa_(Cornaceae)_Leaf.JPG"
+ },
+ "Corylus": {
+  "file": "img/leaf/corylus.webp",
+  "w": 600,
+  "h": 492,
+  "author": "unbekannt",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:TurkHazel.jpg"
+ },
+ "Crataegus": {
+  "file": "img/leaf/crataegus.webp",
+  "w": 600,
+  "h": 480,
+  "author": "Hladac",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:(ms)_Crataegus_laevigata_3.jpg"
+ },
+ "Cryptomeria": {
+  "file": "img/leaf/cryptomeria.webp",
+  "w": 600,
+  "h": 450,
+  "author": "Yercaud-elango",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cryptomeria_japonica-2-bsi-yercaud-salem-India.jpg"
+ },
+ "Cydonia": {
+  "file": "img/leaf/cydonia.webp",
+  "w": 600,
+  "h": 513,
+  "author": "Krzysztof Golik",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cydonia_oblonga_in_Aude_(4).jpg"
+ },
+ "Davidia": {
+  "file": "img/leaf/davidia.webp",
+  "w": 600,
+  "h": 900,
+  "author": "Gerd Eichmann",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Baden-Baden-Davidia_involucrata-72-Taschentuchbaum-Blatt-2020-gje.jpg"
+ },
+ "Elaeagnus": {
+  "file": "img/leaf/elaeagnus.webp",
+  "w": 600,
+  "h": 450,
+  "author": "AnRo0002",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:20150504Elaeagnus_angustifolia6.jpg"
+ },
+ "Eucommia": {
+  "file": "img/leaf/eucommia.webp",
+  "w": 600,
+  "h": 800,
+  "author": "Agnieszka Kwiecień, Nova",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Eucommia_ulmoides_Eukomia_wi%C4%85zolistna_2019-09-15_03.jpg"
+ },
+ "Fagus": {
+  "file": "img/leaf/fagus.webp",
+  "w": 600,
+  "h": 450,
+  "author": "AnRo0002",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:20130530Hain_Rotbuche.jpg"
+ },
+ "Fraxinus": {
+  "file": "img/leaf/fraxinus.webp",
+  "w": 600,
+  "h": 450,
+  "author": "AnRo0002",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:20190428Fraxinus_excelsior1.jpg"
+ },
+ "Ginkgo": {
+  "file": "img/leaf/ginkgo.webp",
+  "w": 600,
+  "h": 800,
+  "author": "Famartin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2019-04-25_10_37_49_New_leaves_in_spring_on_a_Ginkgo_along_Tranquility_Court_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg"
+ },
+ "Gleditsia": {
+  "file": "img/leaf/gleditsia.webp",
+  "w": 600,
+  "h": 800,
+  "author": "AnRo0002",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:20120827Gleditsia_triacanthos5.jpg"
+ },
+ "Gymnocladus": {
+  "file": "img/leaf/gymnocladus.webp",
+  "w": 600,
+  "h": 800,
+  "author": "Agnieszka Kwiecień, Nova",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gymnocladus_dioica_K%C5%82%C4%99k_kanadyjski_2020-07-31_05.jpg"
+ },
+ "Ilex": {
+  "file": "img/leaf/ilex.webp",
+  "w": 600,
+  "h": 450,
+  "author": "AnRo0002",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:20170123Ilex_aquifolium2.jpg"
+ },
+ "Juglans": {
+  "file": "img/leaf/juglans.webp",
+  "w": 600,
+  "h": 450,
+  "author": "AnRo0002",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:20160813Juglans_regia2.jpg"
+ },
+ "Juniperus": {
+  "file": "img/leaf/juniperus.webp",
+  "w": 600,
+  "h": 450,
+  "author": "Famartin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2019-04-25_10_49_04_New_needles_in_spring_on_an_Eastern_Red_Cedar_along_Tranquility_Court_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg"
+ },
+ "Koelreuteria": {
+  "file": "img/leaf/koelreuteria.webp",
+  "w": 600,
+  "h": 800,
+  "author": "Syp",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Koelreuteria_paniculata_leaves.jpg"
+ },
+ "Laburnum": {
+  "file": "img/leaf/laburnum.webp",
+  "w": 600,
+  "h": 400,
+  "author": "Agnieszka Kwiecień, Nova",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Laburnum_x_watereri_%27Vossii%27_Z%C5%82otokap_Waterera_2019-06-09_03.jpg"
+ },
+ "Larix": {
+  "file": "img/leaf/larix.webp",
+  "w": 600,
+  "h": 400,
+  "author": "Nahid V from Göteborg, Sweden",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:A_Spring_day_(34831869540).jpg"
+ },
+ "Liquidambar": {
+  "file": "img/leaf/liquidambar.webp",
+  "w": 600,
+  "h": 450,
+  "author": "AnRo0002",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:20120817Amberbaum_Hockenheim4.jpg"
+ },
+ "Liriodendron": {
+  "file": "img/leaf/liriodendron.webp",
+  "w": 600,
+  "h": 399,
+  "author": "Thomas Bresson",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2012-06-20_16-14-39-feuille-Tulipier_de_Virginie.jpg"
+ },
+ "Maclura": {
+  "file": "img/leaf/maclura.webp",
+  "w": 600,
+  "h": 450,
+  "author": "H. Zell",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Maclura_pomifera_007.JPG"
+ },
+ "Magnolia": {
+  "file": "img/leaf/magnolia.webp",
+  "w": 600,
+  "h": 400,
+  "author": "Jean-Pol GRANDMONT",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Magnolia_kobus_%27Borealis%27_JPG1b.JPG"
+ },
+ "Malus": {
+  "file": "img/leaf/malus.webp",
+  "w": 600,
+  "h": 621,
+  "author": "Wilhelm Zimmerling PAR",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ruhland,_Grenzstr._3,_Apfelbaum_(Malus_domestica),_Blatt,_01.jpg"
+ },
+ "Metasequoia": {
+  "file": "img/leaf/metasequoia.webp",
+  "w": 600,
+  "h": 450,
+  "author": "AnRo0002",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:20130910Metasequoia_glyptostroboides4.jpg"
+ },
+ "Morus": {
+  "file": "img/leaf/morus.webp",
+  "w": 500,
+  "h": 667,
+  "author": "Synezis",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Biljne_vrste_u_ni%C5%A1koj_tvr%C4%91avi,_Srbija,_Ni%C5%A1_(95).jpg"
+ },
+ "Nothofagus": {
+  "file": "img/leaf/nothofagus.webp",
+  "w": 600,
+  "h": 450,
+  "author": "Mlwiki",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Nothofagus_pumilio,_leaves.jpg"
+ },
+ "Nyssa": {
+  "file": "img/leaf/nyssa.webp",
+  "w": 600,
+  "h": 450,
+  "author": "Famartin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2020-04-29_12_27_42_New_leaves_in_spring_on_a_Black_Tupelo_along_Thompson_Road_in_the_Franklin_Glen_section_of_Chantilly,_Fairfax_County,_Virginia.jpg"
+ },
+ "Ostrya": {
+  "file": "img/leaf/ostrya.webp",
+  "w": 600,
+  "h": 749,
+  "author": "unbekannt",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Ostyra_carpinifolia_BotGardBln1105MaleInflorescencesLeavesFall.jpg"
+ },
+ "Parrotia": {
+  "file": "img/leaf/parrotia.webp",
+  "w": 600,
+  "h": 800,
+  "author": "Cossey25",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:IMG_tree_010_parriota_leaf_spring.jpg"
+ },
+ "Paulownia": {
+  "file": "img/leaf/paulownia.webp",
+  "w": 600,
+  "h": 800,
+  "author": "Chhe (talk)",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:PaulowniaTomentosaLeaf.jpg"
+ },
+ "Phellodendron": {
+  "file": "img/leaf/phellodendron.webp",
+  "w": 600,
+  "h": 400,
+  "author": "Hladac",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:(ms)_Phellodendron_amurense_8.jpg"
+ },
+ "Picea": {
+  "file": "img/leaf/picea.webp",
+  "w": 600,
+  "h": 450,
+  "author": "Achird",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Picea_abies_needles_in_V%C3%A4smestorp_2024-10-29_(0261).jpg"
+ },
+ "Pinus": {
+  "file": "img/leaf/pinus.webp",
+  "w": 600,
+  "h": 450,
+  "author": "AnRo0002",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:20151215Pinus_sylvestris2.jpg"
+ },
+ "Platanus": {
+  "file": "img/leaf/platanus.webp",
+  "w": 600,
+  "h": 800,
+  "author": "Abraham",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Platanus_%C3%97_hispanica_leaf_Franciszka%C5%84skie_Housing_Estate_Katowice_Poland.jpg"
+ },
+ "Populus": {
+  "file": "img/leaf/populus.webp",
+  "w": 600,
+  "h": 1068,
+  "author": "Димитър Найденов / Dimìtar Nàydenov",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Populus_nigra_-_juvenile_leaves.JPG"
+ },
+ "Prunus": {
+  "file": "img/leaf/prunus.webp",
+  "w": 600,
+  "h": 800,
+  "author": "Pietro Voso",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cherry_leaf.jpg"
+ },
+ "Pseudolarix": {
+  "file": "img/leaf/pseudolarix.webp",
+  "w": 600,
+  "h": 399,
+  "author": "Photo (c)2007 Derek Ramsey (Ram-Man)",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Golden-Larch_Pseudolarix_kaempferi_Sprig_3008px.jpg"
+ },
+ "Pseudotsuga": {
+  "file": "img/leaf/pseudotsuga.webp",
+  "w": 600,
+  "h": 400,
+  "author": "Chris Light",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Needles_3483.jpg"
+ },
+ "Pterocarya": {
+  "file": "img/leaf/pterocarya.webp",
+  "w": 600,
+  "h": 900,
+  "author": "Dandarmkd",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pterocarya_fraxinifolia_-_%D0%91%D0%BE%D1%82%D0%B0%D0%BD%D0%B8%D1%87%D0%BA%D0%B0_%D0%B3%D1%80%D0%B0%D0%B4%D0%B8%D0%BD%D0%B0_%D0%A1%D0%BA%D0%BE%D0%BF%D1%98%D0%B5_03.jpg"
+ },
+ "Pyrus": {
+  "file": "img/leaf/pyrus.webp",
+  "w": 600,
+  "h": 408,
+  "author": "Rabe!",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Pear_Leaf.jpg"
+ },
+ "Quercus": {
+  "file": "img/leaf/quercus.webp",
+  "w": 600,
+  "h": 400,
+  "author": "Joanna Boisse",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Atlas_roslin_pl_D%C4%85b_szypu%C5%82kowy_2880_7714.jpg"
+ },
+ "Rhus": {
+  "file": "img/leaf/rhus.webp",
+  "w": 600,
+  "h": 450,
+  "author": "AnRo0002",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:20200703Rhus_typhina2.jpg"
+ },
+ "Robinia": {
+  "file": "img/leaf/robinia.webp",
+  "w": 600,
+  "h": 450,
+  "author": "AnRo0002",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:20190704Robinia_pseudoacacia2.jpg"
+ },
+ "Salix": {
+  "file": "img/leaf/salix.webp",
+  "w": 600,
+  "h": 450,
+  "author": "AnRo0002",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:20160721Salix_alba1.jpg"
+ },
+ "Sambucus": {
+  "file": "img/leaf/sambucus.webp",
+  "w": 600,
+  "h": 450,
+  "author": "AnRo0002",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:20140211Sambucus_nigra1.jpg"
+ },
+ "Sciadopitys": {
+  "file": "img/leaf/sciadopitys.webp",
+  "w": 600,
+  "h": 797,
+  "author": "Avitya",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sciadopitys_verticillata_needles_and_cones,_Seattle,_USA.jpg"
+ },
+ "Sequoia": {
+  "file": "img/leaf/sequoia.webp",
+  "w": 600,
+  "h": 450,
+  "author": "John Rusk from Berkeley, CA, United States of America",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2015-11-21-11.09.27_ZS_PMax_Sequoia_sempervirens-1_(22893340770).jpg"
+ },
+ "Sequoiadendron": {
+  "file": "img/leaf/sequoiadendron.webp",
+  "w": 600,
+  "h": 450,
+  "author": "Famartin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2021-05-13_12_29_06_Giant_Sequoia_needles_along_Burlington_County_Route_541_(Mount_Holly_Road)_in_Burlington_Township,_Burlington_County,_New_Jersey.jpg"
+ },
+ "Sorbus": {
+  "file": "img/leaf/sorbus.webp",
+  "w": 600,
+  "h": 800,
+  "author": "Alexander Rahm",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fr%C3%BCchte_der_Eberesche_(Neuendettelsau)_20250711_124110.jpg"
+ },
+ "Styphnolobium": {
+  "file": "img/leaf/styphnolobium.webp",
+  "w": 600,
+  "h": 400,
+  "author": "George E. Koronaios",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Japanese_pagoda_tree_(Styphnolobium_Japonicum)_in_Athens_on_May_17,_2023.jpg"
+ },
+ "Taxodium": {
+  "file": "img/leaf/taxodium.webp",
+  "w": 600,
+  "h": 450,
+  "author": "Famartin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2025-06-04_14_03_06_Bald_Cypress_leaves_and_immature_cones_along_the_south_shore_of_Trap_Pond_within_Trap_Pond_State_Park_in_Sussex_County,_Delaware.jpg"
+ },
+ "Taxus": {
+  "file": "img/leaf/taxus.webp",
+  "w": 600,
+  "h": 442,
+  "author": "Tournasol7",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Taxus_baccata_in_botanical_garden_of_UKW_Bydgoszcz_(2).jpg"
+ },
+ "Tetradium": {
+  "file": "img/leaf/tetradium.webp",
+  "w": 600,
+  "h": 450,
+  "author": "Chhe (talk)",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:TetradiumDaniellii.jpg"
+ },
+ "Thuja": {
+  "file": "img/leaf/thuja.webp",
+  "w": 600,
+  "h": 800,
+  "author": "Famartin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2019-04-25_14_05_23_New_needles_in_spring_on_an_Emerald_Green_Eastern_Arborvitae_along_Tranquility_Court_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg"
+ },
+ "Tilia": {
+  "file": "img/leaf/tilia.webp",
+  "w": 600,
+  "h": 450,
+  "author": "AnRo0002",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:20140508Tilia_platyphyllos3.jpg"
+ },
+ "Tsuga": {
+  "file": "img/leaf/tsuga.webp",
+  "w": 600,
+  "h": 450,
+  "author": "Photo by and (c)2007 Jina Lee",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Tsuga_canadensis_(needles).jpg"
+ },
+ "Ulmus": {
+  "file": "img/leaf/ulmus.webp",
+  "w": 600,
+  "h": 450,
+  "author": "AnRo0002",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:20140407Ulmus_glabra2.jpg"
+ },
+ "Xanthocyparis": {
+  "file": "img/leaf/xanthocyparis.webp",
+  "w": 600,
+  "h": 400,
+  "author": "Walter Siegmund (talk)",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cupressus_nootkatensis_5886.JPG"
+ },
+ "Zelkova": {
+  "file": "img/leaf/zelkova.webp",
+  "w": 600,
+  "h": 800,
+  "author": "Meneerke bloem",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Zelkova_serrata_leaf_RHu.JPG"
+ }
+}
