@@ -1,7 +1,7 @@
 // Kartenansichten: Karte, Jagd, Pollen-Radar. Jede rendert die Seitenleiste (#side) und Overlays über der Karte.
 import {
   $, h, fill, fmt, fold, S, deName, genusLabel, plainArt, toast, isMobile, dist, arrow,
-  activeMission, missionTargets, mState, foundCount, isUnlocked, isDone, startMission, hint, inArea, badgeRow, caughtCount, treesOf,
+  CONIFERS, activeMission, missionTargets, mState, foundCount, isUnlocked, isDone, startMission, hint, inArea, badgeRow, caughtCount, treesOf,
 } from './core.js';
 import { map, setMode, fitTo, openPopup, closePopup, locate, myPos } from './map.js';
 
@@ -35,6 +35,8 @@ function applyKarte() {
     const label = K.sel?.a || (K.sel?.g && genusLabel(K.sel.g));
     fill(af, label ? h('button', { type: 'button', class: 'chip hl', 'aria-label': `Filter ${label} entfernen`, onclick: () => { K.sel = null; $('#q').value = ''; applyKarte(); } }, `${label} ✕`) : null);
   }
+  const sel = $('#genus-sel');
+  if (sel) sel.value = K.sel?.g || '';
   const n = S.trees.filter(karteMatches).length;
   $('#karte-count').textContent = K.type === 'all' && !K.sel ? '' : `${fmt(n)} Bäume`;
 }
@@ -54,7 +56,13 @@ export function renderKarte() {
       h('label', { for: 'q', class: 'side-label' }, 'Baum oder Strasse suchen'),
       h('div', { class: 'combo' },
         h('input', { id: 'q', type: 'search', placeholder: 'z. B. Ginkgo, Bundesplatz', autocomplete: 'off', role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': 'false', 'aria-controls': 'suggest' }),
-        h('ul', { id: 'suggest', role: 'listbox', 'aria-label': 'Vorschläge', hidden: true }))),
+        h('ul', { id: 'suggest', role: 'listbox', 'aria-label': 'Vorschläge', hidden: true })),
+      h('label', { for: 'genus-sel', class: 'side-label' }, 'Oder Baumart aus der Liste wählen'),
+      h('select', { id: 'genus-sel', onchange: (e) => { $('#q').value = ''; selectKarte(e.target.value ? { g: e.target.value } : null, { fit: !!e.target.value }); } },
+        h('option', { value: '' }, 'Alle Arten'),
+        [['Laubbäume', false], ['Nadelbäume', true]].map(([label, nadel]) => h('optgroup', { label },
+          S.genera.filter(([g]) => CONIFERS.has(g) === nadel).sort((a, b) => deName(a[0]).localeCompare(deName(b[0]), 'de'))
+            .map(([g, n]) => h('option', { value: g }, `${deName(g)} · ${fmt(n)}`)))))),
     h('p', { class: 'side-label desk-only', id: 'chips-label' }, 'Anzeigen'),
     h('div', { class: 'chips', id: 'chips', role: 'group', 'aria-labelledby': 'chips-label' },
       chips.map(([t, label]) => h('button', { type: 'button', class: 'chip', 'data-type': t, 'aria-pressed': 'false', onclick: () => { K.type = t; applyKarte(); } }, label)),

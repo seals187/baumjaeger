@@ -92,6 +92,13 @@ _Avoid_: Eigenschaft, Attribut
 Eine andere Gattung oder Art, die der Gattung ähnlich sieht und im Steckbrief unter „Nicht verwechseln“ gegenübergestellt wird.
 _Avoid_: Doppelgänger
 
+**Durchs Jahr**:
+Wann die Leitart im Mittelland Knospen, Blätter, Herbstfärbung, Blüte und Früchte zeigt, als Richtwerte im Steckbrief.
+_Avoid_: Phänologie (für Besucher), Kalender
+
+**Bestimmungs-Quiz**:
+Ein Spiel im Steckbrief: Ein Blattfoto erscheint, und man wählt aus drei Gattungen die richtige, darunter die Gattung selbst und ihre Verwechslung.
+
 **Vorzeigebaum**:
 Der Baum, den ein Steckbrief ohne Baum-Kontext zeigt: der älteste Baum der Gattung mit echtem Pflanzjahr.
 

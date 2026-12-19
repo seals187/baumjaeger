@@ -1,7 +1,7 @@
 // Dokumentseiten (ohne Karte): Steckbrief, Baumarten, Pass, Geschichten, Artikel, Arbeitsblatt, Mehr, Über.
 import {
   $, h, fill, fmt, fmtDate, fold, S, deName, yearText, quartier, plainArt, slug, photoFigure, aerial, treeIcon, ext, link,
-  pass, caughtCount, badges, badgeRow, kuriositaeten, topQuartier, showcaseTree, treesOf, RARE_LIMIT, TYPES, toast, resetAll, dist,
+  pass, caughtCount, badges, badgeRow, kuriositaeten, topQuartier, showcaseTree, treesOf, RARE_LIMIT, TYPES, toast, resetAll, dist, CONIFERS,
 } from './core.js';
 import { renderCatch } from './map.js';
 import { photoStore } from './photos.js';
@@ -69,10 +69,10 @@ function isLeitart(art, kataster = ['*']) {
   const a = plainArt(art);
   return !a || kataster.includes('*') || kataster.some((k) => a.startsWith(k));
 }
-/** Abschnitt «Blatt & Merkmale»: Blattfoto der Leitart, Merkmal-Kacheln, Verwechslungsgefahr. */
+/** Abschnitt «Blatt & Merkmale»: Blattfoto der Leitart, Merkmal-Kacheln, Durchs Jahr, Blüte/Frucht/Rinde/Wuchs, Verwechslung, Quiz. */
 function blattUndMerkmale(g, tree) {
   const m = S.merk[g], foto = S.leafPhotos[g];
-  if (!m?.leitart || (!foto && !m.merkmale)) return null;
+  if (!m?.leitart || (!foto && !m.merkmale && !m.jahr && !m.mehr)) return null;
   const [la, deArt, kataster] = m.leitart;
   const art = plainArt(tree?.properties.a);
   const abweichend = tree && !isLeitart(art, kataster);
@@ -82,18 +82,100 @@ function blattUndMerkmale(g, tree) {
   return h('section', { class: 'leafsec', 'aria-labelledby': 'leafsec-h' },
     h('h2', { id: 'leafsec-h' }, 'Blatt & Merkmale', h('span', { class: 'muted' }, `${deArt} · ${la}`)),
     abweichend ? h('p', { class: 'leaf-note' }, `Dieser Baum ist laut Kataster: ${art}. Die Merkmale beschreiben die Leitart ${deArt} und können abweichen.`) : null,
-    h('div', { class: `leaf-grid ${!m.merkmale ? 'solo' : !foto ? 'tiles' : ''}` },
+    foto || m.merkmale ? h('div', { class: `leaf-grid ${!m.merkmale ? 'solo' : !foto ? 'tiles' : ''}` },
       foto ? card('leaf-photo',
         h('figure', {},
           h('img', { src: foto.file, alt: `Blatt: ${deArt}`, loading: 'lazy', decoding: 'async', width: foto.w, height: foto.h }),
           h('figcaption', {}, `${deArt} · Foto: `, ext(foto.source, foto.author), ', ', foto.licenseUrl ? ext(foto.licenseUrl, foto.license) : foto.license, ', Wikimedia Commons'))) : null,
       m.merkmale ? h('div', { class: 'mtiles' }, m.merkmale.map(([label, titel, text]) => card('mtile',
-        h('p', { class: 'eyebrow' }, label), h('h3', {}, titel), h('p', {}, text)))) : null),
+        h('p', { class: 'eyebrow' }, label), h('h3', {}, titel), h('p', {}, text)))) : null) : null,
+    m.jahr ? durchsJahr(m.jahr) : null,
+    m.mehr ? h('div', { class: 'mtiles four' }, m.mehr.map(([label, titel, text]) => card('mtile',
+      h('p', { class: 'eyebrow' }, label), h('h3', {}, titel), h('p', {}, text)))) : null,
     v ? card('confuse',
       h('div', {}, h('p', { class: 'eyebrow orange' }, 'Nicht verwechseln'), h('h3', {}, deName(g)), h('p', {}, v.hier)),
       h('span', { class: 'neq', 'aria-label': 'ist nicht' }, '≠'),
       h('div', {}, h('h3', {}, v.mit ? link(`#/baumarten/${slug(v.mit)}`, andere) : andere),
-        h('p', {}, v.dort, anzahl ? ` · In Bern ${fmt(anzahl)} ${anzahl === 1 ? 'Baum' : 'Bäume'}.` : ''))) : null);
+        h('p', {}, v.dort, anzahl ? ` · In Bern ${fmt(anzahl)} ${anzahl === 1 ? 'Baum' : 'Bäume'}.` : ''))) : null,
+    foto ? blattQuiz(g) : null);
+}
+
+// ---------- Durchs Jahr ----------
+const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+/** Monatsangabe der Daten in Position 0–12: «4» = Anfang April, «4.5» = Mitte April; als Ende: «6» = Ende Juni, «9.5» = Mitte September. */
+const startPos = (v) => v - 1;
+const endPos = (v) => (Number.isInteger(v) ? v : v - 1);
+const monatText = (v, ende) => `${Number.isInteger(v) ? (ende ? 'Ende' : 'Anfang') : 'Mitte'} ${MONATE[Math.ceil(v) - 1]}`;
+function durchsJahr(rows) {
+  const now = new Date();
+  const heute = now.getMonth() + (now.getDate() - 1) / 31;
+  const seg = (a, b, typ) => h('span', { class: `yb ${typ}`, style: { left: `${(a / 12) * 100}%`, width: `${((b - a) / 12) * 100}%` } });
+  return card('year',
+    h('p', { class: 'eyebrow' }, 'Durchs Jahr'),
+    h('div', { class: 'ygrid' },
+      h('span', { class: 'ylabel', 'aria-hidden': 'true' }),
+      h('div', { class: 'ymonths', 'aria-hidden': 'true' }, MONATE.map((x) => h('span', {}, x.slice(0, 3)))),
+      rows.map(([label, von, bis, typ]) => {
+        const a = startPos(von), b = endPos(bis);
+        return [
+          h('span', { class: 'ylabel' }, label, h('span', { class: 'sr' }, `: ${monatText(von)} bis ${monatText(bis, true)}`)),
+          h('div', { class: 'ytrack', 'aria-hidden': 'true' },
+            b > a ? seg(a, b, typ) : [seg(a, 12, typ), seg(0, b, typ)],
+            h('span', { class: 'ynow', style: { left: `${(heute / 12) * 100}%` } })),
+        ];
+      })),
+    h('p', { class: 'muted small' }, 'Richtwerte für das Mittelland; je nach Jahr und Standort einige Wochen früher oder später. Die senkrechte Linie zeigt heute.'));
+}
+
+// ---------- Bestimmungs-Quiz ----------
+const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+/** Drei Gattungen mit Blattfoto: diese, ihre Verwechslung und eine häufige vom selben Typ (Laub/Nadel). */
+function quizChoices(g) {
+  const ok = (x) => x && x !== g && S.leafPhotos[x] && S.count.get(x);
+  const partner = S.merk[g]?.verwechseln?.mit;
+  const same = (x) => CONIFERS.has(x) === CONIFERS.has(g);
+  const pool = S.genera.slice(0, 40).map(([x]) => x).filter((x) => ok(x) && x !== partner && same(x));
+  const others = shuffle(pool).slice(0, ok(partner) ? 1 : 2);
+  return shuffle([g, ...(ok(partner) ? [partner] : []), ...others]);
+}
+function blattQuiz(g) {
+  const box = card('quiz');
+  if (quizChoices(g).length < 3) return null;
+  let score = 0, rounds = 0, last = null;
+  const round = () => {
+    const choices = quizChoices(g);
+    let target; do { target = choices[Math.floor(Math.random() * 3)]; } while (target === last && choices.length > 1);
+    last = target;
+    const foto = S.leafPhotos[target];
+    const feedback = h('p', { class: 'quiz-fb', 'aria-live': 'polite' });
+    const buttons = choices.map((x) => h('button', {
+      type: 'button', class: 'chip', 'data-g': x,
+      onclick: () => {
+        rounds++;
+        const right = x === target;
+        if (right) score++;
+        for (const b of buttons) {
+          b.disabled = true;
+          if (b.dataset.g === target) b.classList.add('right'); else if (b === buttonOf(x)) b.classList.add('wrong');
+        }
+        fill(feedback, right ? '✓ Richtig! ' : `✗ Das ist ${deName(target)}. `,
+          target !== g ? link(`#/baumarten/${slug(target)}`, `Steckbrief ${deName(target)} →`) : null,
+          h('span', { class: 'muted' }, ` · ${score} von ${rounds} richtig`));
+        next.hidden = false; next.focus();
+      },
+    }, deName(x)));
+    const buttonOf = (x) => buttons.find((b) => b.dataset.g === x);
+    const next = h('button', { type: 'button', class: 'btn small', hidden: true, onclick: round }, 'Nächstes Blatt');
+    fill(box,
+      h('div', { class: 'quiz-img' }, h('img', { src: foto.file, alt: 'Blatt, das du bestimmen sollst', loading: 'lazy', decoding: 'async', width: foto.w, height: foto.h })),
+      h('div', {},
+        h('p', { class: 'eyebrow' }, 'Bestimmungs-Quiz'),
+        h('h3', {}, 'Welcher Baum hat dieses Blatt?'),
+        h('div', { class: 'chips', role: 'group', 'aria-label': 'Antworten' }, buttons),
+        feedback, next));
+  };
+  round();
+  return box;
 }
 function books() {
   return h('ul', { class: 'books' }, (S.stories?.lesetipps || []).map((b) => h('li', {},

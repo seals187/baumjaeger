@@ -410,3 +410,47 @@ body:not([data-view="karte"]) #btn-aerial span { display: none; }
   .mtiles { grid-template-columns: 1fr; }
   .card.confuse { grid-template-columns: 1fr; gap: 6px; }
 }
+
+/* ---------- Steckbrief: Durchs Jahr, Blüte/Frucht/Rinde/Wuchs, Quiz ---------- */
+.leafsec > .card, .leafsec > .mtiles { margin-bottom: 22px; }
+.mtiles.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.card.year { padding: 20px 24px; }
+.ygrid { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; align-items: center; margin: 4px 0 12px; }
+.ylabel { font-size: .95rem; }
+.ymonths { display: grid; grid-template-columns: repeat(12, 1fr); font-size: .8rem; color: var(--muted); text-align: center; }
+.ytrack { position: relative; height: 12px; background: repeating-linear-gradient(90deg, var(--bg) 0 calc(100% / 12 - 2px), #fff 0 calc(100% / 12)); border-radius: 6px; }
+.yb { position: absolute; top: 0; bottom: 0; border-radius: 6px; }
+.yb.knospe { background: #B89A6A; } .yb.blatt { background: var(--tree); } .yb.nadel { background: #2F5E45; }
+.yb.herbst { background: var(--gold); } .yb.bluete { background: #E58FB0; } .yb.frucht { background: #A0522D; }
+.ynow { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--ink); opacity: .55; }
+.card.year .muted.small { margin: 0; }
+.card.quiz { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 22px; align-items: center; }
+.quiz-img img { display: block; width: 100%; height: 160px; object-fit: contain; border-radius: 12px; background: var(--bg); }
+.quiz h3 { font-size: 1.3rem; margin: 0 0 12px; }
+.quiz .chip:disabled { cursor: default; opacity: .6; }
+.quiz .chip.right { background: var(--mint); border-color: var(--green); color: var(--dark); opacity: 1; font-weight: 700; }
+.quiz .chip.wrong { background: var(--orange-bg); border-color: var(--orange); color: var(--orange); opacity: 1; text-decoration: line-through; }
+.quiz-fb { margin: 12px 0 8px; font-weight: 600; min-height: 1.5em; }
+.quiz-fb a { margin-right: 4px; }
+@media (max-width: 899.98px) {
+  .mtiles.four { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 599.98px) {
+  .mtiles.four { grid-template-columns: 1fr; }
+  .ygrid { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .ygrid > .ylabel:first-child { display: none; }
+  .ylabel { margin-top: 6px; font-size: .9rem; }
+  .ymonths { font-size: .62rem; }
+  .card.year { padding: 16px; }
+  .card.quiz { grid-template-columns: 1fr; gap: 12px; }
+}
+
+/* ---------- Karte: Baumart aus der Liste ---------- */
+#genus-sel {
+  width: 100%; height: 48px; border: 1.5px solid #D5D9D2; border-radius: 12px; padding: 0 12px; background: #fff; font: inherit; font-size: 1rem; color: var(--ink);
+}
+.side-search { display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 899.98px) {
+  body[data-view="karte"] .side-search { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 9.5rem); gap: 8px; }
+  body[data-view="karte"] #genus-sel { height: 48px; box-shadow: 0 2px 8px rgba(0,0,0,.12); border-color: transparent; font-size: .95rem; text-overflow: ellipsis; }
+}
