@@ -4,6 +4,8 @@ Alle wichtigen Änderungen an Baumjäger. Format nach [Keep a Changelog](https:/
 
 ## [Unreleased]
 
+## [0.0.6] - 2026-12-19
+
 ### Geändert
 
 - Erjagen läuft an einer Stelle (`site/pass.js`): Infokarte, Steckbrief und Erkennung tragen gleich ein und melden gleich zurück. Eine Erkennung zeigt jetzt auch den Stand «n von 84».
@@ -64,6 +66,9 @@ Erste Version.
 - Täglicher Abgleich der Baumdaten mit der Stadt Bern (`sync`-Container).
 - Docker-Images `ghcr.io/seals187/baumjaeger` (Web) und `ghcr.io/seals187/baumjaeger-sync` für linux/amd64 und linux/arm64.
 
+[0.0.6]: https://github.com/seals187/baumjaeger/releases/tag/v0.0.6
+[0.0.5]: https://github.com/seals187/baumjaeger/releases/tag/v0.0.5
+[0.0.4]: https://github.com/seals187/baumjaeger/releases/tag/v0.0.4
 [0.0.3]: https://github.com/seals187/baumjaeger/releases/tag/v0.0.3
 [0.0.2]: https://github.com/seals187/baumjaeger/releases/tag/v0.0.2
 [0.0.1]: https://github.com/seals187/baumjaeger/releases/tag/v0.0.1
