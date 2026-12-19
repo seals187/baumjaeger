@@ -1,5 +1,5 @@
 // Die eine MapLibre-Karte, die Karte, Jagd und Pollen-Radar gemeinsam nutzen.
-import { $, h, fill, fmt, S, deName, yearText, quartier, plainArt, slug, catchable, catchTree, toast, pass, isMobile, SWISSIMAGE_URL, aerial } from './core.js';
+import { $, h, fill, fmt, deName, yearText, quartier, plainArt, toast, isMobile, SWISSIMAGE_URL, aerial, kataster, baumPass, caughtText } from './core.js';
 
 /** Bäume, die in den letzten so vielen Jahren gepflanzt wurden, fehlen evtl. noch auf dem Luftbild. */
 const YOUNG_YEARS = 3;
@@ -12,10 +12,6 @@ const TYPE_COLORS = ['match', ['get', 't'], 1, '#1B4A33', 2, '#2E8B57', 3, '#D98
 const NONE = ['==', ['id'], -1];
 
 export let map;
-let onCatch = () => {};
-export function setCatchHandler(fn) { onCatch = fn; }
-/** Baum eintragen (Pass/Mission) und die App benachrichtigen, wie beim Knopf in der Infokarte. */
-export function catchAndNotify(f) { const res = catchTree(f); onCatch(f, res); return res; }
 
 export function initMap() {
   map = new maplibregl.Map({
@@ -75,8 +71,9 @@ export function addLayers(geojson) {
   map.on('mouseleave', 'trees', () => { map.getCanvas().style.cursor = ''; });
 }
 
-/** Darstellung je Ansicht: filter = MapLibre-Filter, typeColors = Typfarben statt Einheitsgrün, pollen = orange mit Halo. */
-export function setMode({ filter = null, typeColors = false, pollen = false, area = null } = {}) {
+/** Darstellung je Ansicht: filter = Kartenfilter (kartenfilter.js), typeColors = Typfarben statt Einheitsgrün, pollen = orange mit Halo. */
+export function setMode({ filter: kf = null, typeColors = false, pollen = false, area = null } = {}) {
+  const filter = kf?.expression ?? null;
   map.setFilter('trees', filter);
   map.setFilter('heat', filter);
   map.setFilter('halo', pollen ? filter : NONE);
@@ -110,7 +107,7 @@ export function fitTo(feats, maxZoom = 17) {
 
 // ---------- Popup (Infokarte auf der Karte) ----------
 export function openPopup(id, { fly = false } = {}) {
-  const f = S.byId.get(id);
+  const f = kataster.get(id);
   if (!f) return;
   select(id);
   const p = f.properties;
@@ -130,7 +127,7 @@ export function openPopup(id, { fly = false } = {}) {
     h('p', { class: 'latin' }, [p.g, plainArt(p.a)].filter(Boolean).join(' · ') || 'Gattung unbekannt'),
     h('div', { class: 'mini-stats' },
       h('div', {}, h('span', {}, 'Gepflanzt'), h('b', {}, yearText(p.y))),
-      h('div', {}, h('span', {}, 'Gleiche Gattung in Bern'), h('b', {}, p.g ? fmt(S.count.get(p.g) || 0) : '–'))),
+      h('div', {}, h('span', {}, 'Gleiche Gattung in Bern'), h('b', {}, p.g ? fmt(kataster.count(p.g)) : '–'))),
     actions,
     p.g ? h('a', { class: 'more', href: `#/baum/${f.id}` }, `Mehr über ${deName(p.g).split('/')[0]} →`) : null,
   );
@@ -148,19 +145,18 @@ export function closePopup() {
 export function renderCatch(el, f, { big = false } = {}) {
   const g = f.properties.g;
   if (!g) { fill(el, h('p', { class: 'muted' }, 'Ohne bekannte Gattung kann dieser Baum nicht in den Pass.')); return; }
-  const what = catchable(f);
+  const what = baumPass.status(f);
   const cls = `btn primary${big ? ' big' : ''}`;
   if (what) {
     fill(el, h('button', {
-      type: 'button', class: cls, onclick: () => {
-        const res = catchTree(f);
-        onCatch(f, res);
+      type: 'button', class: cls, onclick: async () => {
+        await baumPass.erjagen({ tree: f });
         renderCatch(el, f, { big });
         el.querySelector('button')?.focus();
       },
     }, what === 'mission' ? '✓ Für die Mission eintragen' : '+ In den Pass eintragen'));
   } else {
-    fill(el, h('p', { class: 'caught' }, `✓ ${deName(g)} erjagt am ${new Date(pass[g].d).toLocaleDateString('de-CH')}`),
+    fill(el, h('p', { class: 'caught' }, caughtText(g)),
       h('button', { type: 'button', class: 'btn', onclick: () => document.dispatchEvent(new CustomEvent('bj:photo', { detail: g })) }, '📷 Beweisfoto'));
   }
 }

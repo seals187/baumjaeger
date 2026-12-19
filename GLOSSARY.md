@@ -4,6 +4,10 @@ Eine spielerische Karte aller städtischen Bäume in Bern. Man entdeckt Bäume u
 
 ## Bäume
 
+**Kataster**:
+Der Baumkataster der Stadt Bern: alle städtischen Bäume mit Baumnummer, Gattung, Art, Typ, Pflanzjahr und Standort. Baumjäger holt ihn jede Nacht neu.
+_Avoid_: Datenbank, Baumliste
+
 **Baum**:
 Ein einzelner städtischer Baum aus dem Baumkataster der Stadt Bern, erkennbar an seiner Baumnummer.
 _Avoid_: Objekt, Feature, Eintrag
@@ -38,6 +42,10 @@ _Avoid_: Popup, Viereck
 **Luftbild**:
 Die Ansicht von oben aus Aufnahmen von swisstopo, die aus dem Flugzeug gemacht werden. Es kann einige Jahre älter sein als der Kataster, sehr junge Bäume fehlen darauf deshalb manchmal.
 _Avoid_: Satellitenbild, Satellitenansicht
+
+**Kartenfilter**:
+Welche Bäume die Karte gerade zeigt, etwa nur Nadelbäume, seltene Gattungen, eine Gattung oder eine Art. Die Anzahl unter den Chips zählt genau diese Bäume.
+_Avoid_: Ebene, Layer
 
 ## Baum-Pass
 

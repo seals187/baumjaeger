@@ -30,6 +30,10 @@ expect "Erkennung" 200 "$(post $TMP/r leaf)" $TMP/r '"name": "Acer platanoides"'
 grep -q '"extract": "Der Spitzahorn' $TMP/r && ok "Wikipedia-Text vom Server" || bad "Wikipedia-Text fehlt"
 grep -q 'test-key\|api-key\|"species"' $TMP/r && bad "Schlüssel oder Rohantwort in der Antwort" || ok "kein Schlüssel, keine Rohantwort"
 [ "$(grep -o '"name"' $TMP/r | wc -l)" = 3 ] && ok "genau 3 Treffer" || bad "nicht 3 Treffer"
+grep -q '"gattung": "Acer"' $TMP/r && ok "Treffer mit Kataster-Gattung" || bad "Feld gattung fehlt"
+expect "Erkennung mit Alias-Namen (Frucht)" 200 "$(post $TMP/r fruit)" $TMP/r '"gattung": "Styphnolobium"'
+grep -q '"gattung": "Xanthocyparis"' $TMP/r && ok "Art-Alias Cupressus nootkatensis → Xanthocyparis" || bad "Art-Alias fehlt"
+grep -q '"gattung": "Chitalpa"' $TMP/r && ok "Hybrid-Zeichen × entfernt" || bad "× nicht entfernt"
 expect "Kein Treffer (Rinde)" 404 "$(post $TMP/r bark)" $TMP/r 'Kein Baum erkannt'
 expect "Unbekanntes Organ" 400 "$(post $TMP/r stem)"
 printf 'kein Bild' > $TMP/x.jpg

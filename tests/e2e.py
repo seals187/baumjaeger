@@ -81,9 +81,9 @@ def run(pw, name, viewport, mobile):
     own = page.evaluate("""() => performance.getEntriesByType('navigation').concat(performance.getEntriesByType('resource'))
         .filter(e => e.name.startsWith(location.origin)).reduce((s, e) => s + (e.transferSize || e.encodedBodySize), 0)""")
     check(own < 1_000_000, f"Erster Aufruf ohne Kartenkacheln: {own / 1024:.0f} KB < 1 MB")
-    check(page.evaluate("window.baumjaeger.state.trees.length") == total, f"Alle {total} Bäume geladen")
+    check(page.evaluate("window.baumjaeger.kataster.trees.length") == total, f"Alle {total} Bäume geladen")
     check(len(meta.get("quartiere", [])) == 32, "32 Quartiere in meta.json")
-    n_genera = len(page.evaluate("window.baumjaeger.state.genera"))
+    n_genera = len(page.evaluate("window.baumjaeger.kataster.genera"))
     check(page.locator("#passcount").inner_text() == f"0/{n_genera}", f"Kopfzeile zeigt Pass 0/{n_genera}")
     check(num(page.locator("#chips [data-type='all']").inner_text()) == total, "Chip «Alle» zeigt Gesamtzahl")
     check(page.locator(".attrib").is_visible() and "swisstopo" in page.locator(".attrib").inner_text(), "Quellenangabe sichtbar")
@@ -93,7 +93,7 @@ def run(pw, name, viewport, mobile):
 
     page.click("#chips [data-type='1']")
     page.wait_for_timeout(400)
-    nadel = page.evaluate("window.baumjaeger.state.trees.filter(f => f.properties.t === 1).length")
+    nadel = page.evaluate("window.baumjaeger.kataster.trees.filter(f => f.properties.t === 1).length")
     check(num(page.locator("#karte-count").inner_text()) == nadel or not mobile, f"Filter Nadelbäume: {nadel}")
     check(isinstance(page.evaluate("window.baumjaeger.map.getPaintProperty('trees','circle-color')"), list), "Typfarben bei aktivem Typfilter")
     page.click("#chips [data-type='all']")
@@ -189,8 +189,8 @@ def run(pw, name, viewport, mobile):
     shot(page, f"{name}-4-steckbrief-ginkgo")
 
     # ---------- Leitart-Hinweis: Bergahorn öffnet den Ahorn-Steckbrief ----------
-    berg = page.evaluate("window.baumjaeger.state.trees.find(f => f.properties.a === 'Bergahorn')?.id")
-    spitz = page.evaluate("window.baumjaeger.state.trees.find(f => f.properties.a === 'Spitzahorn')?.id")
+    berg = page.evaluate("window.baumjaeger.kataster.trees.find(f => f.properties.a === 'Bergahorn')?.id")
+    spitz = page.evaluate("window.baumjaeger.kataster.trees.find(f => f.properties.a === 'Spitzahorn')?.id")
     go(page, f"#/baum/{berg}")
     page.wait_for_timeout(800)
     note = page.locator("#page .leaf-note")
@@ -219,11 +219,11 @@ def run(pw, name, viewport, mobile):
     check("Geheimbaum" in page.locator(".targets").inner_text(), "Geheimbaum verborgen")
     page.locator(".mission-card .btn", has_text="Entfernungen").click() if page.locator(".mission-card .btn", has_text="Entfernungen").count() else None
     page.wait_for_timeout(800)
-    check(re.search(r"ca\. \d+ m", page.locator(".targets").inner_text()) is not None, "Entfernung zum ersten offenen Ziel")
+    check(re.search(r"ca\. [\d’]+ m", page.locator(".targets").inner_text()) is not None, "Entfernung zum ersten offenen Ziel")
     shot(page, f"{name}-6-jagd")
-    ids = page.evaluate("""() => { const S = window.baumjaeger.state, m = window.baumjaeger.missionById('kleine-schanze');
+    ids = page.evaluate("""() => { const K = window.baumjaeger.kataster, m = window.baumjaeger.missionById('kleine-schanze');
         const d = (a, b) => Math.hypot((a[0]-b[0]) * Math.cos(b[1]*Math.PI/180) * 111320, (a[1]-b[1]) * 110540);
-        return [...m.ziele, m.geheim].map(g => S.trees.find(f => f.properties.g === g && d(f.geometry.coordinates, m.mitte) <= m.radius).id); }""")
+        return [...m.ziele, m.geheim].map(g => K.trees.find(f => f.properties.g === g && d(f.geometry.coordinates, m.mitte) <= m.radius).id); }""")
     for i, tid in enumerate(ids):
         go(page, f"#/karte/{tid}")
         page.wait_for_selector("#popup:not([hidden])")
@@ -279,7 +279,7 @@ def run(pw, name, viewport, mobile):
     page.locator("#pollen-chips button", has_text="Birke").click()
     page.wait_for_timeout(800)
     side = page.locator("#side").inner_text()
-    birken = page.evaluate("String(window.baumjaeger.state.count.get('Betula'))")
+    birken = page.evaluate("String(window.baumjaeger.kataster.count('Betula'))")
     check("Birken in Bern gesamt" in side and birken in side, f"Pollen: Birken {birken} in Bern")
     check("Dichte:" in side, "Pollen-Radar zeigt Dichte")
     page.locator("#pollen-chips button", has_text="Alle").click()

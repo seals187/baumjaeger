@@ -1,16 +1,15 @@
 // «Baum erkennen»: Fotos → Pl@ntNet (über den identify-Container) → Treffer → Artporträt.
 // Der Browser spricht nur mit Baumjäger: kein Pl@ntNet-Schlüssel, keine Verbindung zu Wikipedia.
 import {
-  $, h, fill, fmt, S, deName, slug, link, ext, toast, dist, pass, treeIcon, showcaseTree, catchGenus,
+  $, h, fill, fmt, S, deName, slug, link, ext, toast, treeIcon, metersText, caughtText, kataster, baumPass,
 } from './core.js';
-import { catchAndNotify, locate, myPos } from './map.js';
-import { photoStore, albumStore, shrinkImage } from './photos.js';
+import { locate, myPos } from './map.js';
+import { albumStore, shrinkImage } from './photos.js';
 import { leafIcon } from './leaves.js';
 
 const page = () => $('#page');
 const CONSENT = 'baumjaeger.plantnet.ok';
 const MAX_SHOTS = 3;
-const NEAR_M = 50;
 const ORGANS = [
   ['leaf', 'Blatt', 'Ein einzelnes Blatt füllt den Rahmen – gut so!'],
   ['bark', 'Rinde', 'Rinde auf Brusthöhe, nah und scharf.'],
@@ -19,10 +18,6 @@ const ORGANS = [
   ['habit', 'Ganzer Baum', 'Der ganze Baum, möglichst frei stehend.'],
 ];
 const organLabel = (k) => ORGANS.find(([o]) => o === k)?.[1] || 'Foto';
-
-/** Pl@ntNet-Gattung → Gattung im Berner Kataster (heutige Systematik vs. Kataster). */
-const ALIAS = { Sophora: 'Styphnolobium', Aria: 'Sorbus', Torminalis: 'Sorbus', Chamaemespilus: 'Sorbus', Cormus: 'Sorbus', Hedlundia: 'Sorbus', Platycladus: 'Thuja', Callitropsis: 'Xanthocyparis' };
-const SPECIES_ALIAS = { 'Cupressus nootkatensis': 'Xanthocyparis' };
 
 const ID = { enabled: false, organ: 'leaf', shots: [], results: null, busy: false, saved: {} };
 
@@ -154,10 +149,8 @@ async function submit() {
 
 // ---------- Treffer aufbereiten ----------
 const words2 = (s) => (s || '').replace(/×/g, '').replace(/'.*?'/g, '').trim().toLowerCase().split(/\s+/).slice(0, 2).join(' ');
-function bernGenus(r) {
-  const g = SPECIES_ALIAS[r.name] || ALIAS[r.genus] || (r.genus || '').replace(/^×\s*/, '').trim();
-  return S.count.has(g) ? g : null;
-}
+/** Gattung eines Treffers im Berner Kataster oder null. Die Zuordnung zur Kataster-Gattung macht der Server (identify.py). */
+const bernGenus = (r) => (kataster.has(r.gattung) ? r.gattung : null);
 function info(r) {
   const g = bernGenus(r), m = g ? S.merk[g] : null;
   const leit = !!(m?.leitart && words2(r.name) === words2(m.leitart[0]));
@@ -207,23 +200,18 @@ function renderResults() {
 }
 
 // ---------- Artporträt ----------
-function nearestOf(g, pos) {
-  let best = null, d = Infinity;
-  for (const f of S.trees) if (f.properties.g === g) { const x = dist(f.geometry.coordinates, pos); if (x < d) { d = x; best = f; } }
-  return best ? { f: best, d } : null;
-}
 function bernCard(g) {
-  const n = S.count.get(g) || 0;
-  const rank = S.genera.findIndex(([x]) => x === g) + 1;
+  const n = kataster.count(g);
+  const rank = kataster.rank(g);
   const box = h('div', { class: 'card id-bern' });
   const draw = () => {
-    const near = myPos ? nearestOf(g, myPos) : null;
-    const target = near?.f || showcaseTree(g);
+    const near = myPos ? kataster.nearest(myPos, { gattung: g }) : null;
+    const target = near?.tree || kataster.showcase(g);
     fill(box,
       h('p', { class: 'eyebrow green' }, 'In Bern'),
       h('p', {}, rank === 1 ? `${deName(g)} ist die häufigste Gattung im Berner Baumkataster: ` : `Im Berner Baumkataster: `,
         h('b', {}, `${fmt(n)} ${n === 1 ? 'Baum' : 'Bäume'}`), '.',
-        near ? ` Der nächste steht ca. ${fmt(Math.max(10, Math.round(near.d / 10) * 10))} m von dir.` : ''),
+        near ? ` Der nächste steht ${metersText(near.d)} von dir.` : ''),
       h('div', { class: 'btnrow' },
         target ? link(`#/karte/${target.id}`, 'Auf der Karte zeigen →') : null,
         !myPos ? h('button', { type: 'button', class: 'btn small', onclick: async () => { if (await locate({ fly: false })) draw(); } }, '📍 Entfernung zum nächsten') : null,
@@ -237,12 +225,9 @@ function actionFor(r, x, i) {
   const shot = ID.shots[0];
   const draw = () => {
     if (x.g) {
-      if (pass[x.g]) { fill(el, h('p', { class: 'caught' }, `✓ ${deName(x.g)} erjagt am ${new Date(pass[x.g].d).toLocaleDateString('de-CH')}`)); return; }
+      if (baumPass.has(x.g)) { fill(el, h('p', { class: 'caught' }, caughtText(x.g))); return; }
       fill(el, h('button', { type: 'button', class: 'btn primary big', onclick: async () => {
-        const near = myPos ? nearestOf(x.g, myPos) : null;
-        if (near && near.d <= NEAR_M) catchAndNotify(near.f);
-        else if (catchGenus(x.g)) { toast(`🎉 ${deName(x.g)} erjagt!`); document.dispatchEvent(new CustomEvent('bj:changed')); }
-        if (shot) await photoStore.put(x.g, shot.blob).catch(() => {});
+        await baumPass.erjagen({ gattung: x.g, pos: myPos, photo: shot?.blob });
         draw();
       } }, '+ In den Pass eintragen'));
     } else if (ID.saved[i]) {
@@ -274,7 +259,7 @@ function renderPortrait(i) {
   fill(page(), h('article', { class: 'identify', 'aria-labelledby': 'id-name' },
     h('div', { class: 'id-top' }, link('#/erkennen/ergebnis', '‹ Ergebnis', { class: 'id-back' }), h('p', { class: 'id-top-t' }, 'Artporträt'), h('span')),
     h('p', { class: 'tags' }, h('span', { class: 'tag green' }, `Erkannt · ${x.pct} %`),
-      h('span', { class: 'tag' }, x.g ? `In Bern: ${fmt(S.count.get(x.g) || 0)} Bäume` : 'Nicht im Berner Kataster')),
+      h('span', { class: 'tag' }, x.g ? `In Bern: ${fmt(kataster.count(x.g))} Bäume` : 'Nicht im Berner Kataster')),
     h('h1', { id: 'id-name' }, x.de),
     h('p', { class: 'latin' }, [r.name, r.family].filter(Boolean).join(' · ')),
     tiles.length ? [

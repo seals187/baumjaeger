@@ -3,6 +3,7 @@
   POST /v2/identify/all?api-key=test-key   Pl@ntNet-ähnliche Antwort (Spitzahorn 87 %, Bergahorn 9 %, Platane 3 %).
                                            Mit organs=flower: unsichere Antwort (beste 18 %).
                                            Mit organs=bark: 404 wie Pl@ntNet ohne Treffer.
+                                           Mit organs=fruit: Namen, die die App einer Kataster-Gattung zuordnen muss.
   GET  /wiki/<titel>                       Wikipedia-Zusammenfassung für Acer_platanoides, sonst 404
   GET  /last                               Was zuletzt ankam: Anzahl, Organe, Grössen, ob EXIF/GPS enthalten war
 """
@@ -19,6 +20,9 @@ SURE = [("Acer platanoides", "Acer", "Sapindaceae", ["Spitzahorn"], 0.8712),
 UNSURE = [("Cornus sanguinea", "Cornus", "Cornaceae", ["Roter Hartriegel"], 0.18),
           ("Magnolia stellata", "Magnolia", "Magnoliaceae", [], 0.11),
           ("Olea europaea", "Olea", "Oleaceae", ["Olivenbaum"], 0.05)]
+ALIASED = [("Sophora japonica", "Sophora", "Fabaceae", ["Japanischer Schnurbaum"], 0.61),
+           ("Cupressus nootkatensis", "Cupressus", "Cupressaceae", ["Nootka-Scheinzypresse"], 0.22),
+           ("× Chitalpa tashkentensis", "× Chitalpa", "Bignoniaceae", [], 0.08)]
 
 
 def has_exif(data):
@@ -77,7 +81,7 @@ class H(BaseHTTPRequestHandler):
                     exif=any(has_exif(x) for x in imgs), gps=any(b"GPS" in x[:65536] for x in imgs))
         if "bark" in organs:
             return self.send(404, {"message": "Species not found"})
-        rows = UNSURE if "flower" in organs else SURE
+        rows = UNSURE if "flower" in organs else ALIASED if "fruit" in organs else SURE
         self.send(200, {"results": [{"score": s, "species": {
             "scientificNameWithoutAuthor": n, "genus": {"scientificNameWithoutAuthor": g},
             "family": {"scientificNameWithoutAuthor": f}, "commonNames": c}, "gbif": {"id": "123"}} for n, g, f, c, s in rows]})

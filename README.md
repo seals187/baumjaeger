@@ -87,7 +87,10 @@ docker compose
 site/
 ├── index.html, style.css     Gerüst und Design (Schrift Inter, lokal in fonts/)
 ├── app.js                    Start und Router (#/karte, #/jagd, #/baumarten/<gattung>, #/baum/<id>, …)
-├── core.js                   Daten, Baum-Pass, Missionen, Abzeichen, DOM-Helfer
+├── core.js                   DOM-Helfer, Texte, Inhaltsdaten; baut Kataster und Baum-Pass
+├── kataster.js               Baumkataster: Gattungen, nächster Baum, Bäume im Umkreis (ohne DOM)
+├── pass.js                   Baum-Pass: Erjagen, Missionen, Beweisfotos, Abzeichen (ohne DOM)
+├── kartenfilter.js           Kartenfilter: MapLibre-Ausdruck und gleiche Prüfung in JS (ohne DOM)
 ├── map.js, views.js          Karte und die Ansichten Karte, Jagd, Pollen-Radar
 ├── pages.js, leaves.js       Steckbrief, Baumarten, Pass, Geschichten, Blattformen
 ├── photos.js                 Beweisfotos und Album (IndexedDB)
@@ -101,7 +104,8 @@ sync/sync.py                  Abruf des Baumkatasters und der Statistischen Bezi
 tools/fetch_photos.py         einmaliges Holen der Artfotos
 tools/fetch_leaves.py         einmaliges Holen der Blattfotos
 tools/check_missions.py       prüft, ob alle Missionsziele im Gebiet vorkommen
-identify/identify.py          Baum erkennen: Pl@ntNet-Aufruf, Tageslimit, Rate-Limit, Wikipedia-Text
+identify/identify.py          Baum erkennen: Pl@ntNet-Aufruf, Zuordnung zur Kataster-Gattung, Tageslimit, Rate-Limit, Wikipedia-Text
+tests/unit.sh, tests/unit/    Unit-Tests für kataster.js, pass.js, kartenfilter.js (Node)
 tests/e2e.py                  End-to-End-Test (Playwright), Desktop und Handy
 tests/identify_api.sh, tests/e2e_identify.py, tests/fake_plantnet.py   Tests für Baum erkennen
 Dockerfile, sync/, identify/  Images baumjaeger, baumjaeger-sync, baumjaeger-identify
@@ -126,6 +130,14 @@ Steckbrief-Texte (`steckbriefe.json`) gibt es für die 30 häufigsten Gattungen 
 `merkmale.json` legt für jede Gattung die Leitart fest (die in Bern häufigste Art) und enthält für den Abschnitt „Blatt & Merkmale“ die Merkmale, die Zeitleiste „Durchs Jahr“ (`jahr`: Monate 1–12, `.5` = Monatsmitte), die Kacheln Blüte/Frucht/Rinde/Wuchs (`mehr`) und „Nicht verwechseln“. Das Bestimmungs-Quiz braucht keine eigenen Daten: es nimmt die Blattfotos der Gattung, ihrer Verwechslung und einer häufigen Gattung vom selben Typ.
 
 ### Test
+
+Kataster, Baum-Pass und Kartenfilter haben kein DOM und werden ohne Browser in Node getestet (Speicher und Fotos im Arbeitsspeicher, kein Stack nötig):
+
+```sh
+sh tests/unit.sh
+```
+
+Der End-to-End-Test läuft gegen den lokalen Stack:
 
 ```sh
 docker run --rm --add-host=host.docker.internal:host-gateway -v "$PWD:/w" -w /w \

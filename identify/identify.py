@@ -170,6 +170,22 @@ def parse_upload(content_type, body):
     return out
 
 
+# Pl@ntNet-Gattung → Gattung, wie der Berner Kataster sie führt (heutige Systematik vs. Kataster).
+GATTUNG_ALIAS = {"Sophora": "Styphnolobium", "Aria": "Sorbus", "Torminalis": "Sorbus", "Chamaemespilus": "Sorbus", "Cormus": "Sorbus",
+                 "Hedlundia": "Sorbus", "Platycladus": "Thuja", "Callitropsis": "Xanthocyparis"}
+ART_ALIAS = {"Cupressus nootkatensis": "Xanthocyparis"}
+
+
+def gattung(name, genus):
+    """Gattung eines Treffers im Sinne des Katasters: '× Chitalpa' → 'Chitalpa', 'Sophora' → 'Styphnolobium'.
+
+    Ob die Gattung in Bern vorkommt, entscheidet die App (sie kennt den Kataster)."""
+    if name in ART_ALIAS:
+        return ART_ALIAS[name]
+    g = re.sub(r"^(×\s*|x\s+)", "", (genus or "").strip()).strip()
+    return GATTUNG_ALIAS.get(g, g) or None
+
+
 def plantnet(images):
     """Ruft Pl@ntNet auf und gibt nur die benötigten Felder zurück."""
     boundary = uuid.uuid4().hex
@@ -210,9 +226,11 @@ def plantnet(images):
         name = sp.get("scientificNameWithoutAuthor") or ""
         if not name:
             continue
+        genus = (sp.get("genus") or {}).get("scientificNameWithoutAuthor") or name.split(" ")[0]
         results.append({
             "name": name,
-            "genus": (sp.get("genus") or {}).get("scientificNameWithoutAuthor") or name.split(" ")[0],
+            "genus": genus,
+            "gattung": gattung(name, genus),
             "family": (sp.get("family") or {}).get("scientificNameWithoutAuthor") or "",
             "common": [c for c in (sp.get("commonNames") or []) if isinstance(c, str)][:5],
             "score": round(float(res.get("score") or 0), 4),

@@ -1,10 +1,10 @@
 // Baumjäger – alle Stadtbäume von Bern auf der swisstopo-Karte. Kein Framework, kein Build.
 // MapLibre GL JS liegt unter vendor/ und ist als globales `maplibregl` geladen.
 import {
-  $, h, fill, fmt, S, deName, indexTrees, toast, caughtCount, genusFromSlug, isMobile, missionTargets, foundCount, mState, badges, badgeRow,
-  missionById, S as state, jagd, saveJagd, THEMES, themePref, setTheme, themeIcon, themeLabel,
+  $, h, fill, fmt, S, deName, setup, toast, genusFromSlug, isMobile, badgeRow, kataster, baumPass,
+  THEMES, themePref, setTheme, themeIcon, themeLabel,
 } from './core.js';
-import { initMap, addLayers, map, setCatchHandler, openPopup, closePopup, setAerial, locate, resize } from './map.js';
+import { initMap, addLayers, map, openPopup, closePopup, setAerial, locate, resize } from './map.js';
 import { renderKarte, renderJagd, enterJagd, renderPollen, onMapMove } from './views.js';
 import { renderSteckbrief, renderBaumarten, renderPass, renderGeschichten, renderArtikel, renderArbeitsblatt, renderMehr, renderUeber } from './pages.js';
 import { photoStore, shrinkImage } from './photos.js';
@@ -26,7 +26,7 @@ function cycleTheme() {
 }
 
 function updateHeader() {
-  $('#passcount').textContent = `${caughtCount()}/${S.genera.length}`;
+  $('#passcount').textContent = `${baumPass.count()}/${kataster.genera.length}`;
 }
 
 /** Ansicht umschalten: 'karte' | 'jagd' | 'pollen' (mit Karte) oder 'page' (Dokumentseite). */
@@ -58,7 +58,7 @@ async function route() {
       return;
     }
     show('page', section);
-    if (a === 'baum') { const f = S.byId.get(Number(b)); if (f?.properties.g) renderSteckbrief(f.properties.g, f.id); else location.hash = '#/baumarten'; }
+    if (a === 'baum') { const f = kataster.get(Number(b)); if (f?.properties.g) renderSteckbrief(f.properties.g, f.id); else location.hash = '#/baumarten'; }
     else if (a === 'baumarten') { const g = b && genusFromSlug(b); if (g) renderSteckbrief(g); else renderBaumarten(); }
     else if (a === 'geschichten') { if (b) renderArtikel(b); else renderGeschichten(); }
     else if (a === 'arbeitsblatt') renderArbeitsblatt();
@@ -70,35 +70,39 @@ async function route() {
   } catch (e) { console.error(e); }
 }
 
-// ---------- Erjagen ----------
-function onCatch(f, res) {
-  const g = f.properties.g;
+// ---------- Änderungen am Baum-Pass ----------
+/** Eine Stelle für alle Rückmeldungen, egal ob von Infokarte, Steckbrief, Erkennung oder Pass-Seite. */
+function onPassChange(c) {
   updateHeader();
-  if (res.done) showDone(res.mission);
-  else if (res.mission) toast(`✓ ${deName(g)} gefunden! ${foundCount(res.mission)} von ${missionTargets(res.mission).length}`);
-  else if (res.neu) toast(`🎉 ${deName(g)} erjagt! ${caughtCount()} von ${S.genera.length}`);
-  if (document.body.dataset.view === 'jagd') renderJagd();
+  if (c.type === 'erjagt') {
+    const g = c.gattung;
+    if (c.done) showDone(c.mission);
+    else if (c.mission) toast(`✓ ${deName(g)} gefunden! ${baumPass.foundCount(c.mission)} von ${baumPass.targets(c.mission).length}`);
+    else if (c.neu) toast(`🎉 ${deName(g)} erjagt! ${baumPass.count()} von ${kataster.genera.length}`);
+    if (document.body.dataset.view === 'jagd') renderJagd();
+  }
+  if ((c.type === 'foto' || c.type === 'reset') && location.hash.startsWith('#/pass')) renderPass();
 }
 
 function showDone(m) {
-  const st = mState(m.id);
-  const secret = m.geheim, n = S.count.get(secret) || 0;
+  const neu = baumPass.newIn(m).length, total = baumPass.targets(m).length;
+  const secret = m.geheim, n = kataster.count(secret);
   const dlg = $('#done');
   const close = () => dlg.close();
   fill(dlg, h('div', { class: 'done' },
     h('p', { class: 'eyebrow' }, 'Mission geschafft'),
     h('h2', {}, m.titel),
     h('div', { class: 'big-medal', 'aria-hidden': 'true' }, h('span', {}, m.abzeichen)),
-    h('p', {}, `${missionTargets(m).length} von ${missionTargets(m).length} Bäumen gefunden · Geheimbaum: `, h('b', { class: 'gold' }, deName(secret)), h('br'),
+    h('p', {}, `${total} von ${total} Bäumen gefunden · Geheimbaum: `, h('b', { class: 'gold' }, deName(secret)), h('br'),
       n <= 2 ? `Davon gibt es in der Stadt Bern nur ${n}.` : `Davon gibt es in der Stadt Bern nur ${fmt(n)}.`),
     h('ul', { class: 'done-stats' },
-      h('li', {}, h('b', {}, `+${missionTargets(m).length}`), h('span', {}, 'Bäume')),
-      h('li', {}, h('b', {}, `+${st.neu.length}`), h('span', {}, st.neu.length === 1 ? 'neue Gattung' : 'neue Gattungen')),
+      h('li', {}, h('b', {}, `+${total}`), h('span', {}, 'Bäume')),
+      h('li', {}, h('b', {}, `+${neu}`), h('span', {}, neu === 1 ? 'neue Gattung' : 'neue Gattungen')),
       h('li', {}, h('b', {}, m.weg.replace('ca. ', '')), h('span', {}, 'Rundgang'))),
-    h('div', { class: 'darkbox' }, h('p', {}, 'Deine Abzeichen'), badgeRow(badges())),
+    h('div', { class: 'darkbox' }, h('p', {}, 'Deine Abzeichen'), badgeRow()),
     h('div', { class: 'btnrow' },
       h('button', { type: 'button', class: 'btn outline-light', onclick: () => share(m) }, 'Teilen'),
-      h('button', { type: 'button', class: 'btn mint', onclick: () => { close(); jagd.aktiv = null; saveJagd(); if (location.hash === '#/jagd') renderJagd(); else location.hash = '#/jagd'; } }, 'Nächste Mission'))));
+      h('button', { type: 'button', class: 'btn mint', onclick: () => { close(); baumPass.stop(); if (location.hash === '#/jagd') renderJagd(); else location.hash = '#/jagd'; } }, 'Nächste Mission'))));
   dlg.showModal();
 }
 async function share(m) {
@@ -118,9 +122,8 @@ async function onPhotoChosen() {
   if (!file || !g) return;
   try {
     const blob = await shrinkImage(file, 1200);
-    await photoStore.put(g, blob);
+    await baumPass.savePhoto(g, blob);
     toast('📷 Beweisfoto gespeichert');
-    if (location.hash.startsWith('#/pass')) renderPass();
   } catch (err) { console.error(err); toast('Foto konnte nicht gespeichert werden'); }
 }
 
@@ -140,8 +143,9 @@ async function main() {
     getJSON('data/merkmale.json').catch(() => ({})), getJSON('data/blattfotos.json').catch(() => ({})),
   ]);
   if (!trees) { fill($('#page'), h('div', { class: 'card' }, h('h1', {}, 'Die Baumdaten werden gerade geholt'), h('p', {}, 'Bitte in einer Minute neu laden.'))); $('#page').hidden = false; $('#shell').hidden = true; return; }
-  Object.assign(S, { names, photos, pollen, meta, steck, merk, leafPhotos, missions: missions.missions, stories });
-  indexTrees(trees);
+  Object.assign(S, { names, photos, pollen, meta, steck, merk, leafPhotos, stories });
+  setup({ trees, missions: missions.missions, photos: photoStore });
+  baumPass.onChange(onPassChange);
   updateHeader();
 
   // Karte ist erst «bereit», wenn auch die Baum-Layer da sind.
@@ -152,12 +156,10 @@ async function main() {
     map.on('moveend', onMapMove);
   });
 
-  setCatchHandler(onCatch);
   updateThemeButton();
   $('#btn-theme').addEventListener('click', cycleTheme);
   document.addEventListener('bj:theme', () => { updateThemeButton(); if (location.hash === '#/mehr') renderMehr(); });
   $('#photo-input').addEventListener('change', onPhotoChosen);
-  document.addEventListener('bj:changed', updateHeader);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#popup').hidden) closePopup(); });
   $('#btn-locate').addEventListener('click', () => locate());
   window.addEventListener('hashchange', route);
@@ -166,7 +168,7 @@ async function main() {
 
   await route();
   await mapReady;
-  window.baumjaeger = { map, state, missionById }; // für Tests und Neugierige
+  window.baumjaeger = { map, state: S, kataster, baumPass, missionById: baumPass.mission }; // für Tests und Neugierige
   document.body.dataset.ready = '1';
 }
 

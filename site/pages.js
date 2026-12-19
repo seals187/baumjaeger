@@ -1,11 +1,11 @@
 // Dokumentseiten (ohne Karte): Steckbrief, Baumarten, Pass, Geschichten, Artikel, Arbeitsblatt, Mehr, Über.
 import {
   $, h, fill, fmt, fmtDate, fold, S, deName, yearText, quartier, plainArt, slug, photoFigure, aerial, treeIcon, ext, link,
-  pass, caughtCount, badges, badgeRow, kuriositaeten, topQuartier, showcaseTree, treesOf, RARE_LIMIT, TYPES, toast, resetAll, dist, CONIFERS,
+  badgeRow, kuriositaeten, quartierName, RARE_LIMIT, TYPES, toast, CONIFERS, kataster, baumPass,
   THEMES, themePref, setTheme,
 } from './core.js';
 import { renderCatch } from './map.js';
-import { photoStore, albumStore } from './photos.js';
+import { albumStore } from './photos.js';
 import { consentGiven, revokeConsent, startIdentify } from './identify.js';
 import { leafIcon } from './leaves.js';
 
@@ -16,17 +16,18 @@ const stat = (label, value, color) => card('stat', h('p', { class: 'eyebrow' }, 
 // ======================= Steckbrief =======================
 export function renderSteckbrief(g, treeId) {
   const st = S.steck[g] || {};
-  const tree = treeId != null ? S.byId.get(treeId) : null;
-  const shown = tree || showcaseTree(g);
-  const n = S.count.get(g) || 0;
+  const tree = treeId != null ? kataster.get(treeId) : null;
+  const shown = tree || kataster.showcase(g);
+  const n = kataster.count(g);
   const de = deName(g);
   const tags = [n < RARE_LIMIT ? h('span', { class: 'tag green' }, 'selten') : null, ...(st.tags || []).map((t) => h('span', { class: 'tag gold' }, t))];
   const intro = `${tree ? `Dieser Baum ist einer von ${fmt(n)} ${n === 1 ? 'Baum' : 'Bäumen'} dieser Gattung` : n === 1 ? 'Nur ein Baum dieser Gattung steht' : `${fmt(n)} Bäume dieser Gattung stehen`} in der Stadt Bern.${st.intro ? ` ${st.intro}` : ''}`;
   const catchEl = h('div', { class: 'catch' });
-  const top2 = S.genera.filter(([x]) => x !== g).slice(0, 2).reverse();
+  const top2 = kataster.genera.filter(([x]) => x !== g).slice(0, 2).reverse();
   const bars = [[g, n], ...top2];
   const max = Math.max(...bars.map(([, v]) => v));
-  const q = topQuartier(g);
+  const tq = kataster.topQuartier(g);
+  const q = tq ? [quartierName(tq[0]), tq[1]] : null;
   const kurios = kuriositaeten(g);
   if (q && !kurios.length) kurios.push(`Die meisten ${de}-Bäume stehen im Quartier ${q[0]} (${fmt(q[1])}).`);
   fill(page(),
@@ -67,20 +68,20 @@ export function renderSteckbrief(g, treeId) {
   if (shown) renderCatch(catchEl, shown, { big: true });
 }
 /** Ist die Kataster-Art eines Baums die Leitart der Gattung? Ohne Art oder bei "*" gilt ja. */
-function isLeitart(art, kataster = ['*']) {
+function isLeitart(art, katasterArten = ['*']) {
   const a = plainArt(art);
-  return !a || kataster.includes('*') || kataster.some((k) => a.startsWith(k));
+  return !a || katasterArten.includes('*') || katasterArten.some((k) => a.startsWith(k));
 }
 /** Abschnitt «Blatt & Merkmale»: Blattfoto der Leitart, Merkmal-Kacheln, Durchs Jahr, Blüte/Frucht/Rinde/Wuchs, Verwechslung, Quiz. */
 function blattUndMerkmale(g, tree) {
   const m = S.merk[g], foto = S.leafPhotos[g];
   if (!m?.leitart || (!foto && !m.merkmale && !m.jahr && !m.mehr)) return null;
-  const [la, deArt, kataster] = m.leitart;
+  const [la, deArt, katasterArten] = m.leitart;
   const art = plainArt(tree?.properties.a);
-  const abweichend = tree && !isLeitart(art, kataster);
+  const abweichend = tree && !isLeitart(art, katasterArten);
   const v = m.verwechseln;
   const andere = v && (v.mit ? deName(v.mit) : v.name);
-  const anzahl = v?.mit ? S.count.get(v.mit) || 0 : 0;
+  const anzahl = v?.mit ? kataster.count(v.mit) : 0;
   return h('section', { class: 'leafsec', 'aria-labelledby': 'leafsec-h' },
     h('h2', { id: 'leafsec-h' }, 'Blatt & Merkmale', h('span', { class: 'muted' }, `${deArt} · ${la}`)),
     abweichend ? h('p', { class: 'leaf-note' }, `Dieser Baum ist laut Kataster: ${art}. Die Merkmale beschreiben die Leitart ${deArt} und können abweichen.`) : null,
@@ -133,10 +134,10 @@ function durchsJahr(rows) {
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 /** Drei Gattungen mit Blattfoto: diese, ihre Verwechslung und eine häufige vom selben Typ (Laub/Nadel). */
 function quizChoices(g) {
-  const ok = (x) => x && x !== g && S.leafPhotos[x] && S.count.get(x);
+  const ok = (x) => x && x !== g && S.leafPhotos[x] && kataster.count(x);
   const partner = S.merk[g]?.verwechseln?.mit;
   const same = (x) => CONIFERS.has(x) === CONIFERS.has(g);
-  const pool = S.genera.slice(0, 40).map(([x]) => x).filter((x) => ok(x) && x !== partner && same(x));
+  const pool = kataster.genera.slice(0, 40).map(([x]) => x).filter((x) => ok(x) && x !== partner && same(x));
   const others = shuffle(pool).slice(0, ok(partner) ? 1 : 2);
   return shuffle([g, ...(ok(partner) ? [partner] : []), ...others]);
 }
@@ -190,17 +191,17 @@ export function renderBaumarten() {
   const grid = h('ul', { class: 'species' });
   const draw = () => {
     const q = fold(BA.q);
-    const list = S.genera.filter(([g]) => !q || fold(`${deName(g)} ${g}`).includes(q))
+    const list = kataster.genera.filter(([g]) => !q || fold(`${deName(g)} ${g}`).includes(q))
       .sort((a, b) => (BA.sort === 'n' ? b[1] - a[1] : deName(a[0]).localeCompare(deName(b[0]), 'de')));
     fill(grid, list.length ? list.map(([g, n]) => h('li', {}, h('a', { href: `#/baumarten/${slug(g)}`, class: 'species-card' },
       photoFigure(g, { cls: 'square', caption: false }),
       h('span', { class: 'meta' }, h('b', {}, deName(g), leafIcon(g, { size: 22 })), h('i', {}, g), h('span', {}, `${fmt(n)} in Bern`),
-        h('span', { class: 'tags' }, pass[g] ? h('span', { class: 'tag green' }, '✓ erjagt') : null, n < RARE_LIMIT ? h('span', { class: 'tag gold' }, 'selten') : null)))))
+        h('span', { class: 'tags' }, baumPass.has(g) ? h('span', { class: 'tag green' }, '✓ erjagt') : null, n < RARE_LIMIT ? h('span', { class: 'tag gold' }, 'selten') : null)))))
       : h('li', {}, 'Keine Gattung gefunden.'));
   };
   fill(page(),
     h('div', { class: 'page-head' }, h('h1', {}, 'Baumarten'),
-      h('p', {}, `${S.genera.length} Baumgattungen wachsen in den Strassen und Parks von Bern. Wie viele kennst du schon?`)),
+      h('p', {}, `${kataster.genera.length} Baumgattungen wachsen in den Strassen und Parks von Bern. Wie viele kennst du schon?`)),
     h('div', { class: 'toolbar' },
       h('label', { class: 'sr', for: 'ba-q' }, 'Gattung suchen'),
       h('input', { id: 'ba-q', type: 'search', placeholder: 'Gattung suchen, z. B. Eiche', value: BA.q, oninput: (e) => { BA.q = e.target.value; draw(); } }),
@@ -216,25 +217,25 @@ export function renderBaumarten() {
 // ======================= Pass =======================
 let urls = [];
 export async function renderPass() {
-  const N = S.genera.length;
-  const caught = Object.entries(pass).sort((a, b) => b[1].d - a[1].d);
+  const N = kataster.genera.length;
+  const caught = baumPass.entries();
   let own = new Set();
-  try { own = new Set(await photoStore.keys()); } catch { /* IndexedDB nicht verfügbar */ }
+  try { own = new Set(await baumPass.photoKeys()); } catch { /* IndexedDB nicht verfügbar */ }
   urls.forEach(URL.revokeObjectURL); urls = [];
   const cards = await Promise.all(caught.map(async ([g, e]) => {
     let fig;
     if (own.has(g)) {
-      const blob = await photoStore.get(g).catch(() => null);
+      const blob = await baumPass.photo(g).catch(() => null);
       if (blob) { const u = URL.createObjectURL(blob); urls.push(u); fig = h('figure', { class: 'photo square' }, h('img', { src: u, alt: `Dein Beweisfoto: ${deName(g)}` }), h('figcaption', {}, 'Dein Foto')); }
     }
     fig ||= photoFigure(g, { cls: 'square' });
-    const tree = S.byId.get(e.id);
+    const tree = kataster.get(e.id);
     return h('li', { class: 'pass-card' }, fig, h('div', { class: 'meta' },
       h('b', {}, deName(g)), h('span', { class: 'muted' }, `${g} · ${fmtDate(e.d)}`),
       h('div', { class: 'btnrow' },
         link(tree ? `#/baum/${tree.id}` : `#/baumarten/${slug(g)}`, 'Steckbrief', { class: 'btn small' }),
         h('button', { type: 'button', class: 'btn small', onclick: () => document.dispatchEvent(new CustomEvent('bj:photo', { detail: g })), 'aria-label': `Beweisfoto für ${deName(g)} ${own.has(g) ? 'ersetzen' : 'aufnehmen'}` }, own.has(g) ? 'Foto ersetzen' : '📷 Foto'),
-        own.has(g) ? h('button', { type: 'button', class: 'btn small danger', 'aria-label': `Beweisfoto ${deName(g)} löschen`, onclick: async () => { await photoStore.del(g); toast('Foto gelöscht'); renderPass(); } }, 'Foto löschen') : null)));
+        own.has(g) ? h('button', { type: 'button', class: 'btn small danger', 'aria-label': `Beweisfoto ${deName(g)} löschen`, onclick: async () => { await baumPass.deletePhoto(g); toast('Foto gelöscht'); } }, 'Foto löschen') : null)));
   }));
   let album = [];
   try { album = (await albumStore.all()).sort((a, b) => b.d - a.d); } catch { /* IndexedDB nicht verfügbar */ }
@@ -247,7 +248,7 @@ export async function renderPass() {
       h('div', { class: 'btnrow' }, h('button', { type: 'button', class: 'btn small danger', 'aria-label': `${e.de} aus dem Album löschen`,
         onclick: async () => { await albumStore.del(e.id); toast('Aus dem Album gelöscht'); renderPass(); } }, 'Löschen'))));
   });
-  const todo = S.genera.filter(([g]) => !pass[g]);
+  const todo = kataster.genera.filter(([g]) => !baumPass.has(g));
   fill(page(),
     h('div', { class: 'darkbox pass-head' },
       h('p', { class: 'eyebrow' }, 'Mein Baum-Pass'),
@@ -266,7 +267,7 @@ export async function renderPass() {
       h('ul', { class: 'pass-grid' }, albumCards)) : null,
     caught.length || album.length ? h('p', {}, h('button', { type: 'button', class: 'btn small danger', onclick: async () => {
       if (!confirm('Baum-Pass, Missionen, Beweisfotos und Album wirklich löschen?')) return;
-      resetAll(); await photoStore.clear().catch(() => {}); await albumStore.clear().catch(() => {}); document.dispatchEvent(new CustomEvent('bj:changed')); renderPass();
+      await albumStore.clear().catch(() => {}); await baumPass.reset();
     } }, 'Pass zurücksetzen')) : null);
 }
 
@@ -276,21 +277,21 @@ export function renderGeschichten() {
   const st = S.stories;
   const bdm = st.baumDesMonats[new Date().getMonth()];
   const [a1, a2] = st.artikel;
-  const mammut = S.count.get('Sequoiadendron') || 0;
-  const [topG, topN] = S.genera[0];
+  const mammut = kataster.count('Sequoiadendron');
+  const [topG, topN] = kataster.genera[0];
   fill(page(),
     h('div', { class: 'grid hero-grid' },
       h('a', { class: 'card feature', href: `#/baumarten/${slug(bdm.g)}` },
         decoTree(),
         h('p', { class: 'eyebrow mint' }, `Baum des Monats · ${monthName()}`),
         h('h1', {}, bdm.titel),
-        h('p', {}, bdm.text.replace('{n}', fmt(S.count.get(bdm.g) || 0)))),
+        h('p', {}, bdm.text.replace('{n}', fmt(kataster.count(bdm.g))))),
       h('div', { class: 'stack' },
         storyCard(a1, 'orange'), storyCard(a2, 'blue'))),
     h('h2', { class: 'section' }, 'Bern in Zahlen'),
     h('div', { class: 'grid stats4' },
-      bigNum(fmt(S.trees.length), 'Stadtbäume im Kataster'),
-      bigNum(fmt(S.genera.length), 'Baumgattungen zum Sammeln'),
+      bigNum(fmt(kataster.trees.length), 'Stadtbäume im Kataster'),
+      bigNum(fmt(kataster.genera.length), 'Baumgattungen zum Sammeln'),
       bigNum(fmt(topN), `${deName(topG)}-Bäume, die häufigste Gattung`),
       bigNum(fmt(mammut), 'Mammutbäume, die Trophäe für Profis')),
     h('div', { class: 'grid three' },
@@ -315,14 +316,14 @@ export function renderArtikel(id) {
   if (!a) { location.hash = '#/geschichten'; return; }
   let extra = null;
   if (a.ort) {
-    const ins = S.trees.filter((f) => dist(f.geometry.coordinates, a.ort.mitte) <= a.ort.radius);
+    const ins = kataster.inArea(a.ort);
     const c = new Map(); for (const f of ins) c.set(f.properties.g, (c.get(f.properties.g) || 0) + 1);
     extra = card('cream', h('h2', {}, `${a.ort.name}: ${fmt(ins.length)} Bäume`),
       h('ul', { class: 'dots' }, [...c].sort((x, y) => y[1] - x[1]).map(([g, n]) => h('li', {}, link(`#/baumarten/${slug(g)}`, deName(g)), ` · ${fmt(n)}`))),
       ins[0] ? link(`#/karte/${ins[0].id}`, 'Auf der Karte zeigen →') : null);
   }
   if (a.aeltester) {
-    const t = showcaseTree(a.aeltester);
+    const t = kataster.showcase(a.aeltester);
     if (t) extra = card('blue', h('h2', {}, `${deName(a.aeltester)} Nr. ${t.properties.n}, gepflanzt ${t.properties.y}`),
       h('p', {}, `${plainArt(t.properties.a) || deName(a.aeltester)} im Quartier ${quartier(t)}.`),
       aerial(t.geometry.coordinates, { label: 'Luftbild der ältesten Eiche' }), h('p', { class: 'cap' }, h('span', {}, '© swisstopo')),
@@ -348,7 +349,7 @@ export function renderArbeitsblatt() {
     h('p', {}, 'Sammelt von zwei Bäumen je ein Blatt vom Boden. Was ist gleich, was ist anders? (Rand, Form, Grösse, Nerven)'),
     h('p', { class: 'lines' }, line(), line(), line()),
     h('h2', {}, '3. Daten auswerten (am Computer)'),
-    h('p', {}, `Bern hat ${fmt(S.trees.length)} Stadtbäume in ${S.genera.length} Gattungen.`),
+    h('p', {}, `Bern hat ${fmt(kataster.trees.length)} Stadtbäume in ${kataster.genera.length} Gattungen.`),
     h('ul', { class: 'dots' },
       h('li', {}, 'Welche drei Gattungen sind in Bern am häufigsten? ', line()),
       h('li', {}, 'Wie viele Bäume eurer Lieblingsgattung gibt es? ', line()),
@@ -365,7 +366,7 @@ export function renderMehr() {
     h('ul', { class: 'more-list' },
       S.identify ? h('li', {}, h('a', { href: '#/erkennen', class: 'card row-link', onclick: (e) => { e.preventDefault(); startIdentify(); } },
         h('b', {}, 'Baum erkennen'), h('span', {}, 'Foto machen, Art bestimmen lassen – auch ausserhalb Berns'), h('span', { 'aria-hidden': 'true' }, '→'))) : null,
-      item('#/baumarten', 'Baumarten', `Alle ${S.genera.length} Gattungen mit Steckbrief`),
+      item('#/baumarten', 'Baumarten', `Alle ${kataster.genera.length} Gattungen mit Steckbrief`),
       item('#/geschichten', 'Geschichten', 'Baum des Monats, Bern in Zahlen, für Schulen'),
       item('#/pollen', 'Pollen-Radar', 'Wo stehen Birken, Haseln und Co.?'),
       item('#/ueber', 'Über Baumjäger', 'Quellen, Lizenzen, Datenschutz')),
@@ -397,4 +398,3 @@ export function renderUeber() {
     consentGiven() ? h('p', {}, h('button', { type: 'button', class: 'btn small', onclick: () => { revokeConsent(); toast('Einwilligung für Pl@ntNet widerrufen'); renderUeber(); } }, 'Einwilligung für Pl@ntNet widerrufen'))
       : h('p', { class: 'muted small' }, 'Du hast der Übertragung an Pl@ntNet nicht (mehr) zugestimmt.')));
 }
-export { badges };

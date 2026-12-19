@@ -6,6 +6,10 @@ Alle wichtigen Änderungen an Baumjäger. Format nach [Keep a Changelog](https:/
 
 ### Geändert
 
+- Erjagen läuft an einer Stelle (`site/pass.js`): Infokarte, Steckbrief und Erkennung tragen gleich ein und melden gleich zurück. Eine Erkennung zeigt jetzt auch den Stand «n von 84».
+- Fragen an den Baumkataster (nächster Baum, Bäume im Umkreis, Vorzeigebaum) beantwortet `site/kataster.js`. Kartenfilter entstehen aus einer Beschreibung, Karte und Zählung können nicht mehr auseinanderlaufen.
+- «Baum erkennen»: Der identify-Container ordnet jeden Treffer selbst der Kataster-Gattung zu (z. B. *Sophora* → *Styphnolobium*), die App übernimmt das Feld `gattung`.
+- Neue Unit-Tests ohne Browser: `sh tests/unit.sh`.
 - `docker-compose.yml` enthält nur noch die fertigen Images von ghcr.io und lässt sich so direkt auf einen Server kopieren. Das Bauen aus dem Quellcode steht in `docker-compose.dev.yml` (nutzt `redeploy.sh`).
 
 ## [0.0.5] - 2026-12-19

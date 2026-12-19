@@ -1,10 +1,10 @@
-// Gemeinsame Bausteine: DOM-Helfer, Daten, Baum-Pass, Missionen, Abzeichen.
+// Gemeinsame Bausteine: DOM-Helfer, Texte, Inhaltsdaten und die beiden geladenen Modelle (Kataster, Baum-Pass).
+import { createKataster, dist, PLACEHOLDER_YEAR } from './kataster.js';
+import { createPass } from './pass.js';
 
-export const PLACEHOLDER_YEAR = 1890; // Platzhalter der Stadt für «alt, Pflanzjahr unbekannt»
-export const RARE_LIMIT = 30;
+export { dist, inArea, PLACEHOLDER_YEAR, RARE_LIMIT } from './kataster.js';
 export const TYPES = { 1: 'Nadelbaum', 2: 'Laubbaum', 3: 'Obstbaum', 0: 'unbekannt' };
 export const CONIFERS = new Set(['Abies', 'Calocedrus', 'Cedrus', 'Chamaecyparis', 'Cryptomeria', 'Juniperus', 'Larix', 'Metasequoia', 'Picea', 'Pinus', 'Pseudolarix', 'Pseudotsuga', 'Sciadopitys', 'Sequoia', 'Sequoiadendron', 'Taxodium', 'Taxus', 'Thuja', 'Thujopsis', 'Tsuga', 'Xanthocyparis']);
-export const FRUIT = ['Malus', 'Pyrus', 'Prunus', 'Cydonia'];
 
 // ---------- DOM ----------
 export const $ = (s, root = document) => root.querySelector(s);
@@ -41,11 +41,7 @@ export function toast(msg) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 3500);
 }
 
-// ---------- Geometrie ----------
-export function dist([x1, y1], [x2, y2]) {
-  const dx = (x1 - x2) * Math.cos((y2 * Math.PI) / 180) * 111320, dy = (y1 - y2) * 110540;
-  return Math.hypot(dx, dy);
-}
+// ---------- Richtung ----------
 const DIRS = ['Norden', 'Nordosten', 'Osten', 'Südosten', 'Süden', 'Südwesten', 'Westen', 'Nordwesten'];
 const ARROWS = ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'];
 function octant([x1, y1], [x2, y2]) {
@@ -55,44 +51,41 @@ function octant([x1, y1], [x2, y2]) {
 }
 export const arrow = (from, to) => ARROWS[octant(from, to)];
 export const direction = (from, to) => DIRS[octant(from, to)];
+/** «ca. 120 m», auf 10 m gerundet, mindestens 10 m. */
+export const metersText = (d) => `ca. ${fmt(Math.max(10, Math.round(d / 10) * 10))} m`;
 
-// ---------- Daten ----------
-export const S = {
-  trees: [], byId: new Map(), count: new Map(), genera: [], rare: [], names: {}, photos: {}, pollen: null, meta: null,
-  steck: {}, merk: {}, leafPhotos: {}, missions: [], stories: null,
-};
+// ---------- Inhaltsdaten (aus site/data) ----------
+export const S = { names: {}, photos: {}, pollen: null, meta: null, steck: {}, merk: {}, leafPhotos: {}, stories: null };
 export const deName = (g) => (g ? S.names[g] || g : 'Unbekannte Gattung');
 export const genusLabel = (g) => (g ? (S.names[g] && S.names[g] !== g ? `${S.names[g]} (${g})` : g) : 'unbekannt');
 export const yearText = (y) => (!y ? 'unbekannt' : y === PLACEHOLDER_YEAR ? 'vor 1900 (geschätzt)' : String(y));
-export const quartier = (f) => (f?.properties.q != null && S.meta?.quartiere?.[f.properties.q]) || 'Bern';
+export const quartierName = (q) => (q != null && S.meta?.quartiere?.[q]) || 'Bern';
+export const quartier = (f) => quartierName(f?.properties.q);
 export const plainArt = (a) => (a && !/sorte nicht bekannt/i.test(a) ? a : null);
-export const genusFromSlug = (s) => S.genera.find(([g]) => slug(g) === s)?.[0];
 
-export function indexTrees(trees) {
-  S.trees = trees.features;
-  for (const f of S.trees) {
-    S.byId.set(f.id, f);
-    const g = f.properties.g;
-    if (g) S.count.set(g, (S.count.get(g) || 0) + 1);
-  }
-  S.genera = [...S.count].sort((a, b) => b[1] - a[1]);
-  S.rare = S.genera.filter(([, n]) => n < RARE_LIMIT).map(([g]) => g);
-}
-export const treesOf = (g) => S.trees.filter((f) => f.properties.g === g);
+// ---------- Kataster und Baum-Pass ----------
+/** Der Baumkataster (kataster.js). Leer, bis setup() gelaufen ist. */
+export let kataster = createKataster();
+/** Der Baum-Pass (pass.js). Erst nach setup() da. */
+export let baumPass = null;
 
-/** Ältester Baum mit echtem Pflanzjahr (nicht 1890). */
-export function showcaseTree(g) {
-  let best = null;
-  for (const f of treesOf(g)) {
-    const y = f.properties.y;
-    if (y && y !== PLACEHOLDER_YEAR && (!best || y < best.properties.y)) best = f;
-  }
-  return best || treesOf(g)[0];
+function load(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; } }
+function save(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch { toast('Speichern nicht möglich (privater Modus?)'); return false; }
 }
+/** localStorage als Speicher für den Baum-Pass. */
+export const browserStorage = { load, save };
+
+/** Kataster und Baum-Pass aus den geladenen Daten bauen. photos: Beweisfoto-Speicher (photos.js). */
+export function setup({ trees, missions, photos }) {
+  kataster = createKataster(trees.features);
+  baumPass = createPass({ kataster, missions, storage: browserStorage, photos });
+}
+export const genusFromSlug = (s) => kataster.genera.find(([g]) => slug(g) === s)?.[0];
 
 /** Berechnete Auffälligkeiten im Kataster für eine Gattung. */
 export function kuriositaeten(g) {
-  const list = treesOf(g), out = [];
+  const list = kataster.of(g), out = [];
   const st = S.steck[g] || {};
   if (st.kurios) out.push(st.kurios);
   const conifer = CONIFERS.has(g);
@@ -107,94 +100,18 @@ export function kuriositaeten(g) {
   return out;
 }
 
-/** Quartier mit den meisten Bäumen einer Gattung. */
-export function topQuartier(g) {
-  const c = new Map();
-  for (const f of treesOf(g)) if (f.properties.q != null) c.set(f.properties.q, (c.get(f.properties.q) || 0) + 1);
-  const best = [...c].sort((a, b) => b[1] - a[1])[0];
-  return best ? [S.meta.quartiere[best[0]], best[1]] : null;
-}
-
-// ---------- Speicher ----------
-function load(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; } }
-function save(key, val) {
-  try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch { toast('Speichern nicht möglich (privater Modus?)'); return false; }
-}
-export let pass = load('baumjaeger.pass.v1', {});
-export let jagd = load('baumjaeger.jagd.v1', { aktiv: null, m: {} });
-export const savePass = () => save('baumjaeger.pass.v1', pass);
-export const saveJagd = () => save('baumjaeger.jagd.v1', jagd);
-export function resetAll() { pass = {}; jagd = { aktiv: null, m: {} }; savePass(); saveJagd(); }
-export const caughtCount = () => Object.keys(pass).length;
-
-// ---------- Missionen ----------
-export const missionById = (id) => S.missions.find((m) => m.id === id);
-export const mState = (id) => (jagd.m[id] ||= { found: {}, neu: [] });
-export const missionTargets = (m) => [...m.ziele, m.geheim];
-export const inArea = (m, f) => dist(f.geometry.coordinates, m.mitte) <= m.radius;
-export const isUnlocked = (m) => !m.ab || caughtCount() >= m.ab;
-export const isDone = (m) => !!jagd.m[m.id]?.done;
-export const foundCount = (m) => missionTargets(m).filter((g) => jagd.m[m.id]?.found[g]).length;
-export function activeMission() { const m = missionById(jagd.aktiv); return m && isUnlocked(m) ? m : null; }
-export function startMission(id) { jagd.aktiv = id; const st = mState(id); if (st.done) { st.found = {}; st.neu = []; delete st.done; } saveJagd(); }
-
-/** Tipp für ein Ziel: in welchem Teil des Gebiets die Bäume stehen. */
+/** Tipp für ein Missionsziel: in welchem Teil des Gebiets die Bäume stehen. */
 export function hint(m, g) {
-  const ins = treesOf(g).filter((f) => inArea(m, f));
-  if (!ins.length) return '';
-  const c = [ins.reduce((s, f) => s + f.geometry.coordinates[0], 0) / ins.length, ins.reduce((s, f) => s + f.geometry.coordinates[1], 0) / ins.length];
-  const where = dist(c, m.mitte) < m.radius * 0.3 ? 'mitten im Gebiet' : `im ${direction(m.mitte, c)}`;
-  return `Tipp: ${where}`;
+  const c = kataster.centroid(g, m);
+  if (!c) return '';
+  return `Tipp: ${dist(c, m.mitte) < m.radius * 0.3 ? 'mitten im Gebiet' : `im ${direction(m.mitte, c)}`}`;
 }
 
-/**
- * Baum eintragen: in den Pass (falls Gattung neu) und für die aktive Mission (falls Ziel im Gebiet).
- * Gibt { neu, mission, done } zurück.
- */
-export function catchTree(f) {
-  const g = f.properties.g;
-  const res = { neu: false, mission: null, done: false };
-  if (!g) return res;
-  if (!pass[g]) { pass[g] = { id: f.id, n: f.properties.n, d: Date.now() }; res.neu = true; savePass(); }
-  const m = activeMission();
-  if (m && inArea(m, f) && missionTargets(m).includes(g)) {
-    const st = mState(m.id);
-    if (!st.found[g]) {
-      st.found[g] = { id: f.id, d: Date.now() };
-      if (res.neu) st.neu.push(g);
-      res.mission = m;
-      if (foundCount(m) === missionTargets(m).length) { st.done = Date.now(); res.done = true; }
-      saveJagd();
-    }
-  }
-  return res;
-}
-/** Gattung ohne bestimmten Kataster-Baum erjagen (z. B. über eine Erkennung). */
-export function catchGenus(g) {
-  if (!g || pass[g]) return false;
-  pass[g] = { id: null, n: null, d: Date.now() };
-  savePass();
-  return true;
-}
-/** Kann dieser Baum noch etwas bewirken (Pass oder Mission)? */
-export function catchable(f) {
-  const g = f.properties.g;
-  if (!g) return null;
-  const m = activeMission();
-  if (m && inArea(m, f) && missionTargets(m).includes(g) && !mState(m.id).found[g]) return 'mission';
-  return pass[g] ? null : 'pass';
-}
+/** «✓ Linde erjagt am 19.12.2026» */
+export const caughtText = (g) => `✓ ${deName(g)} erjagt am ${new Date(baumPass.entry(g).d).toLocaleDateString('de-CH')}`;
 
-// ---------- Abzeichen (immer aus dem Pass berechnet) ----------
-export function badges() {
-  const n = caughtCount();
-  const out = S.missions.map((m) => ({ key: m.id, label: m.abzeichen, short: '★', kind: 'gold', got: isDone(m) }));
-  for (const k of [10, 25, 50]) out.push({ key: `g${k}`, label: `${k} Gattungen`, short: String(k), kind: 'mint', got: n >= k });
-  out.push({ key: 'obst', label: 'Obst-Finder', short: 'Obst', kind: 'orange', got: FRUIT.every((g) => pass[g]) });
-  out.push({ key: 'mammut', label: 'Mammut-Jäger', short: 'M', kind: 'gold', got: !!pass.Sequoiadendron });
-  return out;
-}
-export function badgeRow(list = badges(), { labels = true } = {}) {
+// ---------- Abzeichen ----------
+export function badgeRow(list = baumPass.badges(), { labels = true } = {}) {
   return h('ul', { class: 'badges' }, list.map((b) => h('li', { class: b.got ? '' : 'locked' },
     h('span', { class: `medal ${b.got ? b.kind : ''}`, 'aria-hidden': 'true' }, b.got ? b.short : '?'),
     labels ? h('span', { class: 'blabel' }, b.label, b.got ? null : h('span', { class: 'sr' }, ', noch nicht erreicht')) : h('span', { class: 'sr' }, b.got ? b.label : `${b.label}, noch nicht erreicht`))));

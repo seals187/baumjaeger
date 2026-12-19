@@ -1,34 +1,30 @@
 // Kartenansichten: Karte, Jagd, Pollen-Radar. Jede rendert die Seitenleiste (#side) und Overlays über der Karte.
 import {
-  $, h, fill, fmt, fold, S, deName, genusLabel, plainArt, toast, isMobile, dist, arrow,
-  CONIFERS, activeMission, missionTargets, mState, foundCount, isUnlocked, isDone, startMission, hint, inArea, badgeRow, caughtCount, treesOf,
+  $, h, fill, fmt, fold, S, deName, genusLabel, plainArt, toast, isMobile, arrow, metersText,
+  CONIFERS, hint, badgeRow, kataster, baumPass,
 } from './core.js';
+import { kartenfilter } from './kartenfilter.js';
 import { map, setMode, fitTo, openPopup, closePopup, locate, myPos } from './map.js';
 
 const side = () => $('#side');
 const overlay = () => $('#overlay');
 const bar = () => $('#bar');
+/** «Ich stehe vor dem Baum»: so nah muss ein Stadtbaum sein (Meter). */
+const STANDING_M = 35;
+/** Pollen-Radar: Umkreis für die Dichte (Meter). */
+const RADAR_M = 500;
 
 // ======================= Karte =======================
 const K = { type: 'all', sel: null };
-function karteFilter() {
-  const parts = [];
-  if (K.type === 'rare') parts.push(['in', ['get', 'g'], ['literal', S.rare]]);
-  else if (K.type !== 'all') parts.push(['==', ['get', 't'], Number(K.type)]);
-  if (K.sel?.g) parts.push(['==', ['get', 'g'], K.sel.g]);
-  if (K.sel?.a) parts.push(['==', ['get', 'a'], K.sel.a]);
-  return parts.length ? ['all', ...parts] : null;
-}
-function karteMatches(f) {
-  const p = f.properties;
-  if (K.type === 'rare' && !S.rare.includes(p.g)) return false;
-  if (!['all', 'rare'].includes(K.type) && p.t !== Number(K.type)) return false;
-  if (K.sel?.g && p.g !== K.sel.g) return false;
-  if (K.sel?.a && p.a !== K.sel.a) return false;
-  return true;
-}
+/** Kartenfilter aus Chip (Typ oder «selten») und Auswahl (Gattung oder Art). */
+const karteFilter = () => kartenfilter({
+  t: ['1', '2', '3'].includes(K.type) ? Number(K.type) : null,
+  gattungen: K.type === 'rare' ? kataster.rare : null,
+  g: K.sel?.g, a: K.sel?.a,
+});
 function applyKarte() {
-  setMode({ filter: karteFilter(), typeColors: ['1', '2', '3'].includes(K.type) });
+  const kf = karteFilter();
+  setMode({ filter: kf, typeColors: ['1', '2', '3'].includes(K.type) });
   for (const b of document.querySelectorAll('#chips [data-type]')) b.setAttribute('aria-pressed', String(b.dataset.type === K.type));
   const af = $('#active-filter');
   if (af) {
@@ -37,20 +33,19 @@ function applyKarte() {
   }
   const sel = $('#genus-sel');
   if (sel) sel.value = K.sel?.g || '';
-  const n = S.trees.filter(karteMatches).length;
-  $('#karte-count').textContent = K.type === 'all' && !K.sel ? '' : `${fmt(n)} Bäume`;
+  $('#karte-count').textContent = kf.empty ? '' : `${fmt(kataster.matching(kf).length)} Bäume`;
 }
 export function selectKarte(sel, { fit = true } = {}) {
   K.sel = sel;
   if (sel && K.type !== 'all') K.type = 'all';
   applyKarte();
-  if (sel && fit) fitTo(S.trees.filter(karteMatches));
+  if (sel && fit) fitTo(kataster.matching(karteFilter()));
 }
 
 export function renderKarte() {
   fill(bar());
   fill(overlay());
-  const chips = [['all', `Alle ${fmt(S.trees.length)}`], ['2', 'Laubbäume'], ['1', 'Nadelbäume'], ['3', 'Obstbäume'], ['rare', 'Seltene Gattungen']];
+  const chips = [['all', `Alle ${fmt(kataster.trees.length)}`], ['2', 'Laubbäume'], ['1', 'Nadelbäume'], ['3', 'Obstbäume'], ['rare', 'Seltene Gattungen']];
   fill(side(),
     h('div', { class: 'side-search' },
       h('label', { for: 'q', class: 'side-label' }, 'Baum oder Strasse suchen'),
@@ -61,7 +56,7 @@ export function renderKarte() {
       h('select', { id: 'genus-sel', onchange: (e) => { $('#q').value = ''; selectKarte(e.target.value ? { g: e.target.value } : null, { fit: !!e.target.value }); } },
         h('option', { value: '' }, 'Alle Arten'),
         [['Laubbäume', false], ['Nadelbäume', true]].map(([label, nadel]) => h('optgroup', { label },
-          S.genera.filter(([g]) => CONIFERS.has(g) === nadel).sort((a, b) => deName(a[0]).localeCompare(deName(b[0]), 'de'))
+          kataster.genera.filter(([g]) => CONIFERS.has(g) === nadel).sort((a, b) => deName(a[0]).localeCompare(deName(b[0]), 'de'))
             .map(([g, n]) => h('option', { value: g }, `${deName(g)} · ${fmt(n)}`)))))),
     h('p', { class: 'side-label desk-only', id: 'chips-label' }, 'Anzeigen'),
     h('div', { class: 'chips', id: 'chips', role: 'group', 'aria-labelledby': 'chips-label' },
@@ -70,7 +65,7 @@ export function renderKarte() {
     h('p', { class: 'count-line', id: 'karte-count', 'aria-live': 'polite' }),
     h('div', { class: 'desk-only' },
       h('p', { class: 'side-label' }, 'Häufigste Gattungen'),
-      h('ul', { class: 'toplist' }, S.genera.slice(0, 5).map(([g, n]) => h('li', {},
+      h('ul', { class: 'toplist' }, kataster.genera.slice(0, 5).map(([g, n]) => h('li', {},
         h('button', { type: 'button', onclick: () => selectKarte({ g }) }, h('span', {}, deName(g)), h('b', {}, fmt(n)))))),
       h('p', { class: 'side-foot' }, 'Bäume: Baumkataster Stadt Bern · Karte: swisstopo Light Base Map',
         S.meta ? h('br') : null, S.meta ? `Datenstand: ${new Date(S.meta.updated).toLocaleDateString('de-CH')}` : null)),
@@ -84,12 +79,12 @@ let options = null;
 function searchIndex() {
   if (options) return options;
   const arten = new Map();
-  for (const f of S.trees) {
+  for (const f of kataster.trees) {
     const a = plainArt(f.properties.a);
     if (a) { const o = arten.get(a) || { a, g: f.properties.g, n: 0 }; o.n++; arten.set(a, o); }
   }
   options = [
-    ...S.genera.map(([g, n]) => ({ g, n, label: deName(g), sub: g, key: fold(`${deName(g)} ${g}`) })),
+    ...kataster.genera.map(([g, n]) => ({ g, n, label: deName(g), sub: g, key: fold(`${deName(g)} ${g}`) })),
     ...[...arten.values()].map((o) => ({ ...o, label: o.a, sub: deName(o.g), key: fold(o.a) })),
   ];
   return options;
@@ -150,22 +145,22 @@ function setupSearch() {
 
 // ======================= Jagd =======================
 export function enterJagd() {
-  const m = activeMission();
+  const m = baumPass.active();
   setMode({ area: m });
   if (m) map.flyTo({ center: m.mitte, zoom: m.radius > 500 ? 14.5 : 16, duration: 700 });
 }
 function targetRows(m) {
-  const st = mState(m.id);
-  const open = missionTargets(m).filter((g) => !st.found[g]);
+  const targets = baumPass.targets(m);
+  const open = targets.filter((g) => !baumPass.isFound(m, g));
   const current = open.find((g) => g !== m.geheim) || open[0];
-  return missionTargets(m).map((g, i) => {
-    const secret = g === m.geheim, found = !!st.found[g];
+  return targets.map((g, i) => {
+    const secret = g === m.geheim, found = baumPass.isFound(m, g);
     let right;
     if (found) right = h('span', { class: 'ok' }, 'gefunden');
     else if (secret) right = h('span', {}, 'selten');
     else if (g === current && myPos) {
-      const near = treesOf(g).filter((f) => inArea(m, f)).sort((a, b) => dist(a.geometry.coordinates, myPos) - dist(b.geometry.coordinates, myPos))[0];
-      right = near ? h('span', { class: 'go' }, `ca. ${Math.max(10, Math.round(dist(near.geometry.coordinates, myPos) / 10) * 10)} m ${arrow(myPos, near.geometry.coordinates)}`) : null;
+      const near = kataster.nearest(myPos, { gattung: g, area: m });
+      right = near ? h('span', { class: 'go' }, `${metersText(near.d)} ${arrow(myPos, near.tree.geometry.coordinates)}`) : null;
     } else right = h('span', {}, hint(m, g));
     return h('li', { class: found ? 'found' : g === current ? 'current' : '' },
       h('span', { class: 'num', 'aria-hidden': 'true' }, found ? '✓' : String(i + 1)),
@@ -174,7 +169,7 @@ function targetRows(m) {
   });
 }
 function missionCard(m) {
-  const n = missionTargets(m).length;
+  const n = baumPass.targets(m).length;
   return h('div', { class: 'mission-card' },
     h('p', { class: 'eyebrow orange' }, 'Mission aktiv'),
     h('h2', {}, m.titel),
@@ -188,32 +183,32 @@ function missionCard(m) {
 async function standingHere() {
   const pos = await locate({ fly: false });
   if (!pos) { toast('Tippe auf der Karte auf den Baum, vor dem du stehst.'); return; }
-  const near = S.trees.filter((f) => f.properties.g && dist(f.geometry.coordinates, pos) < 35)
-    .sort((a, b) => dist(a.geometry.coordinates, pos) - dist(b.geometry.coordinates, pos))[0];
-  if (!near) { toast('Kein Stadtbaum in 35 m gefunden. Tippe den Baum auf der Karte an.'); map.flyTo({ center: pos, zoom: 18 }); return; }
-  openPopup(near.id, { fly: true });
+  const near = kataster.nearest(pos, { within: STANDING_M });
+  if (!near) { toast(`Kein Stadtbaum in ${STANDING_M} m gefunden. Tippe den Baum auf der Karte an.`); map.flyTo({ center: pos, zoom: 18 }); return; }
+  openPopup(near.tree.id, { fly: true });
 }
 export function renderJagd() {
   fill(bar());
-  const m = activeMission();
+  const m = baumPass.active();
   fill(side(),
     h('p', { class: 'eyebrow' }, 'Missionen'),
-    h('ul', { class: 'missions' }, S.missions.map((x) => {
-      const locked = !isUnlocked(x), active = m?.id === x.id, done = isDone(x);
-      const badge = locked ? '?' : done ? '✓' : active ? `${foundCount(x)}/${missionTargets(x).length}` : x.weg.replace('ca. ', '');
-      const sub = locked ? `gesperrt · ab ${x.ab} Gattungen` : done ? `geschafft · ${x.abzeichen}${active ? ' · nochmals spielen' : ''}` : active ? `aktiv · ${missionTargets(x).length} Bäume · ${x.weg}` : x.kurz;
+    h('ul', { class: 'missions' }, baumPass.missions.map((x) => {
+      const locked = !baumPass.unlocked(x), active = m?.id === x.id, done = baumPass.isDone(x);
+      const total = baumPass.targets(x).length;
+      const badge = locked ? '?' : done ? '✓' : active ? `${baumPass.foundCount(x)}/${total}` : x.weg.replace('ca. ', '');
+      const sub = locked ? `gesperrt · ab ${x.ab} Gattungen` : done ? `geschafft · ${x.abzeichen}${active ? ' · nochmals spielen' : ''}` : active ? `aktiv · ${total} Bäume · ${x.weg}` : x.kurz;
       return h('li', {}, h('button', {
         type: 'button', class: `mcard${active ? ' active' : ''}${locked ? ' locked' : ''}`, disabled: locked, 'aria-current': active ? 'true' : null,
-        onclick: () => { startMission(x.id); renderJagd(); enterJagd(); if (isMobile()) document.body.classList.remove('sheet'); },
+        onclick: () => { baumPass.start(x.id); renderJagd(); enterJagd(); if (isMobile()) document.body.classList.remove('sheet'); },
       }, h('span', { class: `mbadge${active ? ' orange' : done ? ' mint' : ''}` }, badge), h('span', {}, h('b', {}, x.titel), h('small', {}, sub))));
     })),
-    h('div', { class: 'darkbox' }, h('p', {}, 'Deine Abzeichen'), badgeRow(undefined, { labels: false }), h('a', { href: '#/pass', class: 'light-link' }, `Pass: ${caughtCount()} von ${S.genera.length} Gattungen →`)),
+    h('div', { class: 'darkbox' }, h('p', {}, 'Deine Abzeichen'), badgeRow(undefined, { labels: false }), h('a', { href: '#/pass', class: 'light-link' }, `Pass: ${baumPass.count()} von ${kataster.genera.length} Gattungen →`)),
   );
   fill(overlay(),
     m ? h('button', { type: 'button', class: 'mission-banner mobile-only', 'aria-label': 'Alle Missionen anzeigen', onclick: () => document.body.classList.toggle('sheet') },
       h('span', { class: 'mbadge orange', 'aria-hidden': 'true' }, m.titel[0]),
       h('span', {}, h('small', { class: 'eyebrow orange' }, 'Mission aktiv'), h('b', {}, m.titel)),
-      h('b', { class: 'score' }, `${foundCount(m)}/${missionTargets(m).length}`)) : null,
+      h('b', { class: 'score' }, `${baumPass.foundCount(m)}/${baumPass.targets(m).length}`)) : null,
     m ? missionCard(m) : h('div', { class: 'mission-card' }, h('h2', {}, 'Wähle eine Mission'),
       h('p', {}, 'Jede Mission führt in ein Gebiet von Bern. Finde dort die gesuchten Bäume und den Geheimbaum, um ein Abzeichen zu bekommen.'),
       h('button', { type: 'button', class: 'btn primary mobile-only', onclick: () => document.body.classList.add('sheet') }, 'Missionen zeigen')),
@@ -248,35 +243,34 @@ function calendar() {
 }
 function radar() {
   const c = myPos || map.getCenter().toArray();
-  const where = h('p', { class: 'eyebrow' }, myPos ? 'Um deinen Standort (500 m)' : 'Um die Kartenmitte (500 m)');
+  const where = h('p', { class: 'eyebrow' }, myPos ? `Um deinen Standort (${RADAR_M} m)` : `Um die Kartenmitte (${RADAR_M} m)`);
   const locBtn = myPos ? null : h('button', { type: 'button', class: 'btn dark big', onclick: () => locate() }, '📍 Meinen Standort verwenden');
   if (P.g === ALL) {
     // Die Dichte-Schwellen gelten pro Gattung; bei «Alle» stattdessen die Aufteilung nach Gattung.
-    const near = new Map(pollenList().map((x) => [x.g, 0]));
-    for (const f of S.trees) if (near.has(f.properties.g) && dist(f.geometry.coordinates, c) <= 500) near.set(f.properties.g, near.get(f.properties.g) + 1);
+    const near = kataster.countNear(c, RADAR_M, pollenGenera());
     const total = [...near.values()].reduce((a, b) => a + b, 0);
     return [where,
       h('div', { class: 'radar' }, h('span', {}, 'Pollenbäume in der Nähe'), h('strong', {}, fmt(total)), h('span', {}, `${pollenList().length} Gattungen zusammen`)),
-      h('ul', { class: 'toplist' }, [...pollenList()].sort((a, b) => near.get(b.g) - near.get(a.g) || (S.count.get(b.g) || 0) - (S.count.get(a.g) || 0)).map((x) =>
+      h('ul', { class: 'toplist' }, [...pollenList()].sort((a, b) => near.get(b.g) - near.get(a.g) || kataster.count(b.g) - kataster.count(a.g)).map((x) =>
         h('li', {}, h('button', { type: 'button', onclick: () => setPollen(x.g) }, h('span', {}, `${x.plural} in der Nähe`), h('b', {}, fmt(near.get(x.g))))))),
       locBtn];
   }
   const p = pollenList().find((x) => x.g === P.g);
-  const near = treesOf(P.g).filter((f) => dist(f.geometry.coordinates, c) <= 500).length;
+  const near = kataster.countNear(c, RADAR_M, [P.g]).get(P.g);
   const d = S.pollen.dichte;
   const dichte = near >= d.hoch ? 'hoch' : near >= d.mittel ? 'mittel' : 'niedrig';
   return [
     where,
     h('div', { class: 'radar' }, h('span', {}, `${p.plural} in der Nähe`), h('strong', {}, fmt(near)), h('span', {}, `Dichte: ${dichte}`)),
-    h('ul', { class: 'toplist' }, [...pollenList()].sort((a, b) => (S.count.get(b.g) || 0) - (S.count.get(a.g) || 0)).map((x) =>
-      h('li', {}, h('button', { type: 'button', onclick: () => setPollen(x.g) }, h('span', {}, x.g === P.g ? `${x.plural} in Bern gesamt` : x.plural), h('b', {}, fmt(S.count.get(x.g) || 0)))))),
+    h('ul', { class: 'toplist' }, [...pollenList()].sort((a, b) => kataster.count(b.g) - kataster.count(a.g)).map((x) =>
+      h('li', {}, h('button', { type: 'button', onclick: () => setPollen(x.g) }, h('span', {}, x.g === P.g ? `${x.plural} in Bern gesamt` : x.plural), h('b', {}, fmt(kataster.count(x.g))))))),
     locBtn,
   ];
 }
 function renderRadar() { const el = $('#radar'); if (el) fill(el, radar()); }
 function setPollen(g) {
   P.g = g;
-  setMode({ filter: g === ALL ? ['in', ['get', 'g'], ['literal', pollenGenera()]] : ['==', ['get', 'g'], g], pollen: true });
+  setMode({ filter: kartenfilter(g === ALL ? { gattungen: pollenGenera() } : { g }), pollen: true });
   for (const b of document.querySelectorAll('#pollen-chips button')) b.setAttribute('aria-pressed', String(b.dataset.g === g));
   renderRadar();
 }
