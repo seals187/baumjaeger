@@ -114,6 +114,11 @@ OVERRIDES = {
     'Ulmus': '20140407Ulmus glabra2.jpg',
     'Xanthocyparis': 'Cupressus nootkatensis 5886.JPG',
     'Zelkova': 'Zelkova serrata leaf RHu.JPG',
+    # nachgetragen (Commons-Suche war beim ersten Lauf überlastet)
+    'Chitalpa': '× Chitalpa tashkentensis002.JPG',
+    'Mespilus': 'Flowers and leaves of medlar (Mespilus germanica), Churchland Lane - geograph.org.uk - 7283675.jpg',
+    'Sorbopyrus': 'Sorbopyrus irregularis in botanical garden of UKW Bydgoszcz (58).jpg',
+    'Thujopsis': 'アスナロ(翌檜,羅漢柏(らかんはく))(Thujopsis dolabrata)-葉 (5844452391).jpg',
 }
 
 CONIFERS = {"Abies", "Calocedrus", "Cedrus", "Chamaecyparis", "Cryptomeria", "Juniperus", "Larix", "Metasequoia", "Picea", "Pinus", "Pseudolarix",

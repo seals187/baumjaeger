@@ -41,8 +41,9 @@
     }
   ],
   "lesetipps": [
-    { "titel": "Welcher Baum ist das?", "info": "Kosmos-Naturführer zum Bestimmen von Bäumen und Sträuchern", "farbe": "#2E5E43" },
-    { "titel": "Das geheime Leben der Bäume", "info": "Peter Wohlleben · erzählendes Sachbuch über den Wald", "farbe": "#7A5A3A" }
+    { "titel": "Welcher Baum ist das?", "info": "Joachim Mayer, Heinz-Werner Schwegler · Kosmos-Naturführer zum Bestimmen von Bäumen und Sträuchern", "farbe": "#2E5E43" },
+    { "titel": "Hörst du, wie die Bäume sprechen?", "info": "Peter Wohlleben · Oetinger · Entdeckungsreise durch den Wald für Kinder ab 8", "farbe": "#B4501A" },
+    { "titel": "Das geheime Leben der Bäume", "info": "Peter Wohlleben · Ludwig · erzählendes Sachbuch über den Wald", "farbe": "#7A5A3A" }
   ],
   "mitmachen": "https://www.bern.ch/themen/umwelt-natur-und-energie/stadtnatur/baume"
 }

@@ -170,6 +170,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
   "source": "https://commons.wikimedia.org/wiki/File:Starr-131202-2574-Chamaecyparis_lawsoniana-leaves_showing_white_xs-Waikamoi_Flume_Rd-Maui_(25134910361).jpg"
  },
+ "Chitalpa": {
+  "file": "img/leaf/chitalpa.webp",
+  "w": 600,
+  "h": 363,
+  "author": "Tournasol7",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%C3%97_Chitalpa_tashkentensis002.JPG"
+ },
  "Cladrastis": {
   "file": "img/leaf/cladrastis.webp",
   "w": 600,
@@ -394,6 +403,15 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Ruhland,_Grenzstr._3,_Apfelbaum_(Malus_domestica),_Blatt,_01.jpg"
+ },
+ "Mespilus": {
+  "file": "img/leaf/mespilus.webp",
+  "w": 600,
+  "h": 436,
+  "author": "Patrick Roper",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flowers_and_leaves_of_medlar_(Mespilus_germanica),_Churchland_Lane_-_geograph.org.uk_-_7283675.jpg"
  },
  "Metasequoia": {
   "file": "img/leaf/metasequoia.webp",
@@ -620,6 +638,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:2021-05-13_12_29_06_Giant_Sequoia_needles_along_Burlington_County_Route_541_(Mount_Holly_Road)_in_Burlington_Township,_Burlington_County,_New_Jersey.jpg"
  },
+ "Sorbopyrus": {
+  "file": "img/leaf/sorbopyrus.webp",
+  "w": 600,
+  "h": 596,
+  "author": "Tournasol7",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sorbopyrus_irregularis_in_botanical_garden_of_UKW_Bydgoszcz_(58).jpg"
+ },
  "Sorbus": {
   "file": "img/leaf/sorbus.webp",
   "w": 600,
@@ -673,6 +700,15 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:2019-04-25_14_05_23_New_needles_in_spring_on_an_Emerald_Green_Eastern_Arborvitae_along_Tranquility_Court_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg"
+ },
+ "Thujopsis": {
+  "file": "img/leaf/thujopsis.webp",
+  "w": 480,
+  "h": 640,
+  "author": "yamatsu",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:%E3%82%A2%E3%82%B9%E3%83%8A%E3%83%AD(%E7%BF%8C%E6%AA%9C,%E7%BE%85%E6%BC%A2%E6%9F%8F(%E3%82%89%E3%81%8B%E3%82%93%E3%81%AF%E3%81%8F))(Thujopsis_dolabrata)-%E8%91%89_(5844452391).jpg"
  },
  "Tilia": {
   "file": "img/leaf/tilia.webp",

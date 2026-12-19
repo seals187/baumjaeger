@@ -2,6 +2,18 @@
 
 Alle wichtigen Änderungen an Baumjäger. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.0.2] - 2026-12-19
+
+### Neu
+
+- Steckbrief-Texte (Herkunft, Wuchshöhe, Herbstfarbe, „Wusstest du?“) für die restlichen 43 Gattungen – jetzt haben alle 84 Gattungen einen vollständigen Steckbrief.
+- Blattfotos für Chitalpa, Mispel, Hagebuttenbirne und Hibalebensbaum – jetzt für alle 84 Gattungen, damit auch überall das Bestimmungs-Quiz.
+- Lesetipps mit Autoren und einem Kinderbuch.
+
+### Geändert
+
+- Magnolie und Hartriegel: Die Kopfzeile des Steckbriefs nennt jetzt zuerst die Leitart (Kobushi-Magnolie, Etagen-Hartriegel), wie der Abschnitt „Blatt & Merkmale“.
+
 ## [0.0.1] - 2026-12-19
 
 Erste Version.
@@ -16,4 +28,5 @@ Erste Version.
 - Täglicher Abgleich der Baumdaten mit der Stadt Bern (`sync`-Container).
 - Docker-Images `ghcr.io/seals187/baumjaeger` (Web) und `ghcr.io/seals187/baumjaeger-sync` für linux/amd64 und linux/arm64.
 
+[0.0.2]: https://github.com/seals187/baumjaeger/releases/tag/v0.0.2
 [0.0.1]: https://github.com/seals187/baumjaeger/releases/tag/v0.0.1

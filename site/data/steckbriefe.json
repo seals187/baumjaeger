@@ -126,7 +126,7 @@
     "wusstest": ["Wer grüne Walnussschalen anfasst, hat danach tagelang braune Finger."]
   },
   "Cornus": {
-    "art": "Cornus mas u. a.", "beiname": "Kornelkirsche, Blumenhartriegel",
+    "art": "Cornus controversa, C. mas u. a.", "beiname": "Etagen-Hartriegel, Kornelkirsche",
     "herkunft": "Europa, Asien und Nordamerika", "hoehe": "bis 5–10 m", "herbst": ["Rot", "#B23A2E"],
     "wusstest": ["Der «Fadentest»: Blatt quer durchreissen und langsam auseinanderziehen – beim Hartriegel hängen die Hälften an dünnen Fäden zusammen."]
   },
@@ -163,7 +163,7 @@
     "wusstest": ["Der Baum ist nach Armand David benannt, einem französischen Missionar und Naturforscher, der ihn in China beschrieb."]
   },
   "Magnolia": {
-    "art": "Magnolia × soulangeana u. a.", "beiname": "Tulpenmagnolie",
+    "art": "Magnolia kobus, M. × soulangeana u. a.", "beiname": "Kobushi-Magnolie, Tulpenmagnolie",
     "herkunft": "Ostasien und Nordamerika", "hoehe": "meist 5–10 m", "herbst": ["Gelb", "#B8901A"],
     "wusstest": ["Magnolien gab es schon zur Zeit der Dinosaurier – noch bevor es Bienen gab. Bestäubt wurden sie von Käfern."]
   },
@@ -207,5 +207,220 @@
     "art": "Pyrus communis", "beiname": "Kulturbirne", "tags": ["Obst"],
     "herkunft": "Europa und Westasien", "hoehe": "bis 10–20 m", "herbst": ["Gelb bis Rot", "#C8621B"],
     "wusstest": ["Die alte Sorte «Schweizerhose» hat grün-gelb gestreifte Früchte – wie die Hosen der Schweizergarde."]
+  },
+  "Abies": {
+    "art": "Abies nordmanniana", "beiname": "Nordmannstanne",
+    "herkunft": "Kaukasus und Nordosttürkei", "hoehe": "bis 25–30 m", "herbst": ["Immergrün", "#2E5E3E"],
+    "wusstest": ["Die Nordmannstanne ist der beliebteste Weihnachtsbaum, weil ihre weichen Nadeln kaum stechen und lange am Zweig bleiben.", "Tannenzapfen stehen aufrecht auf den Ästen und zerfallen dort in einzelne Schuppen. Ganze Tannenzapfen findet man deshalb fast nie am Boden."]
+  },
+  "Ailanthus": {
+    "art": "Ailanthus altissima", "beiname": "Götterbaum", "tags": ["Exot"],
+    "herkunft": "China", "hoehe": "bis 20–25 m, wächst sehr schnell", "herbst": ["Gelblich", "#A8901E"],
+    "wusstest": ["Der Götterbaum wächst sogar aus Mauerritzen und breitet sich so stark aus, dass er in der Schweiz als invasive Pflanze bekämpft wird.", "Zerreibt man ein Blatt, riecht es unangenehm, manche sagen nach ranzigen Erdnüssen."]
+  },
+  "Albizia": {
+    "art": "Albizia julibrissin", "beiname": "Seidenbaum, Schlafbaum", "tags": ["Exot"],
+    "herkunft": "Westasien bis Ostasien (Iran bis China)", "hoehe": "bis 6–10 m", "herbst": ["Fällt grün ab", "#5E8A3A"],
+    "wusstest": ["Am Abend klappt der Seidenbaum seine feinen Fiederblättchen zusammen, als ob er schlafen würde.", "Die rosa «Puderquasten»-Blüten bestehen fast nur aus langen, seidigen Staubfäden."]
+  },
+  "Amelanchier": {
+    "art": "Amelanchier lamarckii", "beiname": "Kupfer-Felsenbirne",
+    "herkunft": "Vermutlich östliches Nordamerika, in Europa verwildert", "hoehe": "bis 6–10 m", "herbst": ["Orange bis Rot", "#C24A2A"],
+    "wusstest": ["Die jungen Blätter im Frühling sind kupferrot – daher der Name «Kupfer-Felsenbirne».", "Die dunkelblauen Beeren sind essbar und schmecken süss. Amseln und andere Vögel sind oft schneller als wir."]
+  },
+  "Buxus": {
+    "art": "Buxus sempervirens", "beiname": "Buchsbaum, Buchs", "tags": ["giftig"],
+    "herkunft": "Süd- und Westeuropa, Nordafrika, Westasien", "hoehe": "meist als Hecke geschnitten, bis 5–8 m, sehr langsam", "herbst": ["Immergrün", "#2E5E3E"],
+    "wusstest": ["Buchsholz ist so hart und fein, dass man daraus früher Schachfiguren, Flöten und Holzstiche schnitzte.", "Seit einigen Jahren frisst eine eingeschleppte Raupe aus Asien, der Buchsbaumzünsler, ganze Buchshecken kahl."]
+  },
+  "Calocedrus": {
+    "art": "Calocedrus decurrens", "beiname": "Weihrauchzeder, Flusszeder",
+    "herkunft": "Westliches Nordamerika (Oregon bis Kalifornien)", "hoehe": "bis 20–30 m", "herbst": ["Immergrün", "#2E5E3E"],
+    "wusstest": ["Aus ihrem Holz werden viele Bleistifte gemacht – vielleicht steckt eine Weihrauchzeder in deinem Etui.", "Trotz des Namens ist sie keine echte Zeder, sondern mit Zypressen und Wacholder verwandt. Ihre Zweige duften würzig, wenn man sie zerreibt."]
+  },
+  "Carya": {
+    "art": "Carya ovata", "beiname": "Schuppenrinden-Hickory",
+    "herkunft": "Östliches Nordamerika", "hoehe": "bis 20–25 m", "herbst": ["Goldgelb", "#B8901A"],
+    "wusstest": ["Die Rinde löst sich in langen Streifen ab, sodass der Stamm aussieht, als hätte er sich schlecht rasiert.", "Hickorys sind nahe Verwandte der Walnuss und der Pekannuss. Ihr zähes Holz wird für Werkzeugstiele verwendet."]
+  },
+  "Castanea": {
+    "art": "Castanea sativa", "beiname": "Edelkastanie, Esskastanie", "tags": ["Obst"],
+    "herkunft": "Südosteuropa und Kleinasien", "hoehe": "bis 20–30 m", "herbst": ["Gelb bis Braun", "#A0611E"],
+    "wusstest": ["Im Tessin waren Kastanien früher so wichtig, dass man den Baum «Brotbaum» nannte. Heute isst man sie als heisse Marroni.", "Die Früchte stecken in einer stacheligen Hülle wie in einem Igel. Mit der Rosskastanie ist die Edelkastanie gar nicht verwandt."]
+  },
+  "Catalpa": {
+    "art": "Catalpa bignonioides", "beiname": "Gewöhnlicher Trompetenbaum",
+    "herkunft": "Südosten der USA", "hoehe": "bis 10–15 m", "herbst": ["Gelbgrün, fällt früh ab", "#7A8A2A"],
+    "wusstest": ["Nach der Blüte hängen bis zu 40 cm lange, bohnenartige Schoten am Baum, oft den ganzen Winter. Darum heisst er auch «Zigarrenbaum».", "Der Trompetenbaum treibt im Frühling als einer der letzten Bäume aus – dafür hat er riesige, herzförmige Blätter."]
+  },
+  "Cedrus": {
+    "art": "Cedrus libani", "beiname": "Libanonzeder",
+    "herkunft": "Libanon, Syrien und Südtürkei", "hoehe": "bis 25–35 m", "herbst": ["Immergrün", "#2E5E3E"],
+    "wusstest": ["Die Libanonzeder ist auf der Flagge des Libanon abgebildet.", "Schon vor Tausenden von Jahren bauten Völker am Mittelmeer Schiffe und Paläste aus ihrem duftenden Holz."]
+  },
+  "Cercidiphyllum": {
+    "art": "Cercidiphyllum japonicum", "beiname": "Katsurabaum, Lebkuchenbaum", "tags": ["Exot"],
+    "herkunft": "Japan und China", "hoehe": "bis 15–20 m", "herbst": ["Gelb bis Orange-Rot", "#C8621B"],
+    "wusstest": ["Im Herbst duften die fallenden Blätter nach Karamell oder Lebkuchen – riech einmal daran!", "Seine Blätter sind fast rund bis herzförmig und sehen denen des Judasbaums ähnlich. Daher kommt auch sein lateinischer Name."]
+  },
+  "Cercis": {
+    "art": "Cercis canadensis", "beiname": "Kanadischer Judasbaum",
+    "herkunft": "Östliches Nordamerika", "hoehe": "bis 8–12 m", "herbst": ["Gelb", "#B8901A"],
+    "wusstest": ["Die rosa Blüten wachsen im Frühling direkt aus dem Stamm und aus alten Ästen, noch bevor die Blätter kommen.", "Der Judasbaum gehört zu den Hülsenfrüchtlern: Nach der Blüte hängen flache Hülsen wie kleine Erbsenschoten an den Zweigen."]
+  },
+  "Chamaecyparis": {
+    "art": "Chamaecyparis lawsoniana", "beiname": "Lawsons Scheinzypresse",
+    "herkunft": "Westliches Nordamerika (Oregon und Kalifornien)", "hoehe": "bis 15–25 m", "herbst": ["Immergrün", "#2E5E3E"],
+    "wusstest": ["Von der Lawsons Scheinzypresse gibt es Hunderte Gartensorten: säulenförmig, kugelig, blau, gelb oder grün.", "Die Spitze des Haupttriebs hängt oft etwas über, wie ein gebogener Finger. Daran kann man sie gut erkennen."]
+  },
+  "Chitalpa": {
+    "art": "× Chitalpa tashkentensis", "beiname": "Chitalpa",
+    "herkunft": "Gezüchtet in Taschkent (Usbekistan)", "hoehe": "bis 6–10 m", "herbst": ["Fällt grün ab", "#5E8A3A"],
+    "wusstest": ["Die Chitalpa ist eine Kreuzung aus dem Trompetenbaum (Catalpa) und der amerikanischen Wüstenweide (Chilopsis) – daher der zusammengesetzte Name.", "Sie blüht den ganzen Sommer lang mit rosa Trichterblüten und verträgt Hitze und Trockenheit gut."]
+  },
+  "Cladrastis": {
+    "art": "Cladrastis kentukea", "beiname": "Gelbholz",
+    "herkunft": "Südosten der USA", "hoehe": "bis 10–15 m", "herbst": ["Goldgelb", "#B8901A"],
+    "wusstest": ["Frisch geschnittenes Holz ist leuchtend gelb. Früher färbte man damit Stoffe gelb.", "Seine weissen, duftenden Blütentrauben hängen wie beim Blauregen – aber oft blüht der Baum nur alle paar Jahre richtig üppig."]
+  },
+  "Elaeagnus": {
+    "art": "Elaeagnus angustifolia", "beiname": "Schmalblättrige Ölweide",
+    "herkunft": "Westasien bis Zentralasien", "hoehe": "bis 6–10 m", "herbst": ["Silbergrün, fällt fast grün ab", "#5E7A4A"],
+    "wusstest": ["Die Blätter glänzen silbrig, weil sie mit winzigen Schüppchen bedeckt sind.", "Mit der Olive und der Weide ist die Ölweide nicht verwandt, obwohl ihre Früchte wie kleine Oliven aussehen. Die Blüten duften im Frühsommer stark süss."]
+  },
+  "Eucommia": {
+    "art": "Eucommia ulmoides", "beiname": "Guttaperchabaum, Gummiulme",
+    "herkunft": "China", "hoehe": "bis 15–20 m", "herbst": ["Fällt grün ab", "#5E8A3A"],
+    "wusstest": ["Reisst man ein Blatt langsam auseinander, bleiben die Hälften an feinen Gummifäden hängen.", "Er ist die einzige noch lebende Art seiner ganzen Pflanzenfamilie. In China wird seine Rinde seit langer Zeit als Heilmittel genutzt."]
+  },
+  "Gymnocladus": {
+    "art": "Gymnocladus dioicus", "beiname": "Geweihbaum, Kentucky-Kaffeebaum", "tags": ["giftig"],
+    "herkunft": "Östliches und mittleres Nordamerika", "hoehe": "bis 15–20 m", "herbst": ["Gelb", "#B8901A"],
+    "wusstest": ["Im Winter sehen die dicken, kahlen Äste aus wie ein Hirschgeweih – daher der Name.", "Früher rösteten Siedler in Amerika die Samen als Kaffee-Ersatz. Roh sind Samen und Hülsen aber giftig."]
+  },
+  "Ilex": {
+    "art": "Ilex aquifolium", "beiname": "Stechpalme", "tags": ["giftig"],
+    "herkunft": "West- und Südeuropa, Nordafrika, Westasien", "hoehe": "bis 5–10 m, langsam", "herbst": ["Immergrün", "#2E5E3E"],
+    "wusstest": ["Nur weibliche Stechpalmen tragen die roten Beeren – sie sind für Menschen giftig, Vögel fressen sie aber gern.", "Weiter oben am Baum haben die Blätter oft keine Stacheln mehr: Dort kommen keine Tiere hin, die daran knabbern könnten."]
+  },
+  "Juniperus": {
+    "art": "Juniperus virginiana", "beiname": "Virginischer Wacholder, Bleistiftzeder",
+    "herkunft": "Östliches Nordamerika", "hoehe": "bis 10–15 m", "herbst": ["Immergrün", "#2E5E3E"],
+    "wusstest": ["Aus seinem rötlichen, duftenden Holz wurden früher die meisten Bleistifte gemacht – darum heisst er «Bleistiftzeder».", "Die blauen «Beeren» des Wacholders sind in Wirklichkeit winzige Zapfen."]
+  },
+  "Koelreuteria": {
+    "art": "Koelreuteria paniculata", "beiname": "Blasenbaum, Lampionbaum",
+    "herkunft": "China und Korea", "hoehe": "bis 8–12 m", "herbst": ["Gelb bis Orange", "#C27A1A"],
+    "wusstest": ["Seine Früchte sind papierdünne, aufgeblasene Kapseln, die wie kleine Lampions am Baum hängen.", "Er blüht mitten im Sommer leuchtend gelb, wenn die meisten anderen Bäume längst verblüht sind."]
+  },
+  "Laburnum": {
+    "art": "Laburnum × watereri", "beiname": "Edelgoldregen", "tags": ["giftig"],
+    "herkunft": "Kreuzung aus zwei Goldregen-Arten der Alpen und Südeuropas", "hoehe": "bis 5–8 m", "herbst": ["Fällt grün ab", "#5E8A3A"],
+    "wusstest": ["Im Mai hängen lange gelbe Blütentrauben herab – wie ein goldener Regen.", "Alle Teile des Goldregens sind sehr giftig, besonders die Samen in den Hülsen. Also nur anschauen, nie in den Mund nehmen!"]
+  },
+  "Liquidambar": {
+    "art": "Liquidambar styraciflua", "beiname": "Amberbaum", "tags": ["Exot"],
+    "herkunft": "Östliches Nordamerika bis Mittelamerika", "hoehe": "bis 15–25 m", "herbst": ["Orange bis Purpurrot", "#A3302E"],
+    "wusstest": ["Seine Blätter sehen aus wie Sterne und erinnern an Ahorn – doch beim Amberbaum sitzen sie abwechselnd am Zweig, beim Ahorn immer paarweise gegenüber.", "Die Früchte sind stachelige Kugeln, die oft den ganzen Winter am Baum hängen. Der Name kommt vom duftenden, bernsteinfarbenen Harz."]
+  },
+  "Maclura": {
+    "art": "Maclura pomifera", "beiname": "Osagedorn, Osage-Orange", "tags": ["Exot"],
+    "herkunft": "Südliche USA (Texas, Oklahoma, Arkansas)", "hoehe": "bis 10–15 m", "herbst": ["Gelb", "#B8901A"],
+    "wusstest": ["Seine Früchte sind grüne, runzlige Kugeln so gross wie eine Grapefruit – sie sehen fast aus wie ein Gehirn. Essen kann man sie aber nicht.", "Das Volk der Osage baute aus dem harten, biegsamen Holz Bogen. Später pflanzten Farmer dornige Hecken aus Osagedorn als Zäune für ihr Vieh."]
+  },
+  "Mespilus": {
+    "art": "Mespilus germanica", "beiname": "Mispel", "tags": ["Obst"],
+    "herkunft": "Südosteuropa und Südwestasien", "hoehe": "bis 4–6 m", "herbst": ["Gelb bis Rotbraun", "#9A4A22"],
+    "wusstest": ["Frisch vom Baum sind Mispeln steinhart und sauer. Erst wenn sie nach dem Frost braun und weich werden («teig»), schmecken sie süss.", "An der Spitze jeder Frucht sitzt ein Kranz aus fünf Kelchblättern – darum sieht die Mispel aus wie eine kleine Krone."]
+  },
+  "Morus": {
+    "art": "Morus alba", "beiname": "Weisser Maulbeerbaum", "tags": ["Obst"],
+    "herkunft": "China", "hoehe": "bis 10–15 m", "herbst": ["Gelb", "#B8901A"],
+    "wusstest": ["Die Raupen des Seidenspinners fressen fast nur Maulbeerblätter. Aus ihren Kokons wird seit Jahrtausenden Seide gewonnen.", "Am selben Baum können ganz verschieden geformte Blätter wachsen: ungeteilte und solche mit tiefen Lappen. Die süssen Früchte sind weiss, rosa oder fast schwarz."]
+  },
+  "Nothofagus": {
+    "art": "Nothofagus antarctica", "beiname": "Antarktische Scheinbuche", "tags": ["Exot"],
+    "herkunft": "Südliches Südamerika (Chile, Argentinien, Feuerland)", "hoehe": "bis 8–15 m", "herbst": ["Gelb bis Orange", "#C0701E"],
+    "wusstest": ["Sie wächst bis nach Feuerland – in den südlichsten Wäldern der Welt.", "In der Antarktis hat man versteinerte Scheinbuchen gefunden. Das zeigt: Früher war es dort warm, und Südamerika, Australien und die Antarktis hingen zusammen."]
+  },
+  "Nyssa": {
+    "art": "Nyssa sylvatica", "beiname": "Wald-Tupelobaum", "tags": ["Exot"],
+    "herkunft": "Östliches Nordamerika", "hoehe": "bis 15–20 m", "herbst": ["Leuchtend rot", "#B23A2E"],
+    "wusstest": ["Der Tupelobaum gehört zu den ersten Bäumen, die sich im Herbst feuerrot färben – oft schon im September.", "Benannt ist er nach Nyssa, einer Wassernymphe aus den griechischen Sagen, weil viele seiner Verwandten in Sümpfen wachsen."]
+  },
+  "Ostrya": {
+    "art": "Ostrya carpinifolia", "beiname": "Hopfenbuche",
+    "herkunft": "Südeuropa (auch Tessin) und Kleinasien", "hoehe": "bis 15–20 m", "herbst": ["Gelb", "#B8901A"],
+    "wusstest": ["Ihre hellen Fruchtstände sehen aus wie Hopfendolden – daher der Name.", "In der Schweiz wächst die Hopfenbuche wild an den warmen Hängen im Tessin."]
+  },
+  "Parrotia": {
+    "art": "Parrotia persica", "beiname": "Eisenholzbaum, Parrotie", "tags": ["Exot"],
+    "herkunft": "Nordiran und Kaukasus", "hoehe": "bis 8–12 m", "herbst": ["Gelb, Orange bis Rot", "#C24A2A"],
+    "wusstest": ["Er blüht schon im Spätwinter: Statt Blütenblättern leuchten winzige rote Staubblätter an den kahlen Zweigen.", "Sein Holz ist sehr hart und schwer – darum heisst er Eisenholzbaum. Benannt ist er nach Friedrich Parrot, der 1829 als Erster den Berg Ararat bestieg."]
+  },
+  "Phellodendron": {
+    "art": "Phellodendron amurense", "beiname": "Amur-Korkbaum", "tags": ["Exot"],
+    "herkunft": "Nordostasien (Amurgebiet, Nordchina, Korea, Japan)", "hoehe": "bis 10–15 m", "herbst": ["Gelb", "#B8901A"],
+    "wusstest": ["Seine Rinde ist dick und korkig – man kann sie mit dem Finger leicht eindrücken.", "Unter der Korkschicht ist die Rinde leuchtend gelb. Zerriebene Blätter duften würzig, denn der Baum ist mit Zitrone und Orange verwandt."]
+  },
+  "Pseudolarix": {
+    "art": "Pseudolarix amabilis", "beiname": "Goldlärche", "tags": ["Exot"],
+    "herkunft": "Ostchina", "hoehe": "bis 15–20 m, langsam", "herbst": ["Goldgelb", "#B0820F"],
+    "wusstest": ["Sie ist ein Nadelbaum, der im Herbst seine Nadeln verliert – vorher färben sie sich leuchtend goldgelb.", "Trotz ihres Namens ist sie keine echte Lärche. Ihre Zapfen zerfallen schon am Baum in einzelne Schuppen."]
+  },
+  "Pseudotsuga": {
+    "art": "Pseudotsuga menziesii", "beiname": "Douglasie",
+    "herkunft": "Westliches Nordamerika", "hoehe": "bis 30–50 m", "herbst": ["Immergrün", "#2E5E3E"],
+    "wusstest": ["Aus jeder Zapfenschuppe schaut ein dreizipfliges Blättchen heraus. Eine Sage erzählt, das seien die Hinterbeine und Schwänze von Mäusen, die sich bei einem Waldbrand im Zapfen versteckt haben.", "In ihrer Heimat gehört sie zu den höchsten Bäumen der Welt. Zerriebene Nadeln duften nach Orange."]
+  },
+  "Pterocarya": {
+    "art": "Pterocarya fraxinifolia", "beiname": "Kaukasische Flügelnuss", "tags": ["Exot"],
+    "herkunft": "Kaukasus und Nordiran", "hoehe": "bis 20–25 m", "herbst": ["Gelb", "#B8901A"],
+    "wusstest": ["Im Sommer hängen lange grüne Fruchtketten wie Girlanden am Baum. Jede kleine Nuss hat zwei Flügel.", "Die Flügelnuss ist eine Verwandte der Walnuss und bildet oft viele neue Schösslinge aus den Wurzeln."]
+  },
+  "Rhus": {
+    "art": "Rhus typhina", "beiname": "Essigbaum, Hirschkolbensumach", "tags": ["Exot"],
+    "herkunft": "Östliches Nordamerika", "hoehe": "bis 4–6 m", "herbst": ["Leuchtend orange bis rot", "#C2401F"],
+    "wusstest": ["Seine jungen Zweige sind samtig behaart wie ein frisches Hirschgeweih – daher der Name Hirschkolbensumach.", "Die roten, kolbenförmigen Fruchtstände schmecken sauer. Der Milchsaft kann aber die Haut reizen."]
+  },
+  "Sciadopitys": {
+    "art": "Sciadopitys verticillata", "beiname": "Schirmtanne", "tags": ["lebendes Fossil"],
+    "herkunft": "Japan", "hoehe": "bis 10–15 m, sehr langsam", "herbst": ["Immergrün", "#2E5E3E"],
+    "wusstest": ["Ihre langen, glänzenden Nadeln stehen in Quirlen wie die Speichen eines Regenschirms.", "Sie ist die einzige noch lebende Art ihrer Pflanzenfamilie. Ihre Vorfahren wuchsen schon zur Zeit der Dinosaurier."]
+  },
+  "Sequoia": {
+    "art": "Sequoia sempervirens", "beiname": "Küstenmammutbaum", "tags": ["Rekord"],
+    "herkunft": "Küste Kaliforniens und Südoregons", "hoehe": "bis 20–30 m (in der Heimat über 100 m)", "herbst": ["Immergrün", "#2E5E3E"],
+    "wusstest": ["Der Küstenmammutbaum ist der höchste Baum der Welt: Der Rekordhalter in Kalifornien misst über 115 Meter.", "Seine rotbraune Rinde ist weich wie ein Schwamm und schützt den Baum vor Waldbränden. Wird er gefällt, treibt er aus dem Stumpf neu aus."]
+  },
+  "Sorbopyrus": {
+    "art": "× Sorbopyrus auricularis", "beiname": "Hagebuttenbirne, Bollwiller Birne", "tags": ["Obst"],
+    "herkunft": "Kreuzung aus Birne und Mehlbeere, entstanden in Europa", "hoehe": "bis 8–15 m", "herbst": ["Gelb", "#B8901A"],
+    "wusstest": ["Sie ist ein seltener Mischling aus zwei verschiedenen Baumgattungen: der Birne und der Mehlbeere.", "Bekannt wurde sie vor rund 400 Jahren im elsässischen Bollwiller. Ihre kleinen, birnenähnlichen Früchte sind essbar."]
+  },
+  "Tetradium": {
+    "art": "Tetradium daniellii", "beiname": "Samthaarige Stinkesche, Bienenbaum", "tags": ["Exot"],
+    "herkunft": "Nordchina und Korea", "hoehe": "bis 10–15 m", "herbst": ["Gelb", "#B8901A"],
+    "wusstest": ["Er blüht im Hochsommer, wenn sonst kaum noch etwas blüht – dann summt der ganze Baum vor Bienen. Darum heisst er auch Bienenbaum.", "Zerriebene Blätter riechen streng. Der Baum ist mit Zitrone und Orange verwandt."]
+  },
+  "Thuja": {
+    "art": "Thuja occidentalis", "beiname": "Abendländischer Lebensbaum, Thuja", "tags": ["giftig"],
+    "herkunft": "Östliches Nordamerika", "hoehe": "bis 10–15 m", "herbst": ["Immergrün", "#2E5E3E"],
+    "wusstest": ["Der Name «Lebensbaum» geht wohl auf französische Seefahrer zurück: Im 16. Jahrhundert soll ein Tee aus einem Nadelbaum in Kanada kranke Matrosen geheilt haben.", "Thuja ist eine beliebte Heckenpflanze – aber alle Teile sind giftig. Also nie daran knabbern!"]
+  },
+  "Thujopsis": {
+    "art": "Thujopsis dolabrata", "beiname": "Hibalebensbaum", "tags": ["Exot"],
+    "herkunft": "Japan", "hoehe": "bis 10–15 m, langsam", "herbst": ["Immergrün", "#2E5E3E"],
+    "wusstest": ["Dreht man einen Zweig um, sieht man auf der Unterseite breite, schneeweisse Wachsflecken.", "In Japan schätzt man sein duftendes Holz, weil es kaum fault – es wird zum Beispiel für Tempel und Badewannen verwendet."]
+  },
+  "Tsuga": {
+    "art": "Tsuga canadensis", "beiname": "Kanadische Hemlocktanne", "tags": ["Exot"],
+    "herkunft": "Östliches Nordamerika", "hoehe": "bis 15–25 m", "herbst": ["Immergrün", "#2E5E3E"],
+    "wusstest": ["Die Spitze der Hemlocktanne neigt sich immer etwas zur Seite, als würde der Baum nicken.", "«Hemlock» heisst auf Englisch Schierling. Zerriebene Nadeln sollen ähnlich riechen – giftig ist der Baum aber nicht. Seine Zapfen sind nur etwa 2 cm klein."]
+  },
+  "Xanthocyparis": {
+    "art": "Xanthocyparis nootkatensis", "beiname": "Nootka-Scheinzypresse", "tags": ["Exot"],
+    "herkunft": "Westküste Nordamerikas (Alaska bis Oregon)", "hoehe": "bis 15–25 m", "herbst": ["Immergrün", "#2E5E3E"],
+    "wusstest": ["Ihre Zweige hängen schlaff herab, als wären sie nass. Der Name stammt vom Nootka-Sund an der Westküste Kanadas.", "Ihr Holz ist gelblich – «xantho» heisst auf Griechisch gelb. In ihrer Heimat können diese Bäume über 1000 Jahre alt werden."]
   }
 }
