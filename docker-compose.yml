@@ -2,7 +2,8 @@ name: baumjaeger
 
 services:
   web:
-    image: caddy:2-alpine
+    build: .
+    image: ghcr.io/seals187/baumjaeger:${BAUMJAEGER_VERSION:-latest}
     restart: unless-stopped
     ports:
       - "${HTTP_PORT:-80}:80"
@@ -11,8 +12,6 @@ services:
     environment:
       SITE_ADDRESS: ${SITE_ADDRESS:-:80}
     volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - ./site:/srv/site:ro
       - data:/srv/data:ro
       - caddy_data:/data
       - caddy_config:/config
@@ -27,7 +26,7 @@ services:
 
   sync:
     build: ./sync
-    image: baumjaeger-sync
+    image: ghcr.io/seals187/baumjaeger-sync:${BAUMJAEGER_VERSION:-latest}
     restart: unless-stopped
     environment:
       CONTACT_EMAIL: ${CONTACT_EMAIL:-}

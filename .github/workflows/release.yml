@@ -1,0 +1,70 @@
+# GitHub-Release für jeden Versions-Tag, mit den Notizen aus dem passenden Abschnitt in CHANGELOG.md.
+#
+#   git tag v0.0.1 && git push origin v0.0.1   ->  Release "Baumjäger 0.0.1"
+#
+# Für einen bestehenden Tag: Actions → Release → Run workflow → Tag eingeben.
+# Ein erneuter Lauf aktualisiert die Notizen eines bestehenden Releases.
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Bestehender Tag, z. B. v0.0.1'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Version bestimmen
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          tag="${INPUT_TAG:-$GITHUB_REF_NAME}"
+          [[ "$tag" == v* ]] || tag="v$tag"
+          if ! [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Ungültiger Tag '$tag' (erwartet z. B. v0.0.1)"; exit 1
+          fi
+          if ! git rev-parse -q --verify "refs/tags/$tag" > /dev/null; then
+            echo "::error::Tag '$tag' existiert nicht"; exit 1
+          fi
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          echo "VERSION=${tag#v}" >> "$GITHUB_ENV"
+
+      - name: Notizen aus CHANGELOG.md
+        run: |
+          awk -v ver="$VERSION" '
+            /^## \[/ { if (found) exit; if (index($0, "## [" ver "]") == 1) { found = 1; next } }
+            /^\[[^]]+\]: / { if (found) exit }
+            found { print }
+          ' CHANGELOG.md | sed -e '/./,$!d' > notes.md
+          if [ ! -s notes.md ]; then
+            echo "::warning::Kein Abschnitt für $VERSION in CHANGELOG.md"
+            echo "Siehe [CHANGELOG.md](CHANGELOG.md)." > notes.md
+          fi
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          # shellcheck disable=SC2016  # Backticks sind Markdown
+          printf '\n### Docker-Images\n\n```bash\ndocker pull ghcr.io/%s/baumjaeger:%s\ndocker pull ghcr.io/%s/baumjaeger-sync:%s\n```\n' "$owner" "$VERSION" "$owner" "$VERSION" >> notes.md
+          cat notes.md
+
+      - name: Release erstellen oder aktualisieren
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=()
+          [[ "$VERSION" == *-* ]] && flags+=(--prerelease)
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release edit "$TAG" --title "Baumjäger $VERSION" --notes-file notes.md
+          else
+            gh release create "$TAG" --verify-tag --title "Baumjäger $VERSION" --notes-file notes.md "${flags[@]}"
+          fi

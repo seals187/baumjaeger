@@ -2,9 +2,9 @@
 
 **Baumjäger** zeigt alle rund 24'000 städtischen Bäume von Bern auf einer swisstopo-Karte und macht daraus eine Entdeckungstour für Familien und Schulklassen: Bäume anklicken, Gattungen erjagen und im **Baum-Pass** sammeln („Du hast 23 von 84 Baumgattungen erjagt“).
 
-- **Karte:** alle Stadtbäume, Filter (Laub, Nadel, Obst, seltene Gattungen), Suche nach Baum oder Strasse, Infokarte mit Quartier und „+ In den Pass“
+- **Karte:** alle Stadtbäume, Filter (Laub, Nadel, Obst, seltene Gattungen), Suche nach Baum oder Strasse, Baumart aus einer Liste wählen, Infokarte mit Quartier und „+ In den Pass“
 - **Jagd:** vier Missionen in Berner Quartieren mit je vier Zielen und einem Geheimbaum, Abzeichen, Teilen
-- **Baumarten:** alle 84 Gattungen, Steckbrief mit Artfoto, Luftbild, „Blatt & Merkmale“ (Blattfoto, Erkennungsmerkmale, „Nicht verwechseln“), „Wusstest du?“ und „Kurios im Kataster“
+- **Baumarten:** alle 84 Gattungen, Steckbrief mit Artfoto, Luftbild, „Blatt & Merkmale“ (Blattfoto, Erkennungsmerkmale, „Durchs Jahr“, Blüte/Frucht/Rinde/Wuchs, „Nicht verwechseln“, Bestimmungs-Quiz), „Wusstest du?“ und „Kurios im Kataster“
 - **Geschichten:** Baum des Monats, Bern in Zahlen, Artikel, Arbeitsblatt für Schulklassen zum Ausdrucken
 - **Pollen-Radar:** Birke, Hasel, Erle, Esche, Platane mit Dichte im Umkreis von 500 m und Blütezeit-Kalender
 - **Baum-Pass:** Fortschritt, Abzeichen, eigene Beweisfotos – bleibt nur auf deinem Gerät
@@ -20,8 +20,13 @@ Voraussetzung: Docker mit Compose.
 git clone https://github.com/seals187/baumjaeger.git
 cd baumjaeger
 cp .env.example .env      # Werte anpassen, siehe unten
+docker compose pull       # fertige Images von ghcr.io holen
 docker compose up -d
 ```
+
+Die Images `ghcr.io/seals187/baumjaeger` (Web) und `ghcr.io/seals187/baumjaeger-sync` gibt es für linux/amd64 und linux/arm64. Ohne `pull` baut Compose sie aus dem Quellcode.
+
+Aktualisieren: `docker compose pull && docker compose up -d`.
 
 Danach `http://localhost` öffnen. Beim ersten Start holt der `sync`-Container die Baumdaten (etwa 1 Minute). Bis dahin zeigt die Seite einen Hinweis.
 
@@ -39,13 +44,14 @@ sh redeploy.sh               # oder: sh redeploy.sh --reset-data
 | `SITE_ADDRESS`  | `:80` für lokalen Betrieb, oder eine Domain (z. B. `baumjaeger.example.ch`) für automatisches HTTPS | `:80`    |
 | `HTTP_PORT`     | Host-Port für HTTP                                                                              | `80`     |
 | `HTTPS_PORT`    | Host-Port für HTTPS                                                                             | `443`    |
+| `BAUMJAEGER_VERSION` | Version der Docker-Images (`0.0.1`, `latest`, `edge`)                                  | `latest` |
 | `SYNC_HOUR`     | Stunde des täglichen Abrufs (Europe/Zurich)                                                     | `4`      |
 
 ## Aufbau
 
 ```
 docker compose
-├── web   – caddy:2-alpine: liefert ./site und das Volume "data" (zstd/gzip, CSP, Caching)
+├── web   – caddy:2-alpine mit ./site und Caddyfile im Image: liefert die App und das Volume "data" (zstd/gzip, CSP, Caching)
 └── sync  – python:3-alpine, nur Standardbibliothek: holt die Baumdaten beim Start
             und täglich um 04:00, ordnet jedem Baum ein Quartier zu und
             schreibt /data/trees.geojson und meta.json (atomar)
@@ -68,6 +74,8 @@ tools/fetch_photos.py         einmaliges Holen der Artfotos
 tools/fetch_leaves.py         einmaliges Holen der Blattfotos
 tools/check_missions.py       prüft, ob alle Missionsziele im Gebiet vorkommen
 tests/e2e.py                  End-to-End-Test (Playwright), Desktop und Handy
+Dockerfile, sync/Dockerfile   Images baumjaeger und baumjaeger-sync
+.github/workflows/            Images nach ghcr.io (docker.yml), GitHub-Release (release.yml)
 ```
 
 Der sync-Job prüft, dass die Anzahl der Bäume mit `returnCountOnly` übereinstimmt und alle Koordinaten in Bern liegen. Schlägt der Abruf fehl, bleibt die alte `trees.geojson` bestehen. Die Gattungsbezeichnungen der Stadt werden vereinheitlicht (z. B. „Prunus Kultursorte“ → *Prunus*, „Malus-Hybriden“ → *Malus*). Begriffe stehen in [GLOSSARY.md](GLOSSARY.md).
@@ -85,7 +93,7 @@ docker run --rm --add-host=host.docker.internal:host-gateway -v "$PWD:/w" -w /w 
 
 Steckbrief-Texte (`steckbriefe.json`) gibt es für die 30 häufigsten Gattungen und alle Missionsziele; andere Gattungen bekommen automatische Texte aus den Daten. Baum des Monats und Artikel stehen in `geschichten.json`.
 
-`merkmale.json` legt für jede Gattung die Leitart fest (die in Bern häufigste Art) und enthält die Merkmale und „Nicht verwechseln“ für den Abschnitt „Blatt & Merkmale“. Gattungen ohne Merkmale zeigen dort nur das Blattfoto.
+`merkmale.json` legt für jede Gattung die Leitart fest (die in Bern häufigste Art) und enthält für den Abschnitt „Blatt & Merkmale“ die Merkmale, die Zeitleiste „Durchs Jahr“ (`jahr`: Monate 1–12, `.5` = Monatsmitte), die Kacheln Blüte/Frucht/Rinde/Wuchs (`mehr`) und „Nicht verwechseln“. Das Bestimmungs-Quiz braucht keine eigenen Daten: es nimmt die Blattfotos der Gattung, ihrer Verwechslung und einer häufigen Gattung vom selben Typ.
 
 ### Test
 
@@ -106,6 +114,16 @@ docker run --rm -v "$PWD:/w" -w /w python:3-alpine sh -c "pip install -q pillow 
 `--force` holt alles neu, `--only Acer,Tilia` nur einzelne Gattungen. Ungeeignete Bilder lassen sich in `OVERRIDES` im Skript durch einen festen Commons-Dateinamen ersetzen.
 
 Blattfotos holt `tools/fetch_leaves.py`, gleich aufgerufen. Mit `--kandidaten <ordner>` legt es pro Gattung bis zu sechs Kandidaten als Kontaktbogen ab; die gewählten Dateinamen gehören in `OVERRIDES`.
+
+### Release
+
+Neue Version in `CHANGELOG.md` eintragen, dann taggen:
+
+```sh
+git tag v0.0.2 && git push origin v0.0.2
+```
+
+Der Workflow „Container-Images“ baut beide Images (amd64, arm64) und veröffentlicht sie als `:0.0.2`, `:0.0` und `:latest`. Jeder Push auf main erscheint als `:edge`. Der Workflow „Release“ erstellt das GitHub-Release mit den Notizen aus `CHANGELOG.md`.
 
 ## Datenschutz
 

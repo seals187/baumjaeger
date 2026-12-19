@@ -1,0 +1,5 @@
+*
+!Caddyfile
+!site/
+site/data/trees.geojson
+site/data/meta.json
