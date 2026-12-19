@@ -6,9 +6,10 @@ Ergebnis: site/img/species/<gattung>.webp (max. 800 px breit) und site/data/phot
 
 Aufruf (ohne lokales Python), im Projektordner:
   docker run --rm -v "$PWD:/w" -w /w python:3-alpine sh -c "pip install -q pillow && python tools/fetch_photos.py"
-Optionen: --force (alles neu holen), --only Acer,Tilia
+Optionen: --force (alles neu holen), --only Acer,Tilia, --stamp (nur Fingerabdrücke ?v= neu berechnen)
 """
 
+import hashlib
 import html
 import io
 import json
@@ -167,6 +168,13 @@ def recompress():
             print(f"{f}: {os.path.getsize(p) // 1000} KB")
 
 
+def stamp(photos):
+    """Kurzer Fingerabdruck pro Bild: die App hängt ihn als ?v= an, damit Browser geänderte Bilder sofort neu laden."""
+    for p in photos.values():
+        with open(os.path.join(ROOT, "site", p["file"]), "rb") as fh:
+            p["v"] = hashlib.sha1(fh.read()).hexdigest()[:8]
+
+
 def license_ok(lic):
     return bool(ALLOWED.match(lic)) and not FORBIDDEN.search(lic)
 
@@ -174,6 +182,11 @@ def license_ok(lic):
 def main():
     if "--recompress" in sys.argv:
         recompress()
+    if "--recompress" in sys.argv or "--stamp" in sys.argv:
+        photos = json.load(open(OUT_JSON, encoding="utf-8"))
+        stamp(photos)
+        with open(OUT_JSON, "w", encoding="utf-8") as fh:
+            json.dump(dict(sorted(photos.items())), fh, ensure_ascii=False, indent=1)
         return
     force = "--force" in sys.argv
     only = None
@@ -212,6 +225,7 @@ def main():
             print(f"   ok: {info['license']} / {info['author'][:50]}")
         except Exception as e:  # noqa: BLE001
             print(f"   Fehler: {e}")
+    stamp(photos)
     with open(OUT_JSON, "w", encoding="utf-8") as fh:
         json.dump(dict(sorted(photos.items())), fh, ensure_ascii=False, indent=1)
     total = sum(os.path.getsize(os.path.join(IMG_DIR, f)) for f in os.listdir(IMG_DIR))

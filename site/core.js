@@ -205,7 +205,7 @@ export function photoFigure(g, { cls = '', caption = true } = {}) {
   const p = S.photos[g];
   if (!p) return h('figure', { class: `photo ${cls}` }, h('div', { class: 'placeholder' }, treeIcon(), h('span', {}, 'Noch kein Foto')));
   return h('figure', { class: `photo ${cls}` },
-    h('img', { src: p.file, alt: `So sieht ${deName(g)} aus`, loading: 'lazy', decoding: 'async', width: p.w, height: p.h }),
+    h('img', { src: p.v ? `${p.file}?v=${p.v}` : p.file, alt: `So sieht ${deName(g)} aus`, loading: 'lazy', decoding: 'async', width: p.w, height: p.h }),
     caption ? h('figcaption', {}, 'Foto: ', ext(p.source, p.author), ', ', p.licenseUrl ? ext(p.licenseUrl, p.license) : p.license, ', Wikimedia Commons') : null);
 }
 export function treeIcon() {
