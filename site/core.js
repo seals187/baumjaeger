@@ -229,3 +229,21 @@ export function aerial([lon, lat], { z = 19, label = 'Luftbild um den Baum' } = 
   requestAnimationFrame(place);
   return box;
 }
+
+// ---------- Hell / Dunkel (theme.js setzt data-theme, hier nur die Bedienung) ----------
+export const THEMES = [['auto', 'Automatisch'], ['light', 'Hell'], ['dark', 'Dunkel']];
+const THEME_ICONS = {
+  auto: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2v16a8 8 0 0 1 0-16Z',
+  light: 'M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm-1-6h2v3h-2V1Zm0 19h2v3h-2v-3ZM1 11h3v2H1v-2Zm19 0h3v2h-3v-2ZM4.2 2.8l2.1 2.1-1.4 1.4-2.1-2.1 1.4-1.4Zm13.4 13.4 2.1 2.1-1.4 1.4-2.1-2.1 1.4-1.4ZM2.8 19.8l2.1-2.1 1.4 1.4-2.1 2.1-1.4-1.4ZM16.2 6.3l2.1-2.1 1.4 1.4-2.1 2.1-1.4-1.4Z',
+  dark: 'M21 14.5A9 9 0 0 1 9.5 3a9 9 0 1 0 11.5 11.5Z',
+};
+export const themePref = () => window.bjTheme?.get() || 'auto';
+export const setTheme = (v) => window.bjTheme?.set(v);
+export function themeIcon(p = themePref()) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', THEME_ICONS[p] || THEME_ICONS.auto); svg.append(path);
+  return svg;
+}
+export const themeLabel = (p = themePref()) => (THEMES.find(([k]) => k === p) || THEMES[0])[1];

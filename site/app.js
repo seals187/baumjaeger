@@ -2,7 +2,7 @@
 // MapLibre GL JS liegt unter vendor/ und ist als globales `maplibregl` geladen.
 import {
   $, h, fill, fmt, S, deName, indexTrees, toast, caughtCount, genusFromSlug, isMobile, missionTargets, foundCount, mState, badges, badgeRow,
-  missionById, S as state, jagd, saveJagd,
+  missionById, S as state, jagd, saveJagd, THEMES, themePref, setTheme, themeIcon, themeLabel,
 } from './core.js';
 import { initMap, addLayers, map, setCatchHandler, openPopup, closePopup, setAerial, locate, resize } from './map.js';
 import { renderKarte, renderJagd, enterJagd, renderPollen, onMapMove } from './views.js';
@@ -12,6 +12,17 @@ import { photoStore, shrinkImage } from './photos.js';
 let mapReady;
 const SECTION = { karte: 'karte', jagd: 'jagd', pollen: 'pollen', baumarten: 'baumarten', baum: 'baumarten', geschichten: 'geschichten', arbeitsblatt: 'geschichten', pass: 'pass', mehr: 'mehr', ueber: 'mehr' };
 const TAB = { karte: 'karte', jagd: 'jagd', pass: 'pass' };
+
+function updateThemeButton() {
+  const b = $('#btn-theme'), p = themePref();
+  fill(b, themeIcon(p));
+  b.setAttribute('aria-label', `Darstellung: ${themeLabel(p)} (wechseln)`);
+  b.title = `Darstellung: ${themeLabel(p)}`;
+}
+function cycleTheme() {
+  const keys = THEMES.map(([k]) => k);
+  setTheme(keys[(keys.indexOf(themePref()) + 1) % keys.length]);
+}
 
 function updateHeader() {
   $('#passcount').textContent = `${caughtCount()}/${S.genera.length}`;
@@ -140,6 +151,9 @@ async function main() {
   });
 
   setCatchHandler(onCatch);
+  updateThemeButton();
+  $('#btn-theme').addEventListener('click', cycleTheme);
+  document.addEventListener('bj:theme', () => { updateThemeButton(); if (location.hash === '#/mehr') renderMehr(); });
   $('#photo-input').addEventListener('change', onPhotoChosen);
   document.addEventListener('bj:changed', updateHeader);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#popup').hidden) closePopup(); });

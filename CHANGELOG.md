@@ -2,6 +2,12 @@
 
 Alle wichtigen Änderungen an Baumjäger. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.0.4] - 2026-12-19
+
+### Neu
+
+- Hell/Dunkel-Modus für die ganze App: „Automatisch“ (Einstellung des Geräts), „Hell“ oder „Dunkel“, umschaltbar in der Kopfzeile und unter „Mehr“. Die Karte und das gedruckte Arbeitsblatt bleiben hell.
+
 ## [0.0.3] - 2026-12-19
 
 ### Neu

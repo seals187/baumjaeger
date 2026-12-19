@@ -2,6 +2,7 @@
 import {
   $, h, fill, fmt, fmtDate, fold, S, deName, yearText, quartier, plainArt, slug, photoFigure, aerial, treeIcon, ext, link,
   pass, caughtCount, badges, badgeRow, kuriositaeten, topQuartier, showcaseTree, treesOf, RARE_LIMIT, TYPES, toast, resetAll, dist, CONIFERS,
+  THEMES, themePref, setTheme,
 } from './core.js';
 import { renderCatch } from './map.js';
 import { photoStore } from './photos.js';
@@ -349,7 +350,11 @@ export function renderMehr() {
       item('#/baumarten', 'Baumarten', `Alle ${S.genera.length} Gattungen mit Steckbrief`),
       item('#/geschichten', 'Geschichten', 'Baum des Monats, Bern in Zahlen, für Schulen'),
       item('#/pollen', 'Pollen-Radar', 'Wo stehen Birken, Haseln und Co.?'),
-      item('#/ueber', 'Über Baumjäger', 'Quellen, Lizenzen, Datenschutz')));
+      item('#/ueber', 'Über Baumjäger', 'Quellen, Lizenzen, Datenschutz')),
+    card('', h('h2', { id: 'theme-h' }, 'Darstellung'),
+      h('div', { class: 'chips theme-choice', role: 'group', 'aria-labelledby': 'theme-h' },
+        THEMES.map(([k, label]) => h('button', { type: 'button', class: 'chip', 'aria-pressed': String(themePref() === k), onclick: () => setTheme(k) }, label))),
+      h('p', { class: 'muted small' }, '«Automatisch» folgt der Einstellung deines Geräts. Die Karte bleibt immer hell.')));
 }
 export function renderUeber() {
   fill(page(), h('article', { class: 'article' },

@@ -65,6 +65,7 @@ site/
 ├── map.js, views.js          Karte und die Ansichten Karte, Jagd, Pollen-Radar
 ├── pages.js, leaves.js       Steckbrief, Baumarten, Pass, Geschichten, Blattformen
 ├── photos.js                 Beweisfotos (IndexedDB)
+├── theme.js                  Hell/Dunkel (vor dem ersten Zeichnen)
 ├── vendor/                   MapLibre GL JS 5.24.2 (lokal, kein CDN)
 ├── img/species/              Artfotos (WebP, max. 800 px)
 ├── img/leaf/                 Blattfotos der Leitart (WebP, max. 600 px)
