@@ -1,8 +1,9 @@
+# Betrieb mit den fertigen Images von ghcr.io: docker compose pull && docker compose up -d
+# Entwicklung (aus dem Quellcode bauen): sh redeploy.sh, siehe docker-compose.dev.yml
 name: baumjaeger
 
 services:
   web:
-    build: .
     image: ghcr.io/seals187/baumjaeger:${BAUMJAEGER_VERSION:-latest}
     restart: unless-stopped
     ports:
@@ -26,7 +27,6 @@ services:
       start_period: 10s
 
   sync:
-    build: ./sync
     image: ghcr.io/seals187/baumjaeger-sync:${BAUMJAEGER_VERSION:-latest}
     restart: unless-stopped
     environment:
@@ -44,7 +44,6 @@ services:
       start_period: 180s
 
   identify:
-    build: ./identify
     image: ghcr.io/seals187/baumjaeger-identify:${BAUMJAEGER_VERSION:-latest}
     restart: unless-stopped
     # Nur im internen Netz erreichbar; Caddy leitet /api/identify* weiter.

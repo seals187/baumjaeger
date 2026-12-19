@@ -2,6 +2,12 @@
 
 Alle wichtigen Änderungen an Baumjäger. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [Semantic Versioning](https://semver.org/lang/de/).
 
+## [Unreleased]
+
+### Geändert
+
+- `docker-compose.yml` enthält nur noch die fertigen Images von ghcr.io und lässt sich so direkt auf einen Server kopieren. Das Bauen aus dem Quellcode steht in `docker-compose.dev.yml` (nutzt `redeploy.sh`).
+
 ## [0.0.5] - 2026-12-19
 
 ### Neu

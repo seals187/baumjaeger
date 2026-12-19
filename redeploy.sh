@@ -1,9 +1,12 @@
 #!/bin/sh
-# Baut und startet Baumjäger neu und räumt alte Container/Images dieses Projekts auf.
+# Baut Baumjäger aus dem Quellcode und startet es neu und räumt alte Container/Images dieses Projekts auf.
 # Das Datenvolume bleibt erhalten (sonst muss der sync-Job alles neu holen).
 # Mit "--reset-data" wird auch das Datenvolume gelöscht.
 set -e
 cd "$(dirname "$0")"
+# Aus dem Quellcode bauen (docker-compose.dev.yml ergänzt build:)
+export COMPOSE_PATH_SEPARATOR=:
+export COMPOSE_FILE=docker-compose.yml:docker-compose.dev.yml
 [ -f .env ] || cp .env.example .env
 
 if [ "$1" = "--reset-data" ]; then

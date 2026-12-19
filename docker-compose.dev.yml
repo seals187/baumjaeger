@@ -1,0 +1,10 @@
+# Nur für die Entwicklung: baut die Images aus dem Quellcode statt sie von ghcr.io zu holen.
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+# redeploy.sh verwendet beide Dateien. Auf einem Server genügt docker-compose.yml.
+services:
+  web:
+    build: .
+  sync:
+    build: ./sync
+  identify:
+    build: ./identify

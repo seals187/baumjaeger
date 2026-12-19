@@ -24,13 +24,13 @@ docker compose pull       # fertige Images von ghcr.io holen
 docker compose up -d
 ```
 
-Die Images `ghcr.io/seals187/baumjaeger` (Web) und `ghcr.io/seals187/baumjaeger-sync` gibt es für linux/amd64 und linux/arm64. Ohne `pull` baut Compose sie aus dem Quellcode.
+Die Images `ghcr.io/seals187/baumjaeger` (Web), `baumjaeger-sync` und `baumjaeger-identify` gibt es für linux/amd64 und linux/arm64. Für einen Server genügen `docker-compose.yml` und `.env`, der Quellcode wird nicht gebraucht.
 
 Aktualisieren: `docker compose pull && docker compose up -d`.
 
 Danach `http://localhost` öffnen. Beim ersten Start holt der `sync`-Container die Baumdaten (etwa 1 Minute). Bis dahin zeigt die Seite einen Hinweis.
 
-Neu bauen und alte Container und Images dieses Projekts aufräumen (das Datenvolume bleibt):
+Entwicklung: aus dem Quellcode bauen (`docker-compose.dev.yml` ergänzt die `build:`-Angaben), neu starten und alte Container und Images dieses Projekts aufräumen (das Datenvolume bleibt):
 
 ```sh
 sh redeploy.sh               # oder: sh redeploy.sh --reset-data
