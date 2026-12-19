@@ -282,6 +282,11 @@ def run(pw, name, viewport, mobile):
     birken = page.evaluate("String(window.baumjaeger.state.count.get('Betula'))")
     check("Birken in Bern gesamt" in side and birken in side, f"Pollen: Birken {birken} in Bern")
     check("Dichte:" in side, "Pollen-Radar zeigt Dichte")
+    page.locator("#pollen-chips button", has_text="Alle").click()
+    side = page.locator("#radar").inner_text()
+    check("Pollenbäume in der Nähe" in side and "Birken in der Nähe" in side, "Pollen: «Alle» zeigt alle Gattungen")
+    check(page.locator("#pollen-chips button[aria-pressed=true]").inner_text() == "Alle", "Pollen: «Alle» gewählt")
+    page.locator("#pollen-chips button", has_text="Birke").click()
     check(page.evaluate("window.baumjaeger.map.getPaintProperty('trees','circle-color')") == "#C0561B", "Pollen-Bäume orange")
     shot(page, f"{name}-10-pollen")
 

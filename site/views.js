@@ -225,6 +225,8 @@ document.addEventListener('bj:position', () => { if (document.body.dataset.view 
 // ======================= Pollen-Radar =======================
 const P = { g: null };
 const pollenList = () => S.pollen?.genera || [];
+const ALL = '*'; // «Alle»: alle Pollen-Gattungen zusammen
+const pollenGenera = () => (P.g === ALL ? pollenList().map((p) => p.g) : [P.g]);
 const MONTHS = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
 function defaultPollen() {
   const m = new Date().getMonth() + 1;
@@ -245,23 +247,36 @@ function calendar() {
     })))));
 }
 function radar() {
-  const p = pollenList().find((x) => x.g === P.g);
   const c = myPos || map.getCenter().toArray();
+  const where = h('p', { class: 'eyebrow' }, myPos ? 'Um deinen Standort (500 m)' : 'Um die Kartenmitte (500 m)');
+  const locBtn = myPos ? null : h('button', { type: 'button', class: 'btn dark big', onclick: () => locate() }, '📍 Meinen Standort verwenden');
+  if (P.g === ALL) {
+    // Die Dichte-Schwellen gelten pro Gattung; bei «Alle» stattdessen die Aufteilung nach Gattung.
+    const near = new Map(pollenList().map((x) => [x.g, 0]));
+    for (const f of S.trees) if (near.has(f.properties.g) && dist(f.geometry.coordinates, c) <= 500) near.set(f.properties.g, near.get(f.properties.g) + 1);
+    const total = [...near.values()].reduce((a, b) => a + b, 0);
+    return [where,
+      h('div', { class: 'radar' }, h('span', {}, 'Pollenbäume in der Nähe'), h('strong', {}, fmt(total)), h('span', {}, `${pollenList().length} Gattungen zusammen`)),
+      h('ul', { class: 'toplist' }, [...pollenList()].sort((a, b) => near.get(b.g) - near.get(a.g) || (S.count.get(b.g) || 0) - (S.count.get(a.g) || 0)).map((x) =>
+        h('li', {}, h('button', { type: 'button', onclick: () => setPollen(x.g) }, h('span', {}, `${x.plural} in der Nähe`), h('b', {}, fmt(near.get(x.g))))))),
+      locBtn];
+  }
+  const p = pollenList().find((x) => x.g === P.g);
   const near = treesOf(P.g).filter((f) => dist(f.geometry.coordinates, c) <= 500).length;
   const d = S.pollen.dichte;
   const dichte = near >= d.hoch ? 'hoch' : near >= d.mittel ? 'mittel' : 'niedrig';
   return [
-    h('p', { class: 'eyebrow' }, myPos ? 'Um deinen Standort (500 m)' : 'Um die Kartenmitte (500 m)'),
+    where,
     h('div', { class: 'radar' }, h('span', {}, `${p.plural} in der Nähe`), h('strong', {}, fmt(near)), h('span', {}, `Dichte: ${dichte}`)),
     h('ul', { class: 'toplist' }, [...pollenList()].sort((a, b) => (S.count.get(b.g) || 0) - (S.count.get(a.g) || 0)).map((x) =>
       h('li', {}, h('button', { type: 'button', onclick: () => setPollen(x.g) }, h('span', {}, x.g === P.g ? `${x.plural} in Bern gesamt` : x.plural), h('b', {}, fmt(S.count.get(x.g) || 0)))))),
-    myPos ? null : h('button', { type: 'button', class: 'btn dark big', onclick: () => locate() }, '📍 Meinen Standort verwenden'),
+    locBtn,
   ];
 }
 function renderRadar() { const el = $('#radar'); if (el) fill(el, radar()); }
 function setPollen(g) {
   P.g = g;
-  setMode({ filter: ['==', ['get', 'g'], g], pollen: true });
+  setMode({ filter: g === ALL ? ['in', ['get', 'g'], ['literal', pollenGenera()]] : ['==', ['get', 'g'], g], pollen: true });
   for (const b of document.querySelectorAll('#pollen-chips button')) b.setAttribute('aria-pressed', String(b.dataset.g === g));
   renderRadar();
 }
@@ -270,6 +285,7 @@ export function renderPollen() {
   fill(bar(),
     h('h1', {}, 'Pollen-Radar'), h('p', { class: 'desk-only' }, 'Wo stehen die Bäume, auf die du reagierst?'),
     h('div', { class: 'chips', id: 'pollen-chips', role: 'group', 'aria-label': 'Gattung wählen' },
+      h('button', { type: 'button', class: 'chip orange', 'data-g': ALL, 'aria-pressed': 'false', onclick: () => setPollen(ALL) }, 'Alle'),
       pollenList().map((p) => h('button', { type: 'button', class: 'chip orange', 'data-g': p.g, 'aria-pressed': 'false', onclick: () => setPollen(p.g) }, deName(p.g)))));
   fill(side(),
     h('div', { id: 'radar' }),

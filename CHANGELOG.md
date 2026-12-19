@@ -2,6 +2,12 @@
 
 Alle wichtigen Änderungen an Baumjäger. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.0.5] - 2026-12-19
+
+### Neu
+
+- Pollen-Radar: Chip «Alle» zeigt alle Pollenbäume zusammen, mit der Anzahl im Umkreis von 500 m pro Gattung.
+
 ## [0.0.4] - 2026-12-19
 
 ### Neu
