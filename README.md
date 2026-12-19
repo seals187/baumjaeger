@@ -157,7 +157,7 @@ Lokal ist kein Python nötig:
 docker run --rm -v "$PWD:/w" -w /w python:3-alpine sh -c "pip install -q pillow && python tools/fetch_photos.py"
 ```
 
-`--force` holt alles neu, `--only Acer,Tilia` nur einzelne Gattungen. Ungeeignete Bilder lassen sich in `OVERRIDES` im Skript durch einen festen Commons-Dateinamen ersetzen.
+`--force` holt alles neu, `--only Acer,Tilia` nur einzelne Gattungen. Das Artfoto soll immer den ganzen Baum zeigen (kein Blatt, keine Blüte, kein Stamm). Ungeeignete Bilder lassen sich in `OVERRIDES` im Skript durch einen festen Commons-Dateinamen ersetzen.
 
 Blattfotos holt `tools/fetch_leaves.py`, gleich aufgerufen. Mit `--kandidaten <ordner>` legt es pro Gattung bis zu sechs Kandidaten als Kontaktbogen ab; die gewählten Dateinamen gehören in `OVERRIDES`.
 

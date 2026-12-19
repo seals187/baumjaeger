@@ -30,8 +30,62 @@ MAX_W = 800
 WEBP_Q = 50
 MAX_BYTES = 140_000  # pro Bild; detailreiche Fotos werden stärker komprimiert (alle zusammen < 8 MB)
 
-# Gattung -> Commons-Dateiname, wenn Wikidata P18 fehlt oder ungeeignet ist (Detail, Herbarbeleg ...).
-OVERRIDES = {}
+# Gattung -> Commons-Dateiname, wenn Wikidata P18 fehlt oder ungeeignet ist.
+# Das Artfoto soll immer den ganzen Baum zeigen (kein Blatt, keine Blüte, kein Stamm, keine Tafel).
+OVERRIDES = {
+    'Acer': 'Acer platanoides Marki 2.JPG',
+    'Ailanthus': 'Götterbaum (Ailanthus altissima).jpg',
+    'Albizia': 'Albizia pionirski park.JPG',
+    'Alnus': 'Alnus glutinosa Ząbki.JPG',
+    'Amelanchier': 'Ruhland, Grenzstr. 3, Kupfer-Felsenbirne, Herbstlaub, 02.jpg',
+    'Buxus': 'Buxus sempervirens pyramidalis 0zz.jpg',
+    'Calocedrus': 'Calocedrus decurrens Yosemite NP.jpg',
+    'Castanea': 'Castanea sativa - Anatolian sweet chestnut 04.jpg',
+    'Catalpa': 'Bergpark Wilhelmshöhe - Baum 156 2019-07-13a.JPG',
+    'Celtis': 'Bad Dürkheim Kurpark Zürgelbaum 001 2021 10 10.jpg',
+    'Cercidiphyllum': 'Cercidiphyllum japonicum Grujecznik japoński 2024-04-13 01.jpg',
+    'Chamaecyparis': "Chamaecyparis lawsoniana 'Lane' Cyprysik Lawsona 2019-06-07 01.jpg",
+    'Chitalpa': 'Kecskemét Közösségi közlekedésért dolgozók emlékfája 2025-06-29.jpg',
+    'Cladrastis': 'Bergpark Wilhelmshöhe - Baum 341e 2020-05-08 b.jpg',
+    'Cornus': "Cornus controversa 'variegata' - NBGB - IMG 4246.JPG",
+    'Crataegus': 'Crataegus - Rotdorn als Baum 1.jpg',
+    'Cryptomeria': 'Cryptomeria japonica. A Ferradura. Santiago de Compostela. Galiza 01.jpg',
+    'Cydonia': 'Cydonia oblonga Pigwa pospolita 2024-04-13 01.jpg',
+    'Eucommia': 'Eucommia ulmoides 5zz.jpg',
+    'Fraxinus': 'Fraxinus excelsior 001.jpg',
+    'Ilex': 'Ilex aquifolium dsc00823.jpg',
+    'Juniperus': 'Bergpark Wilhelmshöhe - Baum 281b 2021-07-07.JPG',
+    'Koelreuteria': 'Koelreuteria bipinnata, Morris Arboretum 01.jpg',
+    'Laburnum': 'Laburnum anagyroides am Streifberg bei Ostheim (1).jpg',
+    'Liriodendron': 'Liriodendron tulipifera 001.JPG',
+    'Maclura': 'Maclura pomifera 001.JPG',
+    'Magnolia': 'Goka Magnolia Kobus Huge Tree 2.JPG',
+    'Mespilus': 'Mespilus germanica 006.jpg',
+    'Morus': '2015 Mulberry tree in Senica SK.jpg',
+    'Nothofagus': 'Nothofagus Tierra del Fuego 2.jpg',
+    'Nyssa': 'Baden-Baden-Nyssa sylvatica-22-Tupelobaum-2013-gje.jpg',
+    'Ostrya': 'Ostrya carpinifolia JPG1a.jpg',
+    'Parrotia': '0 Parrotia persica - Parc de Mariemont (1).JPG',
+    'Paulownia': 'Paulownia tomentosa JPG2a.jpg',
+    'Phellodendron': 'Bergpark Wilhelmshöhe - Baum 338 2020-08-14.JPG',
+    'Platanus': 'Platanus × hispanica.jpg',
+    'Pterocarya': 'Pterocarya fraxinifolia (Caucasian wingnut), Norwich, UK.jpg',
+    'Pyrus': 'Wild Pear tree (Pyrus communis), Cunninghamhead, North Ayrshire.jpg',
+    'Quercus': 'Quercus robur - alone tree.jpg',
+    'Rhus': 'Rhus typhina habitus.jpg',
+    'Robinia': 'Robinia pseudoacacia - Robinie - Mörfelden-Walldorf - Germany - 01.jpg',
+    'Sambucus': 'Sambucus nigra 0001.JPG',
+    'Sciadopitys': 'Sciadopitys verticillata scottzona.jpg',
+    'Sequoia': 'Sequoia sempervirens (Bally-Park Schönenwerd).jpg',
+    'Sorbopyrus': 'Sorbopyrus multifolia kz4.jpg',
+    'Sorbus': 'Sorbus-aucuparia.JPG',
+    'Styphnolobium': 'Styphnolobium japonicum 1347.jpg',
+    'Taxus': 'Yew tree, Church of St Andrew, Awre, August 2021.jpg',
+    'Tetradium': 'Euodia daniellii habitus.jpg',
+    'Thuja': 'Efremov - 2026 - Thuja occidentalis in the City Garden1.jpg',
+    'Xanthocyparis': 'Bergpark Wilhelmshöhe - Baum 335 2021-07-22.JPG',
+    'Zelkova': 'Zelkova serrata in Golden Valley Tree Park, May 2022 01.jpg',
+}
 
 ALLOWED = re.compile(r"^(cc0|cc[ -]by(-sa)?([ -][0-9.]+.*)?|public domain|pd\b.*)", re.I)
 FORBIDDEN = re.compile(r"\b(nc|nd)\b", re.I)
