@@ -41,6 +41,8 @@ jobs:
             context: .
           - name: baumjaeger-sync
             context: sync
+          - name: baumjaeger-identify
+            context: identify
     steps:
       - name: Version bestimmen
         id: v

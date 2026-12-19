@@ -46,7 +46,7 @@ Die persönliche Sammlung erjagter Gattungen. Sie liegt nur auf dem Gerät der P
 _Avoid_: Sammlung, Konto, Profil
 
 **Erjagen**:
-Eine Gattung gilt als erjagt, sobald ein Baum dieser Gattung in den Baum-Pass eingetragen ist. Weitere Bäume derselben Gattung zählen nicht extra. Es gilt das Ehrensystem, man muss nicht vor Ort sein.
+Eine Gattung gilt als erjagt, sobald ein Baum dieser Gattung in den Baum-Pass eingetragen ist. Weitere Bäume derselben Gattung zählen nicht extra. Es gilt das Ehrensystem, man muss nicht vor Ort sein. Auch eine Erkennung kann eine Gattung erjagen, wenn sie im Berner Kataster vorkommt.
 _Avoid_: sammeln (als Fachbegriff), abhaken
 
 **Artfoto**:
@@ -60,6 +60,24 @@ _Avoid_: Upload, Nutzerfoto
 **Abzeichen**:
 Eine Auszeichnung, die sich aus dem Baum-Pass ergibt, etwa für eine geschaffte Mission oder für 10 erjagte Gattungen. Sie wird nicht verdient und gespeichert, sondern immer aus dem Pass abgelesen.
 _Avoid_: Badge, Trophäe, Medaille
+
+**Album**:
+Erkannte Bäume, deren Gattung nicht im Berner Kataster vorkommt, mit Foto, Name und Datum. Es bleibt nur auf dem Gerät und zählt nicht für Pass oder Abzeichen.
+_Avoid_: Sammlung, Galerie
+
+## Erkennen
+
+**Erkennung**:
+Die Bestimmung eines Baums aus eigenen Fotos durch den Dienst Pl@ntNet. Sie liefert bis zu drei Treffer und ist immer eine Schätzung.
+_Avoid_: Scan, KI-Bestimmung
+
+**Treffer**:
+Eine Art, die eine Erkennung vorschlägt, mit einer Wahrscheinlichkeit in Prozent.
+_Avoid_: Resultat, Match
+
+**Artporträt**:
+Die Seite zu einem Treffer: Beschreibung der Art, Merkmale und, wenn die Gattung in Bern vorkommt, der Bern-Bezug mit Link zum Steckbrief der Gattung. Anders als der Steckbrief beschreibt es eine Art und kann auch Bäume ausserhalb Berns betreffen.
+_Avoid_: Steckbrief (für Treffer), Artenseite
 
 ## Jagd
 

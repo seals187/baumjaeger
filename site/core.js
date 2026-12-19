@@ -169,6 +169,13 @@ export function catchTree(f) {
   }
   return res;
 }
+/** Gattung ohne bestimmten Kataster-Baum erjagen (z. B. über eine Erkennung). */
+export function catchGenus(g) {
+  if (!g || pass[g]) return false;
+  pass[g] = { id: null, n: null, d: Date.now() };
+  savePass();
+  return true;
+}
 /** Kann dieser Baum noch etwas bewirken (Pass oder Mission)? */
 export function catchable(f) {
   const g = f.properties.g;

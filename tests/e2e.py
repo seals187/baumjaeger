@@ -287,7 +287,10 @@ def run(pw, name, viewport, mobile):
 
     if mobile:
         go(page, "#/mehr")
-        check(page.locator(".more-list li").count() == 4, "Mehr-Seite mit 4 Einträgen")
+        # «Baum erkennen» erscheint nur, wenn der Server einen Pl@ntNet-Schlüssel hat.
+        enabled = page.evaluate("fetch('/api/identify/status').then(r => r.json()).then(d => d.enabled)")
+        want = 5 if enabled else 4
+        check(page.locator(".more-list li").count() == want, f"Mehr-Seite mit {want} Einträgen")
         check(page.locator(".tabbar").is_visible(), "Tab-Leiste sichtbar")
     else:
         check(page.locator(".mainnav").is_visible(), "Hauptnavigation sichtbar")

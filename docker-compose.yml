@@ -17,6 +17,7 @@ services:
       - caddy_config:/config
     depends_on:
       - sync
+      - identify
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:2019/config/"]
       interval: 30s
@@ -42,7 +43,25 @@ services:
       retries: 3
       start_period: 180s
 
+  identify:
+    build: ./identify
+    image: ghcr.io/seals187/baumjaeger-identify:${BAUMJAEGER_VERSION:-latest}
+    restart: unless-stopped
+    # Nur im internen Netz erreichbar; Caddy leitet /api/identify* weiter.
+    environment:
+      PLANTNET_API_KEY: ${PLANTNET_API_KEY:-}
+      PLANTNET_DAILY_LIMIT: ${PLANTNET_DAILY_LIMIT:-450}
+    volumes:
+      - identify_state:/state
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).status == 200 else 1)"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
 volumes:
   data:
+  identify_state:
   caddy_data:
   caddy_config:

@@ -1,0 +1,25 @@
+# Nur für lokale Tests: «Baum erkennen» gegen einen Pl@ntNet-Ersatz (tests/fake_plantnet.py).
+#   docker compose -f docker-compose.yml -f docker-compose.test.yml up -d --build
+# Siehe tests/identify_api.sh und tests/e2e.py.
+services:
+  identify:
+    environment:
+      PLANTNET_API_KEY: test-key
+      PLANTNET_URL: http://fake:9000/v2/identify/all
+      WIKIPEDIA_URL: http://fake:9000/wiki/
+      PLANTNET_DAILY_LIMIT: ${TEST_DAILY_LIMIT:-50}
+      RATE_LIMIT: ${TEST_RATE_LIMIT:-100}
+    volumes:
+      - identify_state_test:/state
+    depends_on:
+      - fake
+  fake:
+    image: python:3-alpine
+    command: ["python", "/t/fake_plantnet.py"]
+    volumes:
+      - ./tests:/t:ro
+    ports:
+      - "127.0.0.1:9009:9000"
+
+volumes:
+  identify_state_test:

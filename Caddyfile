@@ -1,5 +1,9 @@
 {
 	admin localhost:2019
+	servers {
+		# Hinter einem Reverse Proxy (z. B. Pangolin) die echte Client-IP aus X-Forwarded-For übernehmen.
+		trusted_proxies static private_ranges
+	}
 }
 
 {$SITE_ADDRESS::80} {
@@ -23,6 +27,18 @@
 		Referrer-Policy strict-origin-when-cross-origin
 		Permissions-Policy "geolocation=(self), camera=(), microphone=()"
 		-Server
+	}
+
+	# Baum erkennen: an den identify-Container (Pl@ntNet-Schlüssel bleibt dort).
+	# identify vertraut nur X-Real-IP, das hier gesetzt wird (Rate-Limit pro Client).
+	handle /api/identify* {
+		request_body {
+			max_size 11MB
+		}
+		reverse_proxy identify:8000 {
+			header_up X-Real-IP {client_ip}
+			header_up -X-Forwarded-For
+		}
 	}
 
 	# Baumdaten aus dem Volume des sync-Jobs: immer neu validieren (ETag / Last-Modified).

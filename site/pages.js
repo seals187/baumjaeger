@@ -5,7 +5,8 @@ import {
   THEMES, themePref, setTheme,
 } from './core.js';
 import { renderCatch } from './map.js';
-import { photoStore } from './photos.js';
+import { photoStore, albumStore } from './photos.js';
+import { consentGiven, revokeConsent, startIdentify } from './identify.js';
 import { leafIcon } from './leaves.js';
 
 const page = () => $('#page');
@@ -231,10 +232,21 @@ export async function renderPass() {
     return h('li', { class: 'pass-card' }, fig, h('div', { class: 'meta' },
       h('b', {}, deName(g)), h('span', { class: 'muted' }, `${g} · ${fmtDate(e.d)}`),
       h('div', { class: 'btnrow' },
-        tree ? link(`#/baum/${tree.id}`, 'Steckbrief', { class: 'btn small' }) : null,
+        link(tree ? `#/baum/${tree.id}` : `#/baumarten/${slug(g)}`, 'Steckbrief', { class: 'btn small' }),
         h('button', { type: 'button', class: 'btn small', onclick: () => document.dispatchEvent(new CustomEvent('bj:photo', { detail: g })), 'aria-label': `Beweisfoto für ${deName(g)} ${own.has(g) ? 'ersetzen' : 'aufnehmen'}` }, own.has(g) ? 'Foto ersetzen' : '📷 Foto'),
         own.has(g) ? h('button', { type: 'button', class: 'btn small danger', 'aria-label': `Beweisfoto ${deName(g)} löschen`, onclick: async () => { await photoStore.del(g); toast('Foto gelöscht'); renderPass(); } }, 'Foto löschen') : null)));
   }));
+  let album = [];
+  try { album = (await albumStore.all()).sort((a, b) => b.d - a.d); } catch { /* IndexedDB nicht verfügbar */ }
+  const albumCards = album.map((e) => {
+    let fig = null;
+    if (e.blob) { const u = URL.createObjectURL(e.blob); urls.push(u); fig = h('figure', { class: 'photo square' }, h('img', { src: u, alt: `Dein Foto: ${e.de}` })); }
+    return h('li', { class: 'pass-card' }, fig, h('div', { class: 'meta' },
+      h('b', {}, e.de), h('span', { class: 'muted' }, `${e.name}${e.family ? ` · ${e.family}` : ''}`),
+      h('span', { class: 'muted small' }, `${fmtDate(e.d)} · erkannt mit ${Math.round((e.score || 0) * 100)} %`),
+      h('div', { class: 'btnrow' }, h('button', { type: 'button', class: 'btn small danger', 'aria-label': `${e.de} aus dem Album löschen`,
+        onclick: async () => { await albumStore.del(e.id); toast('Aus dem Album gelöscht'); renderPass(); } }, 'Löschen'))));
+  });
   const todo = S.genera.filter(([g]) => !pass[g]);
   fill(page(),
     h('div', { class: 'darkbox pass-head' },
@@ -248,9 +260,13 @@ export async function renderPass() {
       : card('', h('h2', {}, 'Noch leer – los geht die Jagd!'), h('p', {}, 'Tippe auf der Karte auf einen Baum und trage ihn in deinen Pass ein. Jede Gattung zählt einmal.'), link('#/karte', 'Zur Karte →', { class: 'btn primary' })),
     todo.length ? h('details', { class: 'card' }, h('summary', {}, `Noch zu erjagen (${todo.length})`),
       h('ul', { class: 'todo' }, todo.map(([g, n]) => h('li', {}, link(`#/baumarten/${slug(g)}`, `${deName(g)} · ${fmt(n)}`))))) : h('p', {}, '🏆 Du hast alle Gattungen erjagt!'),
-    caught.length ? h('p', {}, h('button', { type: 'button', class: 'btn small danger', onclick: async () => {
-      if (!confirm('Baum-Pass, Missionen und alle Beweisfotos wirklich löschen?')) return;
-      resetAll(); await photoStore.clear().catch(() => {}); document.dispatchEvent(new CustomEvent('bj:changed')); renderPass();
+    album.length ? h('section', { class: 'album', 'aria-labelledby': 'album-h' },
+      h('h2', { id: 'album-h' }, `Mein Album (${album.length})`),
+      h('p', { class: 'muted' }, 'Erkannte Bäume, deren Gattung nicht im Berner Kataster vorkommt. Sie zählen nicht für den Pass.'),
+      h('ul', { class: 'pass-grid' }, albumCards)) : null,
+    caught.length || album.length ? h('p', {}, h('button', { type: 'button', class: 'btn small danger', onclick: async () => {
+      if (!confirm('Baum-Pass, Missionen, Beweisfotos und Album wirklich löschen?')) return;
+      resetAll(); await photoStore.clear().catch(() => {}); await albumStore.clear().catch(() => {}); document.dispatchEvent(new CustomEvent('bj:changed')); renderPass();
     } }, 'Pass zurücksetzen')) : null);
 }
 
@@ -347,6 +363,8 @@ export function renderMehr() {
   const item = (href, title, text) => h('li', {}, h('a', { href, class: 'card row-link' }, h('b', {}, title), h('span', {}, text), h('span', { 'aria-hidden': 'true' }, '→')));
   fill(page(), h('div', { class: 'page-head' }, h('h1', {}, 'Mehr')),
     h('ul', { class: 'more-list' },
+      S.identify ? h('li', {}, h('a', { href: '#/erkennen', class: 'card row-link', onclick: (e) => { e.preventDefault(); startIdentify(); } },
+        h('b', {}, 'Baum erkennen'), h('span', {}, 'Foto machen, Art bestimmen lassen – auch ausserhalb Berns'), h('span', { 'aria-hidden': 'true' }, '→'))) : null,
       item('#/baumarten', 'Baumarten', `Alle ${S.genera.length} Gattungen mit Steckbrief`),
       item('#/geschichten', 'Geschichten', 'Baum des Monats, Bern in Zahlen, für Schulen'),
       item('#/pollen', 'Pollen-Radar', 'Wo stehen Birken, Haseln und Co.?'),
@@ -366,12 +384,17 @@ export function renderUeber() {
       h('li', {}, 'Karte und Luftbild: © swisstopo (Light Base Map, SWISSIMAGE). Adresssuche: swisstopo.'),
       h('li', {}, 'Artfotos: Wikimedia Commons, freie Lizenzen; Urheber und Lizenz stehen unter jedem Foto.'),
       h('li', {}, 'Steckbrief-Texte, Missionen und Pollen-Richtwerte: Baumjäger. Die Blütezeiten sind Richtwerte, keine Messdaten.'),
+      h('li', {}, 'Baum erkennen: ', ext('https://my.plantnet.org/', 'Pl@ntNet'), '. Kurzbeschreibungen im Artporträt: Wikipedia, CC BY-SA 4.0.'),
       h('li', {}, 'Software: MapLibre GL JS (BSD-3-Clause), Schrift Inter (SIL Open Font License). Baumjäger selbst: AGPL-3.0, ', ext('https://github.com/seals187/baumjaeger', 'Quellcode auf GitHub'), '.')),
     h('h2', {}, 'Datenschutz'),
     h('ul', { class: 'dots' },
       h('li', {}, 'Baum-Pass und Missionen liegen nur im Speicher deines Browsers. Es gibt kein Konto.'),
-      h('li', {}, 'Beweisfotos bleiben auf deinem Gerät (IndexedDB). Sie werden verkleinert und ohne Standortdaten gespeichert und nie hochgeladen.'),
+      h('li', {}, 'Beweisfotos bleiben auf deinem Gerät (IndexedDB). Sie werden verkleinert und ohne Standortdaten gespeichert und nie hochgeladen – ausser du schickst ein Foto bewusst an «Baum erkennen».'),
       h('li', {}, 'Dein Standort wird nur auf Klick abgefragt und nicht übertragen.'),
-      h('li', {}, 'Kartenkacheln und Luftbilder lädt dein Browser direkt von swisstopo. Bei der Adresssuche geht dein Suchtext an swisstopo.'))));
+      h('li', {}, 'Baum erkennen: Nur mit deiner Einwilligung. Deine Fotos werden im Browser verkleinert und ohne Standortdaten über den Baumjäger-Server an Pl@ntNet (Server in Europa) gesendet und dort nicht gespeichert. Baumjäger speichert die Fotos nicht. Kurzbeschreibungen von Wikipedia holt der Baumjäger-Server; dein Browser verbindet sich nicht mit Wikipedia.'),
+      h('li', {}, 'Dein Album (erkannte Bäume ausserhalb des Katasters) bleibt nur auf deinem Gerät.'),
+      h('li', {}, 'Kartenkacheln und Luftbilder lädt dein Browser direkt von swisstopo. Bei der Adresssuche geht dein Suchtext an swisstopo.')),
+    consentGiven() ? h('p', {}, h('button', { type: 'button', class: 'btn small', onclick: () => { revokeConsent(); toast('Einwilligung für Pl@ntNet widerrufen'); renderUeber(); } }, 'Einwilligung für Pl@ntNet widerrufen'))
+      : h('p', { class: 'muted small' }, 'Du hast der Übertragung an Pl@ntNet nicht (mehr) zugestimmt.')));
 }
 export { badges };

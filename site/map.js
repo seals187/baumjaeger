@@ -14,6 +14,8 @@ const NONE = ['==', ['id'], -1];
 export let map;
 let onCatch = () => {};
 export function setCatchHandler(fn) { onCatch = fn; }
+/** Baum eintragen (Pass/Mission) und die App benachrichtigen, wie beim Knopf in der Infokarte. */
+export function catchAndNotify(f) { const res = catchTree(f); onCatch(f, res); return res; }
 
 export function initMap() {
   map = new maplibregl.Map({

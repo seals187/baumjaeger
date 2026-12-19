@@ -26,6 +26,7 @@
     <a href="#/geschichten" data-s="geschichten">Geschichten</a>
     <a href="#/pollen" data-s="pollen">Pollen</a>
   </nav>
+  <a class="hdr-identify" href="#/erkennen" data-identify data-identify-start hidden aria-label="Baum fotografieren und erkennen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6l1.8 2H20a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3.2L9 3Zm3 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/></svg><span>Baum erkennen</span></a>
   <a class="passlink" id="passlink" href="#/pass"><span class="desk-only">Mein Pass · </span><span class="mobile-only" aria-hidden="true">Pass </span><span id="passcount">0/0</span><span class="sr"> Gattungen erjagt</span></a>
   <button type="button" class="theme-btn" id="btn-theme" aria-label="Darstellung: Automatisch" title="Darstellung"></button>
 </header>
@@ -48,6 +49,8 @@
         </button>
       </div>
       <article class="popup" id="popup" aria-labelledby="pop-title" hidden></article>
+      <p class="identify-hint" data-identify hidden>Unbekannter Baum? Einfach fotografieren.</p>
+      <button type="button" class="identify-fab" id="btn-identify" data-identify data-identify-start hidden aria-label="Baum fotografieren und erkennen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6l1.8 2H20a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3.2L9 3Zm3 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/></svg><span>Baum erkennen</span></button>
       <p class="attrib">© <a href="https://www.swisstopo.admin.ch" target="_blank" rel="noopener">swisstopo</a> · Bäume: <a href="https://opendata.swiss/de/dataset?q=Baumkataster%20Bern" target="_blank" rel="noopener">Stadt Bern (Baumkataster)</a></p>
     </div>
   </div>

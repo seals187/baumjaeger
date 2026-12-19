@@ -6,6 +6,9 @@ Alle wichtigen Änderungen an Baumjäger. Format nach [Keep a Changelog](https:/
 
 ### Neu
 
+- **Baum erkennen**: Einen beliebigen Baum fotografieren (Blatt, Rinde, Blüte, Frucht oder ganzer Baum, bis zu 3 Fotos), die Art bestimmt Pl@ntNet. Ergebnis mit den 3 besten Treffern, Artporträt mit eigenen Merkmalen und Texten, Bern-Bezug (Anzahl, nächster Baum, „Auf der Karte zeigen“) und Kurzbeschreibung aus Wikipedia. Gattungen aus dem Kataster lassen sich in den Pass eintragen, das Foto wird zum Beweisfoto; andere Bäume kommen ins neue Album auf der Pass-Seite.
+- Neuer Container `identify` (Image `ghcr.io/seals187/baumjaeger-identify`): ruft Pl@ntNet und Wikipedia serverseitig auf, mit Tageslimit (`PLANTNET_DAILY_LIMIT`) und Limit pro Client. Ohne `PLANTNET_API_KEY` ist die Funktion aus.
+- Einwilligung vor der ersten Erkennung, widerrufbar unter „Über Baumjäger“.
 - Hell/Dunkel-Modus für die ganze App: „Automatisch“ (Einstellung des Geräts), „Hell“ oder „Dunkel“, umschaltbar in der Kopfzeile und unter „Mehr“. Die Karte und das gedruckte Arbeitsblatt bleiben hell.
 
 ## [0.0.3] - 2026-12-19

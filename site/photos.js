@@ -1,23 +1,27 @@
-// Beweisfotos: nur lokal im Browser (IndexedDB). Kein Upload.
+// Beweisfotos und Album: nur lokal im Browser (IndexedDB). Kein Upload.
 
-const DB = 'baumjaeger', STORE = 'photos';
+const DB = 'baumjaeger', STORE = 'photos', ALBUM = 'album';
 let dbPromise;
 
 function open() {
   dbPromise ||= new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB, 1);
-    req.onupgradeneeded = () => req.result.createObjectStore(STORE);
+    const req = indexedDB.open(DB, 2);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+      if (!db.objectStoreNames.contains(ALBUM)) db.createObjectStore(ALBUM, { keyPath: 'id', autoIncrement: true });
+    };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => { dbPromise = null; reject(req.error); };
   });
   return dbPromise;
 }
 
-async function run(mode, fn) {
+async function run(mode, fn, store = STORE) {
   const db = await open();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE, mode);
-    const req = fn(tx.objectStore(STORE));
+    const tx = db.transaction(store, mode);
+    const req = fn(tx.objectStore(store));
     tx.oncomplete = () => resolve(req?.result);
     tx.onerror = () => reject(tx.error);
     tx.onabort = () => reject(tx.error);
@@ -32,11 +36,19 @@ export const photoStore = {
   clear: () => run('readwrite', (s) => s.clear()),
 };
 
+/** Album: erkannte Bäume, deren Gattung nicht im Berner Kataster vorkommt. */
+export const albumStore = {
+  add: (entry) => run('readwrite', (s) => s.add(entry), ALBUM),
+  all: () => run('readonly', (s) => s.getAll(), ALBUM),
+  del: (id) => run('readwrite', (s) => s.delete(id), ALBUM),
+  clear: () => run('readwrite', (s) => s.clear(), ALBUM),
+};
+
 /**
  * Verkleinert ein Bild auf max. `max` px (längere Seite) und zeichnet es über ein Canvas neu.
  * Dadurch gehen alle Metadaten (EXIF, GPS) verloren.
  */
-export async function shrinkImage(file, max = 1200) {
+export async function shrinkImage(file, max = 1200, quality = 0.82) {
   let bmp;
   try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
   catch { bmp = await createImageBitmap(file); }
@@ -47,6 +59,6 @@ export async function shrinkImage(file, max = 1200) {
   canvas.getContext('2d').drawImage(bmp, 0, 0, canvas.width, canvas.height);
   bmp.close?.();
   return new Promise((resolve, reject) => {
-    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Bild konnte nicht umgewandelt werden'))), 'image/jpeg', 0.82);
+    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Bild konnte nicht umgewandelt werden'))), 'image/jpeg', quality);
   });
 }

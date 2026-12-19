@@ -8,10 +8,11 @@ import { initMap, addLayers, map, setCatchHandler, openPopup, closePopup, setAer
 import { renderKarte, renderJagd, enterJagd, renderPollen, onMapMove } from './views.js';
 import { renderSteckbrief, renderBaumarten, renderPass, renderGeschichten, renderArtikel, renderArbeitsblatt, renderMehr, renderUeber } from './pages.js';
 import { photoStore, shrinkImage } from './photos.js';
+import { initIdentify, renderIdentify } from './identify.js';
 
 let mapReady;
-const SECTION = { karte: 'karte', jagd: 'jagd', pollen: 'pollen', baumarten: 'baumarten', baum: 'baumarten', geschichten: 'geschichten', arbeitsblatt: 'geschichten', pass: 'pass', mehr: 'mehr', ueber: 'mehr' };
-const TAB = { karte: 'karte', jagd: 'jagd', pass: 'pass' };
+const SECTION = { karte: 'karte', jagd: 'jagd', pollen: 'pollen', baumarten: 'baumarten', baum: 'baumarten', geschichten: 'geschichten', arbeitsblatt: 'geschichten', pass: 'pass', mehr: 'mehr', ueber: 'mehr', erkennen: 'erkennen' };
+const TAB = { karte: 'karte', jagd: 'jagd', pass: 'pass', erkennen: 'karte' };
 
 function updateThemeButton() {
   const b = $('#btn-theme'), p = themePref();
@@ -64,6 +65,7 @@ async function route() {
     else if (a === 'pass') await renderPass();
     else if (a === 'mehr') renderMehr();
     else if (a === 'ueber') renderUeber();
+    else if (a === 'erkennen') { await renderIdentify(b, location.hash.split('/')[3]); }
     const h1 = $('#page h1'); if (h1) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); }
   } catch (e) { console.error(e); }
 }
@@ -159,6 +161,8 @@ async function main() {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#popup').hidden) closePopup(); });
   $('#btn-locate').addEventListener('click', () => locate());
   window.addEventListener('hashchange', route);
+  try { if (localStorage.getItem('baumjaeger.identify.used') === '1') document.body.classList.add('identify-used'); } catch { /* egal */ }
+  await initIdentify();
 
   await route();
   await mapReady;
