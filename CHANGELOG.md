@@ -4,6 +4,14 @@ Alle wichtigen Änderungen an Baumjäger. Format nach [Keep a Changelog](https:/
 
 ## [Unreleased]
 
+## [0.0.7] - 2026-12-21
+
+### Geändert
+
+- Karte: Bäume sind immer nach Typ eingefärbt (Laubbaum grün, Nadelbaum dunkelgrün, Obstbaum orange), die Legende zeigt die drei Typen.
+- Pollen-Radar: Die Box mit der Anzahl in der Nähe ist im Dunkelmodus gut lesbar (helle Schrift). Die Pollenbäume sind kräftiger orange, etwas grösser und haben einen weissen Rand.
+- «Baum erkennen»: Auf dem PC steht der Knopf nur noch in der Kopfzeile, der schwebende Knopf auf der Karte erscheint nur auf dem Handy.
+
 ## [0.0.6] - 2026-12-19
 
 ### Geändert
@@ -66,6 +74,7 @@ Erste Version.
 - Täglicher Abgleich der Baumdaten mit der Stadt Bern (`sync`-Container).
 - Docker-Images `ghcr.io/seals187/baumjaeger` (Web) und `ghcr.io/seals187/baumjaeger-sync` für linux/amd64 und linux/arm64.
 
+[0.0.7]: https://github.com/seals187/baumjaeger/releases/tag/v0.0.7
 [0.0.6]: https://github.com/seals187/baumjaeger/releases/tag/v0.0.6
 [0.0.5]: https://github.com/seals187/baumjaeger/releases/tag/v0.0.5
 [0.0.4]: https://github.com/seals187/baumjaeger/releases/tag/v0.0.4
