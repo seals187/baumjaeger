@@ -6,7 +6,7 @@
   --bg: #F3F4F0; --card: #fff; --ink: #17241C; --muted: #56625B; --line: #E1E4DD;
   --green: #1F5C3D; --tree: #1E7A47; --mint: #7ED59A; --mint-bg: #E4EFE6;
   --gold: #D9A520; --gold-ink: #8A6A00; --gold-bg: #FBF0D6; --cream: #FDF6E3; --blue-bg: #EDF1F8; --blue: #2B63B8;
-  --orange: #B4501A; --orange-line: #DD8A3E; --orange-bg: #FBE9DC; --dark: #12291F; --dark-2: #1E3A2B;
+  --orange: #B4501A; --orange-line: #DD8A3E; --orange-bg: #FBE9DC; --orange-ink: #7A3410; --dark: #12291F; --dark-2: #1E3A2B;
   --line-strong: #D5D9D2; --soft: #F2F3EF; --soft-2: #E3E7E1; --ink-2: #3C4741; --on-green: #fff; --green-deep: #1F5C3D;
   color-scheme: light;
   --head: 64px; --tabs: 0px; --r: 18px; --side: 330px;
@@ -84,7 +84,8 @@ body[data-view="pollen"] .side { border-right: 0; border-left: 1px solid var(--l
 
 .legend { position: absolute; top: 14px; right: 60px; z-index: 4; background: rgba(255,255,255,.95); border-radius: 12px; padding: 8px 14px; display: flex; gap: 16px; font-size: .95rem; }
 .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
-.dot.green { background: var(--tree); } .dot.gold { background: var(--gold); }
+.dot { box-shadow: 0 0 0 1.5px #fff, 0 0 0 2.5px rgba(0,0,0,.15); }
+.dot.nadel { background: #1B4A33; } .dot.laub { background: #2E8B57; } .dot.obst { background: #D9822B; } .dot.gold { background: var(--gold); }
 body:not([data-view="karte"]) .legend { display: none; }
 .mapbtns { position: absolute; right: 10px; top: 84px; z-index: 5; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
 .mapbtns button { display: flex; align-items: center; gap: 6px; min-width: 46px; height: 46px; padding: 0 12px; justify-content: center; border: 0; border-radius: 23px; background: var(--card); box-shadow: 0 2px 8px rgba(0,0,0,.18); font-weight: 600; }
@@ -156,7 +157,7 @@ body:not([data-view="karte"]) .legend { display: none; }
 .mission-banner { display: none; }
 
 /* Pollen */
-#radar .radar { background: var(--orange-bg); border-radius: var(--r); padding: 20px 22px; color: #7A3410; display: flex; flex-direction: column; margin-bottom: 14px; }
+#radar .radar { background: var(--orange-bg); border-radius: var(--r); padding: 20px 22px; color: var(--orange-ink); display: flex; flex-direction: column; margin-bottom: 14px; }
 #radar .radar strong { font-size: 3.4rem; line-height: 1.1; font-weight: 800; }
 #radar .toplist button { padding: 8px 0; }
 .cal-card { position: absolute; left: 20px; bottom: 40px; background: var(--card); border-radius: var(--r); padding: 16px 20px; box-shadow: 0 10px 30px rgba(0,0,0,.15); }
@@ -491,7 +492,7 @@ h1, h2, h3 { overflow-wrap: break-word; }
   --green: #7ED59A; --tree: #4FB77A; --on-green: #0E2016; --green-deep: #1F5C3D;
   --mint: #7ED59A; --mint-bg: #1E3A2B;
   --gold: #E3B53A; --gold-ink: #F0C95A; --gold-bg: #3A3118; --cream: #26231A; --blue-bg: #1C2433; --blue: #8DB4F0;
-  --orange: #F0A060; --orange-line: #DD8A3E; --orange-bg: #33241A; --dark: #0C1A12; --dark-2: #1E3A2B;
+  --orange: #F0A060; --orange-line: #DD8A3E; --orange-bg: #33241A; --orange-ink: #FFE6D2; --dark: #0C1A12; --dark-2: #1E3A2B;
 }
 :root[data-theme="dark"] .stat .value[style] { filter: brightness(1.55) saturate(1.1); }
 :root[data-theme="dark"] .btn.danger { border-color: #E07070; color: #E07070; }
@@ -521,6 +522,8 @@ h1, h2, h3 { overflow-wrap: break-word; }
 .hdr-identify svg { width: 20px; height: 20px; fill: currentColor; }
 .hdr-identify:not([hidden]) + .passlink { margin-left: 18px; }
 @media (max-width: 899.98px) { .hdr-identify { display: none !important; } }
+/* PC: «Baum erkennen» steht in der Kopfzeile; der schwebende Knopf ist nur fürs Handy */
+@media (min-width: 900px) { .identify-fab, .identify-hint { display: none !important; } }
 .identify-fab {
   position: absolute; z-index: 6; left: 50%; bottom: 28px; transform: translateX(-50%);
   display: inline-flex; align-items: center; gap: 12px; padding: 16px 30px; border: 0; border-radius: 999px;

@@ -7,7 +7,7 @@ const YOUNG_YEARS = 3;
 const STYLE = 'https://vectortiles.geo.admin.ch/styles/ch.swisstopo.lightbasemap.vt/style.json';
 export const CENTER = [7.444, 46.948];
 export const BOUNDS = [[7.25, 46.88], [7.58, 47.03]];
-const GREEN = '#1E7A47', GOLD = '#D9A520', ORANGE = '#C0561B';
+const GREEN = '#1E7A47', GOLD = '#D9A520', ORANGE = '#B8440F';
 const TYPE_COLORS = ['match', ['get', 't'], 1, '#1B4A33', 2, '#2E8B57', 3, '#D9822B', '#8A8A8A'];
 const NONE = ['==', ['id'], -1];
 
@@ -71,8 +71,10 @@ export function addLayers(geojson) {
   map.on('mouseleave', 'trees', () => { map.getCanvas().style.cursor = ''; });
 }
 
-/** Darstellung je Ansicht: filter = Kartenfilter (kartenfilter.js), typeColors = Typfarben statt Einheitsgrün, pollen = orange mit Halo. */
+/** Darstellung je Ansicht: filter = Kartenfilter (kartenfilter.js), typeColors = Typfarben (Nadel/Laub/Obst) statt Einheitsgrün, pollen = orange mit Halo. */
 export function setMode({ filter: kf = null, typeColors = false, pollen = false, area = null } = {}) {
+  pollenOn = pollen;
+  applyStroke();
   const filter = kf?.expression ?? null;
   map.setFilter('trees', filter);
   map.setFilter('heat', filter);
@@ -162,9 +164,17 @@ export function renderCatch(el, f, { big = false } = {}) {
 }
 
 // ---------- Luftbild-Umschalter, Standort ----------
+// Weisser Rand: auf Luftbild und im Pollen-Radar kräftiger, damit die Punkte sich vom Untergrund abheben.
+let aerialOn = false, pollenOn = false;
+function applyStroke() {
+  const strong = aerialOn || pollenOn;
+  map.setPaintProperty('trees', 'circle-stroke-width', strong ? ['interpolate', ['linear'], ['zoom'], 13, 1, 16, 2] : ['interpolate', ['linear'], ['zoom'], 13, 0, 15, 1]);
+  map.setPaintProperty('trees', 'circle-radius', pollenOn ? ['interpolate', ['linear'], ['zoom'], 13, 3, 16, 6, 19, 11] : ['interpolate', ['linear'], ['zoom'], 13, 2, 16, 5, 19, 10]);
+}
 export function setAerial(on) {
   map.setLayoutProperty('aerial', 'visibility', on ? 'visible' : 'none');
-  map.setPaintProperty('trees', 'circle-stroke-width', on ? ['interpolate', ['linear'], ['zoom'], 13, 1, 16, 2] : ['interpolate', ['linear'], ['zoom'], 13, 0, 15, 1]);
+  aerialOn = on;
+  applyStroke();
   const b = $('#btn-aerial');
   b.setAttribute('aria-pressed', String(on));
   b.setAttribute('aria-label', on ? 'Karte anzeigen' : 'Luftbild anzeigen');

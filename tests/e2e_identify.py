@@ -62,12 +62,13 @@ def run(pw, name, viewport, mobile, scheme):
     page.goto(BASE + "/#/karte")
     page.wait_for_function("document.body.dataset.ready === '1' || document.querySelector('#map canvas')", timeout=60000)
 
-    fab = page.locator("#btn-identify")
+    # Handy: runder Knopf auf der Karte; PC: nur der Knopf in der Kopfzeile
+    fab = page.locator("#btn-identify" if mobile else "header .hdr-identify")
     expect(fab).to_be_visible()
     check(fab.get_attribute("aria-label") == "Baum fotografieren und erkennen", "Kameraknopf mit aria-label")
     if not mobile:
-        expect(page.locator("header .hdr-identify")).to_be_visible()
-        check(True, "Knopf auch in der Kopfzeile")
+        expect(page.locator("#btn-identify")).to_be_hidden()
+        check(True, "PC: kein schwebender Knopf auf der Karte")
     shot(page, f"{name}-1-knopf")
 
     # Einwilligung: Abbrechen, dann Einverstanden

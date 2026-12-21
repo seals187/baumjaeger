@@ -24,7 +24,7 @@ const karteFilter = () => kartenfilter({
 });
 function applyKarte() {
   const kf = karteFilter();
-  setMode({ filter: kf, typeColors: ['1', '2', '3'].includes(K.type) });
+  setMode({ filter: kf, typeColors: true });
   for (const b of document.querySelectorAll('#chips [data-type]')) b.setAttribute('aria-pressed', String(b.dataset.type === K.type));
   const af = $('#active-filter');
   if (af) {

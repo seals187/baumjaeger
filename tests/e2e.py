@@ -88,7 +88,9 @@ def run(pw, name, viewport, mobile):
     check(num(page.locator("#chips [data-type='all']").inner_text()) == total, "Chip «Alle» zeigt Gesamtzahl")
     check(page.locator(".attrib").is_visible() and "swisstopo" in page.locator(".attrib").inner_text(), "Quellenangabe sichtbar")
     color = page.evaluate("window.baumjaeger.map.getPaintProperty('trees','circle-color')")
-    check(color == "#1E7A47", "Bäume einheitlich grün")
+    check(isinstance(color, list) and color[1] == ["get", "t"], "Bäume nach Typ eingefärbt")
+    if not mobile:
+        check(page.locator(".legend").inner_text().split() == ["Laubbaum", "Nadelbaum", "Obstbaum", "Ausgewählt"], "Legende nach Baumtyp")
     shot(page, f"{name}-1-karte")
 
     page.click("#chips [data-type='1']")
@@ -287,7 +289,7 @@ def run(pw, name, viewport, mobile):
     check("Pollenbäume in der Nähe" in side and "Birken in der Nähe" in side, "Pollen: «Alle» zeigt alle Gattungen")
     check(page.locator("#pollen-chips button[aria-pressed=true]").inner_text() == "Alle", "Pollen: «Alle» gewählt")
     page.locator("#pollen-chips button", has_text="Birke").click()
-    check(page.evaluate("window.baumjaeger.map.getPaintProperty('trees','circle-color')") == "#C0561B", "Pollen-Bäume orange")
+    check(page.evaluate("window.baumjaeger.map.getPaintProperty('trees','circle-color')") == "#B8440F", "Pollen-Bäume orange")
     shot(page, f"{name}-10-pollen")
 
     if mobile:
